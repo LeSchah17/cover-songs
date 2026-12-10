@@ -1,0 +1,443 @@
+[
+  {
+    "id": "i-S7t-x8AZkl",
+    "section": "game",
+    "key": "game-intro2",
+    "text": "Listen to 7 songs and guess:\n\nIs it the original version or a cover version?",
+    "position": 8
+  },
+  {
+    "id": "i-ZOyBKEICrN",
+    "section": "game",
+    "key": "game-intro1",
+    "text": "Show off your music knowledge and discover how well you can recognize the differences between originals and cover versions!",
+    "position": 7
+  },
+  {
+    "id": "i-bmRF1jdbLa",
+    "section": "game",
+    "key": "result-1-cta",
+    "text": "Continue exploring and learning!",
+    "position": 46
+  },
+  {
+    "id": "i-lVSSoTetuy",
+    "section": "game",
+    "key": "result-2-cta",
+    "text": "Keep testing, answers will come!",
+    "position": 47
+  },
+  {
+    "id": "i-pnC-h1wjxd",
+    "section": "game",
+    "key": "result-3-cta",
+    "text": "You're hitting a few flat notes, but don't give up!",
+    "position": 48
+  },
+  {
+    "id": "i-UWOE5Jramf",
+    "section": "game",
+    "key": "result-4-cta",
+    "text": "Keep jamming, more to gain!",
+    "position": 49
+  },
+  {
+    "id": "i-O8WP3mBj3d",
+    "section": "game",
+    "key": "result-5-cta",
+    "text": "Keep playing, melody reveals!",
+    "position": 50
+  },
+  {
+    "id": "i-i-8gmtfnGG",
+    "section": "game",
+    "key": "result-6-cta",
+    "text": "Continue exploring, you will make it!",
+    "position": 51
+  },
+  {
+    "id": "i-LTiKN2u4Ls",
+    "section": "game",
+    "key": "result-7-cta",
+    "text": "Keep exploring, expertise grows!",
+    "position": 52
+  },
+  {
+    "id": "i-YRo25hGMES",
+    "section": "game",
+    "key": "result-8-cta",
+    "text": "You're on the right track, keep grooving!",
+    "position": 53
+  },
+  {
+    "id": "i-qhRxkzieet",
+    "section": "game",
+    "key": "result-9-cta",
+    "text": "Stay in tune, keep chasing the melodies!",
+    "position": 54
+  },
+  {
+    "id": "i-GYrh0FJVdW",
+    "section": "game",
+    "key": "result-10-cta",
+    "text": "Don't stop, till you get enough!",
+    "position": 55
+  },
+  {
+    "id": "i-vTwQ6LdxCY",
+    "section": "game",
+    "key": "result-11-cta",
+    "text": "So go on now with the Soul-Train.",
+    "position": 56
+  },
+  {
+    "id": "i-XOf8MQdbuR",
+    "section": "game",
+    "key": "result-12-cta",
+    "text": "Show us your magic in the next round.",
+    "position": 57
+  },
+  {
+    "id": "i-G4RkTQZgxW",
+    "section": "game",
+    "key": "result-13-cta",
+    "text": "Keep dominating the quiz!",
+    "position": 58
+  },
+  {
+    "id": "i-O_bZTfafjs",
+    "section": "game",
+    "key": "result-14-cta",
+    "text": "Keep pushing the limits!",
+    "position": 59
+  },
+  {
+    "id": "i-IyovROz9Rg",
+    "section": "game",
+    "key": "result-15-cta",
+    "text": "Keep listening, success nears!",
+    "position": 60
+  },
+  {
+    "id": "i-zl3otjA9u8",
+    "section": "game",
+    "key": "result-16-cta",
+    "text": "Keep pushing forward.",
+    "position": 61
+  },
+  {
+    "id": "i-Xi-E8YGVpB",
+    "section": "game",
+    "key": "result-17-cta",
+    "text": "Keep the rhythm alive, there's more to discover!",
+    "position": 62
+  },
+  {
+    "id": "i-zI4y3r9Skv",
+    "section": "game",
+    "key": "result-0-cta",
+    "text": "Stay curious, keep guessing!",
+    "position": 45
+  },
+  {
+    "id": "i-hVqNDyn1ue",
+    "section": "game",
+    "key": "result-1-copy",
+    "text": "Well, at least you're not on mute! Keep guessing!",
+    "position": 28
+  },
+  {
+    "id": "i-5AH1T03ixT",
+    "section": "game",
+    "key": "result-2-copy",
+    "text": "You're making cover songs famous for being unrecognizable!",
+    "position": 29
+  },
+  {
+    "id": "i-inHaNhZM3f",
+    "section": "game",
+    "key": "result-3-copy",
+    "text": "You're hitting a few flat notes, but don't give up!",
+    "position": 30
+  },
+  {
+    "id": "i-uyp8JZzbBU",
+    "section": "game",
+    "key": "result-4-copy",
+    "text": "You're turning this quiz into a mysterious remix!",
+    "position": 31
+  },
+  {
+    "id": "i-TwCEZVbcVb",
+    "section": "game",
+    "key": "result-5-copy",
+    "text": "You're getting warmer, but the cover songs are still hiding!",
+    "position": 32
+  },
+  {
+    "id": "i-Y6lzg7bMyr",
+    "section": "game",
+    "key": "result-6-copy",
+    "text": "You're uncovering the secrets of these cover songs, keep it up!",
+    "position": 33
+  },
+  {
+    "id": "i-oAL6eIDI5a",
+    "section": "game",
+    "key": "result-7-copy",
+    "text": "You're dancing to the rhythm of cover song detective!",
+    "position": 34
+  },
+  {
+    "id": "i-BIQ8knM7U2",
+    "section": "game",
+    "key": "result-8-copy",
+    "text": "Halfway there, halfway to musical enlightenment!",
+    "position": 35
+  },
+  {
+    "id": "i-zeTfRgmmn6",
+    "section": "game",
+    "key": "result-9-copy",
+    "text": "You're mastering the art of guessing, keep rocking!",
+    "position": 36
+  },
+  {
+    "id": "i-cphyl5HUYT",
+    "section": "game",
+    "key": "result-10-copy",
+    "text": "You're finding the hidden gems in this cover song treasure hunt!",
+    "position": 37
+  },
+  {
+    "id": "i-sv7vDKmsJ5",
+    "section": "game",
+    "key": "result-11-copy",
+    "text": "You're a cover song whisperer, keep guessing those tunes!",
+    "position": 38
+  },
+  {
+    "id": "i-U2SA3hDHKm",
+    "section": "game",
+    "key": "result-12-copy",
+    "text": "You're like a mischievous melody magician, conjuring up the right answers!",
+    "position": 39
+  },
+  {
+    "id": "i-_DB_5jBUTk",
+    "section": "game",
+    "key": "result-13-copy",
+    "text": "You're the 'Cover Crusader,' fearlessly tackling these musical mysteries!",
+    "position": 40
+  },
+  {
+    "id": "i-PzkmYaq7GN",
+    "section": "game",
+    "key": "result-14-copy",
+    "text": "You're hitting all the right notes, cover songs don't stand a chance!",
+    "position": 41
+  },
+  {
+    "id": "i-HnLfXfygu5",
+    "section": "game",
+    "key": "result-15-copy",
+    "text": "You're a cover song guru, the music world bows to your knowledge!",
+    "position": 42
+  },
+  {
+    "id": "i-ZKa9YP1Db1",
+    "section": "game",
+    "key": "result-16-copy",
+    "text": "You're so close to perfection, cover songs are trembling!",
+    "position": 43
+  },
+  {
+    "id": "i-C3cSUF0Hgf",
+    "section": "game",
+    "key": "result-17-copy",
+    "text": "You achieve the legendary status of 'Master of the CoverSongs”",
+    "position": 44
+  },
+  {
+    "id": "i-vOQUnxfZZ7",
+    "section": "game",
+    "key": "result-0-copy",
+    "text": "Well, you've certainly mastered the art of surprise with these unexpected answers!",
+    "position": 27
+  },
+  {
+    "id": "i-DaulJf9wIl",
+    "section": "game",
+    "key": "result-17-hl",
+    "text": "Congrats! This was the ultimate round!",
+    "position": 26
+  },
+  {
+    "id": "i-UlLKT8tC5_",
+    "section": "game",
+    "key": "result-16-hl",
+    "text": "Almost there, victory in your grasp!",
+    "position": 25
+  },
+  {
+    "id": "i-CRchmDR4td",
+    "section": "game",
+    "key": "result-15-hl",
+    "text": "Nailing those tunes, note by note!",
+    "position": 24
+  },
+  {
+    "id": "i-VHB4jsiLSf",
+    "section": "game",
+    "key": "result-14-hl",
+    "text": "Unveiling the melodies, one by one!",
+    "position": 23
+  },
+  {
+    "id": "i-WJGuSCBoNf",
+    "section": "game",
+    "key": "result-13-hl",
+    "text": "Quest for accuracy continues!",
+    "position": 22
+  },
+  {
+    "id": "i-Vg8Af-WwGJ",
+    "section": "game",
+    "key": "result-12-hl",
+    "text": "Defying the odds!",
+    "position": 21
+  },
+  {
+    "id": "i-CyoLxKCHwr",
+    "section": "game",
+    "key": "result-11-hl",
+    "text": "Uncovering true melodies!",
+    "position": 20
+  },
+  {
+    "id": "i-Guc3UEDq9Y",
+    "section": "game",
+    "key": "result-10-hl",
+    "text": "Mastering cover song detection!",
+    "position": 19
+  },
+  {
+    "id": "i-XrGzO7QH1w",
+    "section": "game",
+    "key": "result-9-hl",
+    "text": "Victory is within reach!",
+    "position": 18
+  },
+  {
+    "id": "i-HsdUq0ZjEY",
+    "section": "game",
+    "key": "result-8-hl",
+    "text": "Challenging cover songs!",
+    "position": 17
+  },
+  {
+    "id": "i-ksgFTI49ZV",
+    "section": "game",
+    "key": "result-7-hl",
+    "text": "You're dancing to the rhythm of cover song detective!",
+    "position": 16
+  },
+  {
+    "id": "i-5bVryHG5So",
+    "section": "game",
+    "key": "result-6-hl",
+    "text": "Learning from each miss!",
+    "position": 15
+  },
+  {
+    "id": "i-q3BTBxyxy0",
+    "section": "game",
+    "key": "result-5-hl",
+    "text": "Rising from mistakes!",
+    "position": 14
+  },
+  {
+    "id": "i-QVix2w02us",
+    "section": "game",
+    "key": "result-4-hl",
+    "text": "Progressing with each guess!",
+    "position": 13
+  },
+  {
+    "id": "i-kS9s3qJYSn",
+    "section": "game",
+    "key": "result-3-hl",
+    "text": "Rising from the ashes of incorrect answers!",
+    "position": 12
+  },
+  {
+    "id": "i-63TdFUyaQ9",
+    "section": "game",
+    "key": "result-2-hl",
+    "text": "Building cover song skills!",
+    "position": 11
+  },
+  {
+    "id": "i-u33S9ymnNu",
+    "section": "game",
+    "key": "result-1-hl",
+    "text": "Unveiling the mysteries, one incorrect guess at a time!",
+    "position": 10
+  },
+  {
+    "id": "i-VIFfqtwiiD",
+    "section": "game",
+    "key": "result-0-hl",
+    "text": "Keep going! Unveil those covers!",
+    "position": 9
+  },
+  {
+    "id": "i-SqY8KT18OK",
+    "section": "about",
+    "key": "lead-in",
+    "text": "Welcome to our immersive world of musical exploration, where we proudly present the Cover-Songs Project. This endeavor was born out of our deep passion for music and our unwavering desire to celebrate the art of interpretation and reinvention.",
+    "position": 5
+  },
+  {
+    "id": "i-RY39PEL4oi",
+    "section": "about",
+    "key": "copy",
+    "text": "At 17GRAD, we believe that music is a universal language that connects us all. It has the power to evoke emotions, transcend boundaries, and inspire endless possibilities. With this project, we aim to shine a spotlight on the incredible journey that occurs when artists reinterpret and breathe new life into existing songs.\n\nWe understand that music is subjective, and opinions on whether a cover version surpasses the original can vary greatly. That's why we created this platform – to offer you a space where you can delve into the artwork, immerse yourself in the melodies, and form your own judgments.\n\nThis project is a testament to our commitment to pushing creative boundaries and embracing the spirit of experimentation. We love uncovering hidden gems, exploring different genres, and showcasing the immense talent of both established and emerging artists.\n\nJoin us on this musical adventure as we celebrate the magic that occurs when songs are reimagined and given new perspectives. Discover captivating cover versions, appreciate the artistry behind each rendition, and let the music inspire and ignite your own creative spark.\n\nAt 17GRAD, we invite you to listen, experience, and decide for yourself – does the cover version outshine the original? Together, let's embark on a journey that celebrates the ever-evolving nature of music and the boundless possibilities it presents.",
+    "position": 6
+  },
+  {
+    "id": "i-6vj3Xw2fS_",
+    "section": "startpage",
+    "key": "footer",
+    "text": "by 17°Studio",
+    "position": 4
+  },
+  {
+    "id": "i-AIbRueDkWk",
+    "section": "startpage",
+    "key": "button",
+    "text": "Enter",
+    "position": 3
+  },
+  {
+    "id": "i-DvTGujaY63",
+    "section": "startpage",
+    "key": "logo",
+    "text": "Cover Songs",
+    "position": 0
+  },
+  {
+    "id": "i-t_SmPvmMhU",
+    "section": "startpage",
+    "key": "headline",
+    "text": "A Webdesign Experiment where Music Meets Artistic Expression",
+    "position": 1
+  },
+  {
+    "id": "i-FqCuczmlqS",
+    "section": "startpage",
+    "key": "copy",
+    "text": "Engage with an array of original compositions and their remarkable cover interpretations. Immerse yourself in the audio-visual feast, as you ponder which versions elevate the songs to new heights.\n\nWitness the fusion of passion, creativity, and cutting-edge web design that defines 17°Studio.",
+    "position": 2
+  }
+]

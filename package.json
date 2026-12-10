@@ -1,0 +1,40 @@
+{
+  "name": "cover-songs",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "^24.15.0",
+    "pnpm": "11.25.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env ./node_modules/@react-router/dev/bin.cjs dev --host 127.0.0.1 --port 3000",
+    "build": "react-router build",
+    "start": "node --env-file-if-exists=.env ./node_modules/@react-router/serve/bin.cjs ./server.mjs",
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:integration": "pnpm build && node --test tests/routes.test.mjs",
+    "check": "pnpm typecheck && pnpm test && pnpm test:integration",
+    "db:init": "node --env-file-if-exists=.env scripts/db-init.ts",
+    "db:import": "node --env-file-if-exists=.env scripts/db-import.ts",
+    "db:backup": "node --env-file-if-exists=.env scripts/db-backup.ts",
+    "db:coda": "node --env-file-if-exists=.env scripts/coda-import.ts"
+  },
+  "dependencies": {
+    "@react-router/node": "8.5.1",
+    "@react-router/serve": "8.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.1",
+    "isbot": "5.2.3"
+  },
+  "devDependencies": {
+    "@react-router/dev": "8.5.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.7"
+  }
+}

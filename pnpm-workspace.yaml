@@ -1,0 +1,21 @@
+# Supply-chain policy — see docs/dependency-policy.md
+
+# Only install versions published at least 7 days ago (minutes: 7 × 24 × 60).
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+
+# Refuse a version whose publish trust (provenance / trusted publisher)
+# is weaker than earlier releases of the same package.
+trustPolicy: no-downgrade
+
+# Transitive deps only from the registry (no git or tarball URLs).
+blockExoticSubdeps: true
+
+# No dependency lifecycle scripts; fail if one would need to run.
+allowBuilds: {}
+strictDepBuilds: true
+
+saveExact: true
+engineStrict: true
+strictPeerDependencies: true

@@ -1,0 +1,71 @@
+# Architecture
+
+## One application, one local database
+
+React Router 8 runs in framework mode with server rendering, route loaders, and form actions. Vite builds the browser and Node bundles. `@react-router/serve` runs the production server; there is no custom Express layer to maintain.
+
+`server.mjs` re-exports the generated server build and supplies the public host
+from `APP_URL` as React Router's runtime `allowedActionOrigins`. This lets an HTTPS
+reverse proxy forward requests to the Node server over HTTP. The allowlist
+contains one exact host; the root middleware still requires the complete public
+origin, including its scheme. This uses the framework's documented
+[runtime action-origin setting](https://reactrouter.com/api/framework-conventions/react-router.config.ts#allowedactionorigins).
+
+Node's `node:sqlite` module stores the catalogue, text, and anonymous game state. The app has no ORM, remote database dependency, state-management library, client-side API cache, or separate JSON REST layer for its own pages. At this catalogue size, straightforward prepared SQL and short synchronous transactions keep the behavior easy to follow. Node 24 documents its SQLite API as release candidate; the runtime version is pinned. See the [matching Node documentation](https://nodejs.org/download/release/v24.22.1/docs/api/sqlite.html).
+
+## Responsibilities
+
+| Location                     | Responsibility                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `app/root.tsx`               | Document, visible navigation, error boundary, optional profile, response headers, and same-origin mutation guard. |
+| `app/routes/`                | Parse route input; call server functions; compose the page. Loaders read data and actions change game/auth state. |
+| `app/components/`            | Artwork fallback, track/player presentation, paired playback, and other-cover navigation.                         |
+| `app/lib/models.ts`          | Normalized shared types.                                                                                          |
+| `app/lib/database.server.ts` | Schema and initial seed, validation, and atomic content import.                                                   |
+| `app/lib/catalog.server.ts`  | Bounded search, filters, pairing, content, and statistics.                                                        |
+| `app/lib/game.server.ts`     | Seven-round state machine, unbiased question selection, scoring, expiry, and transactional transitions.           |
+| `app/lib/http.server.ts`     | Anonymous game cookie, origin guard, and bounded form parsing.                                                    |
+| `app/lib/spotify.server.ts`  | Optional PKCE profile connection. Provider tokens never reach the browser.                                        |
+| `scripts/`                   | Explicit local database initialization, imports, Coda pagination/normalization, and backups.                      |
+| `tests/`                     | Unit and production route integration tests.                                                                      |
+| `server.mjs`                 | Runtime public-host allowlist around the generated server build, used by the standard production server.          |
+
+Server-only modules use `.server.ts` so the framework rejects accidental client imports. Imports with explicit `.ts` extensions allow Node 24 to run scripts/tests directly, without ts-node or another transpiler.
+
+## Routes
+
+| Route                      | Behavior                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                        | Select or restore an original/cover pair. `song` and `cover` contain stable IDs. Random selections redirect to a canonical URL.                  |
+| `/?name=...`               | Resolve old exact song-name links, then redirect to stable IDs. Links to covers retain that cover.                                               |
+| `/browser`                 | Search and filter the collection. `q`, `kind`, `genre`, and `page` keep state in the URL. The old `song=originals/covers` parameter is accepted. |
+| `/gamer` GET               | Render the intro, current question, reveal, or final result from SQLite.                                                                         |
+| `/gamer` POST              | Start, answer, advance, or restart through an explicit action intent.                                                                            |
+| `/about`                   | Studio context, original imported about copy, and linked artwork.                                                                                |
+| `/spotify/connect` POST    | Begin optional Spotify profile authorization.                                                                                                    |
+| `/callback` GET            | Validate OAuth state, exchange the code, fetch a public profile, and discard the tokens.                                                         |
+| `/spotify/disconnect` POST | Clear local profile/OAuth cookies.                                                                                                               |
+
+Loaders use React Router 8's normalized `url` argument for query handling. Metadata uses `loaderData`. Middleware is enabled by default in v8; no old future flags or `react-router-dom` package are used. See [React Router framework documentation](https://reactrouter.com/start/framework/route-module).
+
+## State and playback
+
+URL parameters own discovery and filtering state. SQLite owns every game answer and score. A random opaque HttpOnly cookie identifies an anonymous game; the browser does not submit an authoritative score. Forms also include the rendered game ID and round so stale tabs cannot mutate a replacement game or skip rounds. Games last 24 hours.
+
+The UI has explicit intro, question, reveal, and complete states. Visual styling does not drive state changes. There are no gameplay timeouts, manual class mutations, DOM-based score calculations, or timers to clean up. After a game transition, focus moves to its new heading without stealing focus on initial load.
+
+Only the current question is sent before a guess, without its classification or original reference. This is a casual discovery game, not an anti-cheating system: the public catalogue and external Spotify recording remain discoverable.
+
+The paired player keeps one active track ID in React state. Loading one Spotify iframe unmounts the other so their audio cannot overlap. The rest of the page does not wait for Spotify. Artwork uses alternate → base → local visual fallback. CSS handles layout and transitions, including reduced-motion preferences.
+
+## Trust boundaries
+
+- SQL uses bound values; search escapes LIKE wildcard characters and caps result sizes.
+- Imports validate IDs, relationships, HTTPS URLs, colors, and content before writing.
+- Imported text is displayed as React text. No `dangerouslySetInnerHTML`, external oEmbed HTML injection, or token-bearing API query strings remain.
+- Mutation requests must come from the configured app origin. Game form bodies are read with a 4 KiB limit.
+- Dynamic HTML and data responses use private/no-store caching, preventing one visitor's game or profile from becoming another visitor's cached page.
+- OAuth has a stricter no-referrer response policy, preserved by the root middleware.
+- Import/backup operations are local CLI commands. There are no public content mutation endpoints.
+
+Static assets retain the framework server's normal asset caching. A persistent local filesystem is required; this design is intentionally small and does not synchronize independent replicas.

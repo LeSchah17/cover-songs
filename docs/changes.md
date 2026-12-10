@@ -1,0 +1,51 @@
+# What changed
+
+## Preserved
+
+- All 200 supplied recordings: 84 originals and 116 covers, with complete relationships.
+- All 63 supplied text entries and existing stable Coda IDs.
+- Original/cover comparison, random discovery, and alternative covers.
+- Browsing originals and covers.
+- The seven-song guessing game, answer reveal, score, review list, and replay.
+- The about page, studio/contact links, and supplied branding SVG assets.
+- Old song-name links and old originals/covers browse parameters.
+- Optional Spotify profile connection, rebuilt using a currently supported authorization flow.
+- Optional Coda importing, moved to an explicit local command.
+
+## Clearer interface
+
+The four areas are visible in the header: **Discover**, **Explore**, **The game**, and **About**. The initial blocking overlay and full-screen animated menu are gone. The user can see what the app does immediately.
+
+Discovery keeps the original split comparison concept and record-specific colors. Artist, title, original/cover label, album, and player controls are explicit. “Surprise me” has a clear label. Alternate covers remain one click away.
+
+Explore uses a responsive artwork grid with artist/title/album search, type and genre filters, result counts, empty states, and pagination. It replaces the fragile carousel and its DOM/class bookkeeping. Filter state is bookmarkable.
+
+The game introduces its three steps, displays progress and the current score, reveals each answer without timed overlays, and provides a final review of all seven songs. The round survives a refresh or navigation away. Keyboard focus follows the game steps.
+
+The blue/lime studio identity remains. Typography uses reliable local system fonts, because the original archive referenced font files that were not included. Layouts adapt to narrow screens without user-agent sniffing. Controls have visible keyboard focus, accessible labels, and reduced-motion treatment.
+
+## Bugs and complexity removed
+
+| Previous issue                                                           | New behavior                                                                                            |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Near-identical original and cover player components.                     | One reusable track card and Spotify player.                                                             |
+| Duplicate fetches from watchers and mounted hooks.                       | Server loaders provide the data once for each navigation.                                               |
+| Arbitrary timers and direct DOM mutations drive game transitions.        | Explicit persisted game state and transactional actions.                                                |
+| Questions can repeat or reveal a related song later.                     | Seven distinct original-song families are chosen per game.                                              |
+| Double clicks or stale requests can change state unpredictably.          | First answer wins; game ID and round checks prevent stale mutations.                                    |
+| Random pair URLs are unstable on refresh.                                | Every selected pair resolves to canonical original and cover IDs.                                       |
+| Raw oEmbed/Coda HTML is inserted into the page.                          | Constructed Spotify iframe URLs and escaped plain text.                                                 |
+| Implicit Spotify grant, unchecked state, tokens in query strings.        | Authorization Code + PKCE, checked random state, short-lived signed cookies, discarded provider tokens. |
+| Public GET imports, incomplete Coda pagination, early success responses. | Local CLI import, all pages fetched first, full validation, one atomic database update.                 |
+| Runtime JSON imports can stay stale after writes.                        | SQLite is the runtime source of truth.                                                                  |
+| Missing image/Spotify data can block the whole screen.                   | Catalogue remains available, artwork has fallbacks, external listening links remain visible.            |
+| npm and Yarn lockfiles coexist; hoisting hides undeclared dependencies.  | One real pnpm lockfile, exact versions, strict peers, and the seven-day policy.                         |
+| Missing local fonts/favicons and an undeclared Axios import.             | Available typography, a real SVG favicon, and native server fetch.                                      |
+
+## Deliberate boundaries
+
+The carousel, decorative rotating menu, forced intro, and animation timers were replaced. There is no admin dashboard, local audio download, Spotify playback SDK, cloud database, or new deployment service.
+
+Local SQLite stores metadata and game state. Spotify and remote artwork still require internet access. Profile connection does not grant or control playback; it remains optional.
+
+All imported content is retained, including historical game copy for scores above seven and old intro text. Only relevant entries are used by the new interface. Coda-specific data wrappers and conversion logic are confined to the import script rather than carried through the app.
