@@ -8,15 +8,16 @@ import {
   GAME_LIFETIME_MS,
   getGame,
   nextRound,
+  parseTicket,
   submitGuess,
 } from "../app/lib/game.server.ts";
 
 test("question responses never contain answer fields or future questions", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
-    const game = getGame(id, db)!;
-    assert.equal(id.length, 43);
+    const ticket = createGame(db);
+    const game = getGame(ticket, db)!;
+    assert.equal(ticket.id.length, 43);
     assert.equal(game.phase, "question");
     const serialized = JSON.stringify(game);
     for (const field of [
@@ -27,6 +28,10 @@ test("question responses never contain answer fields or future questions", () =>
       "pair",
     ])
       assert.ok(!serialized.includes(`\"${field}\"`));
+    for (const [songId, partnerId] of ticket.rounds.slice(1)) {
+      assert.ok(!serialized.includes(songId));
+      assert.ok(!serialized.includes(partnerId));
+    }
     assert.equal(game.roundNumber, 1);
     assert.equal(game.totalRounds, 7);
     assert.equal(game.score, 0);
@@ -38,11 +43,11 @@ test("question responses never contain answer fields or future questions", () =>
 test("seven unique families produce seven answers, a stable score, and a completed game", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
+    let ticket = createGame(db);
     const seen = new Set<string>();
     let expectedScore = 0;
     for (let round = 1; round <= 7; round++) {
-      const question = getGame(id, db)!;
+      const question = getGame(ticket, db)!;
       if (question.phase !== "question") throw new Error("Expected question");
       const song = getSong(question.song.id, db)!;
       const family = song.originalId ?? song.id;
@@ -56,16 +61,16 @@ test("seven unique families produce seven answers, a stable score, and a complet
             ? "original"
             : "cover";
       if (guess === correctGuess) expectedScore++;
-      const reveal = submitGuess(id, round, guess, db);
+      ticket = submitGuess(ticket, round, guess, db);
+      const reveal = getGame(ticket, db)!;
       assert.equal(reveal.phase, "reveal");
       assert.equal(reveal.score, expectedScore);
-      assert.deepEqual(getGame(id, db), reveal);
       if (reveal.phase !== "reveal") throw new Error("Expected reveal");
       assert.equal(reveal.history.length, round);
       assert.equal(reveal.pair.cover.originalId, reveal.pair.original.id);
-      nextRound(id, round, db);
+      ticket = nextRound(ticket, round, db);
     }
-    const complete = getGame(id, db)!;
+    const complete = getGame(ticket, db)!;
     assert.equal(complete.phase, "complete");
     assert.equal(complete.score, 4);
     assert.equal(complete.roundNumber, 7);
@@ -79,18 +84,10 @@ test("seven unique families produce seven answers, a stable score, and a complet
 test("duplicate and conflicting answer posts cannot inflate or change the score", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
-    const first = submitGuess(id, 1, "original", db);
-    assert.deepEqual(submitGuess(id, 1, "original", db), first);
-    assert.deepEqual(submitGuess(id, 1, "cover", db), first);
-    assert.equal(
-      db
-        .prepare(
-          "SELECT count(*) AS count FROM game_rounds WHERE game_id = ? AND guess IS NOT NULL",
-        )
-        .get(id)!.count,
-      1,
-    );
+    const answered = submitGuess(createGame(db), 1, "original", db);
+    assert.deepEqual(submitGuess(answered, 1, "original", db), answered);
+    assert.deepEqual(submitGuess(answered, 1, "cover", db), answered);
+    assert.deepEqual(answered.guesses, ["original"]);
   } finally {
     db.close();
   }
@@ -99,69 +96,87 @@ test("duplicate and conflicting answer posts cannot inflate or change the score"
 test("stale tabs, skipped questions, and invalid choices cannot advance the game", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
+    const ticket = createGame(db);
     assert.throws(
-      () => nextRound(id, 1, db),
+      () => nextRound(ticket, 1, db),
       (error) => error instanceof GameError && error.status === 409,
     );
     assert.throws(
-      () => submitGuess(id, 1, "anything" as "original", db),
+      () => submitGuess(ticket, 1, "anything" as "original", db),
       (error) => error instanceof GameError && error.status === 400,
     );
     assert.throws(
-      () => submitGuess(id, 2, "original", db),
+      () => submitGuess(ticket, 2, "original", db),
       (error) => error instanceof GameError && error.status === 409,
     );
-    submitGuess(id, 1, "original", db);
-    nextRound(id, 1, db);
+    const second = nextRound(submitGuess(ticket, 1, "original", db), 1, db);
     assert.throws(
-      () => nextRound(id, 1, db),
+      () => nextRound(second, 1, db),
       (error) => error instanceof GameError && error.status === 409,
     );
     assert.throws(
-      () => submitGuess(id, 1, "cover", db),
+      () => submitGuess(second, 1, "cover", db),
       (error) => error instanceof GameError && error.status === 409,
     );
-    assert.equal(getGame(id, db)!.roundNumber, 2);
+    assert.equal(getGame(second, db)!.roundNumber, 2);
   } finally {
     db.close();
   }
 });
 
-test("expired and unknown game IDs cannot be resumed or mutated", () => {
+test("expired games and games with changed catalogue pairs cannot be resumed", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
-    db.prepare("UPDATE games SET created_at = ? WHERE id = ?").run(
-      Date.now() - GAME_LIFETIME_MS - 1000,
-      id,
-    );
-    assert.equal(getGame(id, db), null);
-    assert.equal(getGame("invalid", db), null);
+    const ticket = createGame(db);
+    const expired = {
+      ...ticket,
+      createdAt: Date.now() - GAME_LIFETIME_MS - 1000,
+    };
+    assert.equal(getGame(expired, db), null);
     assert.throws(
-      () => submitGuess(id, 1, "original", db),
+      () => submitGuess(expired, 1, "original", db),
       (error) => error instanceof GameError && error.status === 404,
     );
-    createGame(db);
-    assert.equal(
-      db.prepare("SELECT id FROM games WHERE id = ?").get(id),
-      undefined,
-    );
+    assert.equal(getGame({ ...ticket, createdAt: Date.now() + 60_000 }, db), null);
+    const [songId, partnerId] = ticket.rounds[0]!;
+    const song = getSong(songId, db)!;
+    const coverId = song.isOriginal ? partnerId : songId;
+    db.prepare("DELETE FROM songs WHERE id = ?").run(coverId);
+    assert.equal(getGame(ticket, db), null);
   } finally {
     db.close();
   }
 });
 
-test("a small or empty collection fails cleanly without a partial game", () => {
+test("only structurally valid tickets are accepted", () => {
+  const db = createDatabase(":memory:");
+  try {
+    const ticket = createGame(db);
+    assert.deepEqual(parseTicket(JSON.parse(JSON.stringify(ticket))), ticket);
+    for (const invalid of [
+      null,
+      "ticket",
+      { ...ticket, id: "short" },
+      { ...ticket, rounds: ticket.rounds.slice(1) },
+      { ...ticket, rounds: [["<script>", "x"], ...ticket.rounds.slice(1)] },
+      { ...ticket, guesses: ["maybe"] },
+      { ...ticket, round: 3, guesses: [] },
+      { ...ticket, round: 8, guesses: ["cover"] },
+      { ...ticket, round: 1.5 },
+      { ...ticket, createdAt: "now" },
+    ])
+      assert.equal(parseTicket(invalid), null);
+  } finally {
+    db.close();
+  }
+});
+
+test("a small or empty collection fails cleanly", () => {
   const db = createDatabase(":memory:", { seed: false });
   try {
     assert.throws(
       () => createGame(db),
       (error) => error instanceof GameError && error.status === 503,
-    );
-    assert.equal(
-      db.prepare("SELECT count(*) AS count FROM games").get()!.count,
-      0,
     );
   } finally {
     db.close();

@@ -1,25 +1,84 @@
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  randomBytes,
+} from "node:crypto";
 import { createCookie } from "react-router";
 
-// The ID grants access only to one anonymous game. It contains no score or answer.
+const secure =
+  new URL(process.env.APP_URL || "http://127.0.0.1:3000").protocol === "https:";
+
+// The game state travels in this cookie. It is encrypted and authenticated, so
+// visitors can neither read upcoming songs or answers nor change their score.
 const gameCookie = createCookie("cover-game", {
   httpOnly: true,
   sameSite: "lax",
-  secure:
-    new URL(process.env.APP_URL || "http://127.0.0.1:3000").protocol ===
-    "https:",
+  secure,
   path: "/",
   maxAge: 60 * 60 * 24,
 });
+const CONTEXT = Buffer.from("cover-game:v1");
+const MAX_SEALED_LENGTH = 2048;
+let developmentKey: Buffer | undefined;
 
-export async function readGameId(request: Request): Promise<string | null> {
-  const value: unknown = await gameCookie.parse(request.headers.get("Cookie"));
-  return typeof value === "string" && /^[a-zA-Z0-9_-]{32,128}$/.test(value)
-    ? value
-    : null;
+function gameKey() {
+  const secret = process.env.SESSION_SECRET;
+  if (secret && secret.length >= 32)
+    return createHash("sha256").update(CONTEXT).update(secret).digest();
+  if (secure)
+    throw new Error(
+      "Set SESSION_SECRET to at least 32 random characters; it encrypts the game cookie.",
+    );
+  // Local development without a secret: games last until the server restarts.
+  developmentKey ??= randomBytes(32);
+  return developmentKey;
 }
 
-export function gameCookieHeader(id: string) {
-  return gameCookie.serialize(id);
+export function sealGameState(value: unknown): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", gameKey(), iv);
+  cipher.setAAD(CONTEXT);
+  const body = Buffer.concat([
+    cipher.update(JSON.stringify(value), "utf8"),
+    cipher.final(),
+  ]);
+  return Buffer.concat([iv, cipher.getAuthTag(), body]).toString("base64url");
+}
+
+export function openGameState(sealed: unknown): unknown {
+  if (
+    typeof sealed !== "string" ||
+    sealed.length > MAX_SEALED_LENGTH ||
+    !/^[A-Za-z0-9_-]+$/.test(sealed)
+  )
+    return null;
+  const bytes = Buffer.from(sealed, "base64url");
+  if (bytes.length < 29) return null;
+  try {
+    const decipher = createDecipheriv(
+      "aes-256-gcm",
+      gameKey(),
+      bytes.subarray(0, 12),
+    );
+    decipher.setAAD(CONTEXT);
+    decipher.setAuthTag(bytes.subarray(12, 28));
+    const text = Buffer.concat([
+      decipher.update(bytes.subarray(28)),
+      decipher.final(),
+    ]).toString("utf8");
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+export async function readGameState(request: Request): Promise<unknown> {
+  return openGameState(await gameCookie.parse(request.headers.get("Cookie")));
+}
+
+export function gameCookieHeader(state: unknown) {
+  return gameCookie.serialize(sealGameState(state));
 }
 
 export function assertSameOrigin(request: Request) {

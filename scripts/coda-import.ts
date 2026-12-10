@@ -27,7 +27,7 @@ try {
   try {
     const result = importCatalog(db, songs, content);
     console.log(
-      `Imported ${result.songs} tracks and ${result.content} content entries. Expired ${result.expiredGames} affected games.`,
+      `Imported ${result.songs} tracks and ${result.content} content entries.`,
     );
   } finally {
     db.close();

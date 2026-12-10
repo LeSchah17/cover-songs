@@ -30,7 +30,7 @@ The blue/lime studio identity remains. Typography uses reliable local system fon
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | Near-identical original and cover player components.                     | One reusable track card and Spotify player.                                                             |
 | Duplicate fetches from watchers and mounted hooks.                       | Server loaders provide the data once for each navigation.                                               |
-| Arbitrary timers and direct DOM mutations drive game transitions.        | Explicit persisted game state and transactional actions.                                                |
+| Arbitrary timers and direct DOM mutations drive game transitions.        | Explicit game state in an encrypted cookie and validated actions.                                       |
 | Questions can repeat or reveal a related song later.                     | Seven distinct original-song families are chosen per game.                                              |
 | Double clicks or stale requests can change state unpredictably.          | First answer wins; game ID and round checks prevent stale mutations.                                    |
 | Random pair URLs are unstable on refresh.                                | Every selected pair resolves to canonical original and cover IDs.                                       |
@@ -46,6 +46,6 @@ The blue/lime studio identity remains. Typography uses reliable local system fon
 
 The carousel, decorative rotating menu, forced intro, and animation timers were replaced. There is no admin dashboard, local audio download, Spotify playback SDK, cloud database, or new deployment service.
 
-Local SQLite stores metadata and game state. Spotify and remote artwork still require internet access. Profile connection does not grant or control playback; it remains optional.
+Local SQLite stores metadata; game state lives in an encrypted cookie. Spotify and remote artwork still require internet access. Profile connection does not grant or control playback; it remains optional.
 
 All imported content is retained, including historical game copy for scores above seven and old intro text. Only relevant entries are used by the new interface. Coda-specific data wrappers and conversion logic are confined to the import script rather than carried through the app.

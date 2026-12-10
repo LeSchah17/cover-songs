@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import {
   createDatabase,
@@ -150,36 +151,42 @@ test("invalid catalogs cannot partially update persistent data", () => {
   }
 });
 
-test("an unchanged import keeps games; a changed track expires affected games", () => {
+test("imports report processed records; only a broken pair ends a running game", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
-    const game = getGame(id, db)!;
-    assert.equal(game.phase, "question");
+    const ticket = createGame(db);
+    const game = getGame(ticket, db)!;
+    if (game.phase !== "question") throw new Error("Expected question");
     assert.deepEqual(importCatalog(db, catalog, content), {
       songs: 200,
       content: 63,
-      expiredGames: 0,
     });
-    assert.ok(getGame(id, db));
-    if (game.phase !== "question") throw new Error("Expected question");
     const changed = structuredClone(catalog);
     changed.find((song) => song.id === game.song.id)!.info = "Updated metadata";
-    assert.equal(importCatalog(db, changed, content).expiredGames, 1);
-    assert.equal(getGame(id, db), null);
+    importCatalog(db, changed, content);
+    assert.ok(getGame(ticket, db), "metadata edits keep the answer stable");
+    const [songId, partnerId] = ticket.rounds[0]!;
+    const coverId = getSong(songId, db)!.isOriginal ? partnerId : songId;
+    const otherOriginal = catalog.find(
+      (song) =>
+        song.isOriginal &&
+        song.id !== songId &&
+        song.id !== partnerId,
+    )!;
+    changed.find((song) => song.id === coverId)!.originalId = otherOriginal.id;
+    importCatalog(db, changed, content);
+    assert.equal(getGame(ticket, db), null);
   } finally {
     db.close();
   }
 });
 
-test("a SQL conflict rolls back song updates and game expiration together", () => {
+test("a SQL conflict rolls back song updates", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
-    const game = getGame(id, db)!;
-    if (game.phase !== "question") throw new Error("Expected question");
+    const song = catalog[0]!;
     const changed = structuredClone(catalog);
-    changed.find((song) => song.id === game.song.id)!.info = "Must roll back";
+    changed[0]!.info = "Must roll back";
     const conflictingContent = [
       { ...content[0]!, id: "new-id-with-existing-section-and-key" },
     ];
@@ -187,8 +194,7 @@ test("a SQL conflict rolls back song updates and game expiration together", () =
       () => importCatalog(db, changed, conflictingContent),
       /UNIQUE/,
     );
-    assert.equal(getSong(game.song.id, db)!.info, "");
-    assert.ok(getGame(id, db));
+    assert.equal(getSong(song.id, db)!.info, song.info);
   } finally {
     db.close();
   }
@@ -216,11 +222,9 @@ test("partial upserts cannot turn the parent of existing covers into another cov
 test("failed imports restore their savepoint when the caller already owns a transaction", () => {
   const db = createDatabase(":memory:");
   try {
-    const id = createGame(db);
-    const game = getGame(id, db)!;
-    if (game.phase !== "question") throw new Error("Expected question");
+    const song = catalog[0]!;
     const changed = structuredClone(catalog);
-    changed.find((song) => song.id === game.song.id)!.info = "Must roll back";
+    changed[0]!.info = "Must roll back";
     db.exec("BEGIN IMMEDIATE");
     assert.throws(
       () =>
@@ -231,8 +235,7 @@ test("failed imports restore their savepoint when the caller already owns a tran
     );
     assert.equal(db.isTransaction, true);
     db.exec("COMMIT");
-    assert.equal(getSong(game.song.id, db)!.info, "");
-    assert.ok(getGame(id, db));
+    assert.equal(getSong(song.id, db)!.info, song.info);
   } finally {
     db.close();
   }
@@ -244,17 +247,17 @@ test("a game read stays consistent when another connection imports changes betwe
   const reader = createDatabase(path);
   const writer = createDatabase(path);
   try {
-    const id = createGame(reader);
-    const before = getGame(id, reader)!;
+    const ticket = createGame(reader);
+    const before = getGame(ticket, reader)!;
     if (before.phase !== "question") throw new Error("Expected question");
     const changed = structuredClone(catalog);
-    changed.find((song) => song.id === before.song.id)!.info =
+    changed.find((song) => song.id === before.song.id)!.title =
       "Updated by another connection";
     const prepare = reader.prepare.bind(reader);
     let imported = false;
     reader.prepare = (sql) => {
       const statement = prepare(sql);
-      if (sql.startsWith("SELECT current_round") && !imported) {
+      if (sql === "SELECT * FROM songs WHERE id = ?" && !imported) {
         const get = statement.get;
         statement.get = (...parameters: unknown[]) => {
           const result = Reflect.apply(
@@ -263,18 +266,52 @@ test("a game read stays consistent when another connection imports changes betwe
             parameters,
           ) as ReturnType<typeof statement.get>;
           imported = true;
-          assert.equal(importCatalog(writer, changed, []).expiredGames, 1);
+          importCatalog(writer, changed, []);
           return result;
         };
       }
       return statement;
     };
-    assert.deepEqual(getGame(id, reader), before);
+    assert.deepEqual(getGame(ticket, reader), before);
     assert.equal(imported, true);
-    assert.equal(getGame(id, reader), null);
+    const after = getGame(ticket, reader)!;
+    if (after.phase !== "question") throw new Error("Expected question");
+    assert.equal(after.song.title, "Updated by another connection");
   } finally {
     reader.close();
     writer.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("a version 1 database drops its game tables and keeps the catalogue", () => {
+  const directory = mkdtempSync(join(tmpdir(), "cover-songs-migration-"));
+  const path = join(directory, "local.sqlite");
+  try {
+    createDatabase(path).close();
+    const legacy = new DatabaseSync(path);
+    legacy.exec(`
+      CREATE TABLE games (id TEXT PRIMARY KEY);
+      CREATE TABLE game_rounds (game_id TEXT REFERENCES games(id));
+      PRAGMA user_version = 1;
+    `);
+    legacy.close();
+    const db = createDatabase(path);
+    try {
+      assert.equal(db.prepare("PRAGMA user_version").get()!.user_version, 2);
+      assert.equal(
+        db
+          .prepare(
+            "SELECT count(*) AS count FROM sqlite_master WHERE name IN ('games', 'game_rounds')",
+          )
+          .get()!.count,
+        0,
+      );
+      assert.deepEqual(getStats(db), { songs: 200, originals: 84, covers: 116 });
+    } finally {
+      db.close();
+    }
+  } finally {
     rmSync(directory, { recursive: true, force: true });
   }
 });

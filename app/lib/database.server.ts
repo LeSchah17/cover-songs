@@ -2,8 +2,11 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { ContentEntry, Song } from "./models.ts";
+// Bundled with the server build, so a fresh database can always be seeded.
+import catalog from "../../data/catalog.json" with { type: "json" };
+import catalogContent from "../../data/content.json" with { type: "json" };
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 let database: DatabaseSync | undefined;
 
 export const songColumns = [
@@ -73,32 +76,18 @@ export function createDatabase(path: string, options: { seed?: boolean } = {}) {
           position INTEGER NOT NULL,
           UNIQUE (section, key)
         ) STRICT;
-        CREATE TABLE games (
-          id TEXT PRIMARY KEY,
-          current_round INTEGER NOT NULL DEFAULT 1 CHECK (current_round BETWEEN 1 AND 8),
-          created_at INTEGER NOT NULL
-        ) STRICT;
-        CREATE INDEX games_created_idx ON games(created_at);
-        CREATE TABLE game_rounds (
-          game_id TEXT NOT NULL REFERENCES games(id) ON DELETE CASCADE,
-          round_number INTEGER NOT NULL CHECK (round_number BETWEEN 1 AND 7),
-          song_id TEXT NOT NULL REFERENCES songs(id),
-          paired_song_id TEXT NOT NULL REFERENCES songs(id),
-          is_original INTEGER NOT NULL CHECK (is_original IN (0, 1)),
-          guess TEXT CHECK (guess IN ('original', 'cover')),
-          PRIMARY KEY (game_id, round_number)
-        ) STRICT;
-        CREATE INDEX game_rounds_song_idx ON game_rounds(song_id);
-        CREATE INDEX game_rounds_paired_song_idx ON game_rounds(paired_song_id);
-        PRAGMA user_version = 1;
+        PRAGMA user_version = 2;
       `);
       if (options.seed !== false) {
-        importCatalog(
-          db,
-          readJson("data/catalog.json"),
-          readJson("data/content.json"),
-        );
+        importCatalog(db, catalog, catalogContent);
       }
+    } else if (version === 1) {
+      // Version 2 keeps game state in an encrypted cookie instead of SQLite.
+      db.exec(`
+        DROP TABLE game_rounds;
+        DROP TABLE games;
+        PRAGMA user_version = 2;
+      `);
     }
     db.exec("COMMIT");
     return db;
@@ -109,10 +98,17 @@ export function createDatabase(path: string, options: { seed?: boolean } = {}) {
   }
 }
 
+function databasePath() {
+  const path = process.env.DATABASE_PATH?.trim();
+  if (path === ":memory:") return path;
+  if (path) return resolve(path);
+  // Serverless file systems are read-only and not shared: each instance builds
+  // its own read-only copy of the bundled catalogue in memory.
+  return process.env.VERCEL ? ":memory:" : resolve("data/cover-songs.sqlite");
+}
+
 export function getDatabase() {
-  database ??= createDatabase(
-    resolve(process.env.DATABASE_PATH || "data/cover-songs.sqlite"),
-  );
+  database ??= createDatabase(databasePath());
   return database;
 }
 
@@ -269,32 +265,17 @@ export function importCatalog(
       .slice(1)
       .map((column) => `${column}=excluded.${column}`)
       .join(",")}`);
-  const findSong = db.prepare(
-    `SELECT ${songColumns.join(",")} FROM songs WHERE id = ?`,
-  );
-  const expireGames = db.prepare(
-    "DELETE FROM games WHERE id IN (SELECT game_id FROM game_rounds WHERE song_id = ? OR paired_song_id = ?)",
-  );
   const upsertContent =
     db.prepare(`INSERT INTO content (id, section, key, text, position)
     VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET
     section=excluded.section, key=excluded.key, text=excluded.text, position=excluded.position`);
-  let expiredGames = 0;
   const ownsTransaction = !db.isTransaction;
   db.exec(ownsTransaction ? "BEGIN IMMEDIATE" : "SAVEPOINT catalog_import");
   try {
     for (const song of [...songs].sort(
       (a, b) => Number(b.isOriginal) - Number(a.isOriginal),
     )) {
-      const previous = findSong.get(song.id);
-      const values = songValues(song);
-      if (
-        previous &&
-        JSON.stringify(Object.values(previous)) !== JSON.stringify(values)
-      ) {
-        expiredGames += Number(expireGames.run(song.id, song.id).changes);
-      }
-      upsertSong.run(...values);
+      upsertSong.run(...songValues(song));
     }
     for (const entry of content)
       upsertContent.run(
@@ -324,5 +305,5 @@ export function importCatalog(
     );
     throw error;
   }
-  return { songs: songs.length, content: content.length, expiredGames };
+  return { songs: songs.length, content: content.length };
 }

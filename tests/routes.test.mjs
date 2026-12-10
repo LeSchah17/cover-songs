@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { after, before, test } from "node:test";
 
 // Exercise the production build through its real HTTP handler. No socket,
@@ -26,18 +25,20 @@ const previousEnvironment = new Map(
 );
 const previousFetch = globalThis.fetch;
 let handler;
-let database;
+let openGameState;
 
 before(async () => {
   process.env.APP_URL = origin;
   process.env.DATABASE_PATH = databasePath;
   process.env.NODE_ENV = "production";
   delete process.env.SPOTIFY_CLIENT_ID;
-  delete process.env.SESSION_SECRET;
+  process.env.SESSION_SECRET = "integration-test-secret-with-32-characters";
   globalThis.fetch = async () => {
     throw new Error("Integration tests must not contact external services.");
   };
   const { createRequestHandler } = await import("react-router");
+  // Loaded after NODE_ENV is set, so React is not loaded in development mode.
+  ({ openGameState } = await import("../app/lib/http.server.ts"));
   const build = await import("../server.mjs");
   assert.deepEqual(build.allowedActionOrigins, [new URL(origin).host]);
   handler = createRequestHandler(build, "production");
@@ -48,11 +49,9 @@ before(async () => {
     "the first HTTP request initializes the local catalogue",
   );
   await response.text();
-  database = new DatabaseSync(databasePath, { readOnly: true });
 });
 
 after(() => {
-  database?.close();
   globalThis.fetch = previousFetch;
   for (const [name, value] of previousEnvironment) {
     if (value === undefined) delete process.env[name];
@@ -142,23 +141,37 @@ async function startGame(cookie) {
   return { id, cookie: gameCookie, html };
 }
 
-function roundsFor(id) {
-  return database
-    .prepare(
-      "SELECT * FROM game_rounds WHERE game_id = ? ORDER BY round_number",
-    )
-    .all(id);
+function cookieFrom(response) {
+  const cookie = response.headers.get("Set-Cookie")?.split(";", 1)[0];
+  assert.ok(cookie, "the response stores the updated game");
+  return cookie;
 }
 
-function scoreFor(id) {
-  return Number(
-    database
-      .prepare(
-        `SELECT COUNT(*) AS score FROM game_rounds WHERE game_id = ?
-    AND guess = CASE WHEN is_original = 1 THEN 'original' ELSE 'cover' END`,
-      )
-      .get(id).score,
+// The game state is encrypted; the tests open it with the server's secret.
+function ticketFor(cookie) {
+  const value = decodeURIComponent(cookie.slice(cookie.indexOf("=") + 1));
+  const ticket = openGameState(
+    JSON.parse(Buffer.from(value, "base64").toString("utf8")),
   );
+  assert.ok(ticket, "the game cookie opens with the server secret");
+  return ticket;
+}
+
+function roundsFor(cookie) {
+  const { rounds, guesses } = ticketFor(cookie);
+  return rounds.map(([songId, pairedSongId], index) => ({
+    song_id: songId,
+    paired_song_id: pairedSongId,
+    is_original: songsById.get(songId).isOriginal ? 1 : 0,
+    guess: guesses[index] ?? null,
+  }));
+}
+
+function scoreFor(cookie) {
+  return roundsFor(cookie).filter(
+    (round) =>
+      round.guess === (round.is_original === 1 ? "original" : "cover"),
+  ).length;
 }
 
 function assertQuestionDoesNotLeak(html, futureRounds) {
@@ -313,7 +326,7 @@ test("the game completes seven real POST rounds, persists refreshes, and calcula
   assert.equal(intro.status, 200);
   assert.match(await intro.text(), /Let’s play/);
   const game = await startGame();
-  const schedule = roundsFor(game.id);
+  const schedule = roundsFor(game.cookie);
   assert.equal(schedule.length, 7);
   let expectedScore = 0;
 
@@ -361,7 +374,8 @@ test("the game completes seven real POST rounds, persists refreshes, and calcula
         },
       });
       assertRedirect(answer, "/gamer");
-      assert.equal(scoreFor(game.id), expectedScore);
+      game.cookie = cookieFrom(answer);
+      assert.equal(scoreFor(game.cookie), expectedScore);
       const reveal = await request("/gamer", { cookie: game.cookie });
       const revealHtml = await reveal.text();
       assert.match(revealHtml, /That was/);
@@ -370,18 +384,17 @@ test("the game completes seven real POST rounds, persists refreshes, and calcula
         revealHtml.includes(songsById.get(planned.paired_song_id).spotifyId),
       );
       assert.equal(hiddenInput(revealHtml, "round"), String(round));
-      assertRedirect(
-        await request("/gamer", {
-          cookie: game.cookie,
-          form: { intent: "next", gameId: game.id, round: String(round) },
-        }),
-        "/gamer",
-      );
+      const next = await request("/gamer", {
+        cookie: game.cookie,
+        form: { intent: "next", gameId: game.id, round: String(round) },
+      });
+      assertRedirect(next, "/gamer");
+      game.cookie = cookieFrom(next);
     });
   }
 
   assert.equal(expectedScore, 4);
-  assert.equal(scoreFor(game.id), 4);
+  assert.equal(scoreFor(game.cookie), 4);
   const result = await request("/gamer", { cookie: game.cookie });
   assert.equal(result.status, 200);
   const html = await result.text();
@@ -405,47 +418,35 @@ test("the game completes seven real POST rounds, persists refreshes, and calcula
 test("duplicate guesses, stale rounds, and forms from a different game cannot change the score", async () => {
   const game = await startGame();
   const correctGuess =
-    roundsFor(game.id)[0].is_original === 1 ? "original" : "cover";
+    roundsFor(game.cookie)[0].is_original === 1 ? "original" : "cover";
   const answer = {
     intent: "guess",
     gameId: game.id,
     round: "1",
     guess: correctGuess,
   };
-  assertRedirect(
-    await request("/gamer", { cookie: game.cookie, form: answer }),
-    "/gamer",
-  );
-  assertRedirect(
-    await request("/gamer", { cookie: game.cookie, form: answer }),
-    "/gamer",
-  );
-  assertRedirect(
-    await request("/gamer", {
-      cookie: game.cookie,
-      form: {
-        ...answer,
-        guess: correctGuess === "original" ? "cover" : "original",
-      },
-    }),
-    "/gamer",
-  );
-  assert.equal(scoreFor(game.id), 1);
+  const post = async (form) => {
+    const response = await request("/gamer", { cookie: game.cookie, form });
+    assertRedirect(response, "/gamer");
+    game.cookie = cookieFrom(response);
+  };
+  await post(answer);
+  await post(answer);
+  await post({
+    ...answer,
+    guess: correctGuess === "original" ? "cover" : "original",
+  });
+  assert.equal(scoreFor(game.cookie), 1);
   assert.equal(
-    roundsFor(game.id).filter((round) => round.guess !== null).length,
+    roundsFor(game.cookie).filter((round) => round.guess !== null).length,
     1,
   );
-  assertRedirect(
-    await request("/gamer", {
-      cookie: game.cookie,
-      form: { intent: "next", gameId: game.id, round: "1" },
-    }),
-    "/gamer",
-  );
+  await post({ intent: "next", gameId: game.id, round: "1" });
   const stale = await request("/gamer", { cookie: game.cookie, form: answer });
   assert.equal(stale.status, 409);
-  assert.equal(scoreFor(game.id), 1);
-  assert.equal(roundsFor(game.id)[1].guess, null);
+  assert.equal(stale.headers.get("Set-Cookie"), null);
+  assert.equal(scoreFor(game.cookie), 1);
+  assert.equal(roundsFor(game.cookie)[1].guess, null);
 
   const other = await startGame();
   for (const intent of ["guess", "next", "restart"]) {
@@ -454,16 +455,28 @@ test("duplicate guesses, stale rounds, and forms from a different game cannot ch
       form: { intent, gameId: game.id, round: "1", guess: "original" },
     });
     assert.equal(crossGame.status, 409);
+    assert.equal(crossGame.headers.get("Set-Cookie"), null);
     assert.match(await crossGame.text(), /This game changed in another tab/);
   }
-  assert.equal(scoreFor(other.id), 0);
-  assert.ok(roundsFor(other.id).every((round) => round.guess === null));
+  assert.equal(scoreFor(other.cookie), 0);
+  assert.ok(roundsFor(other.cookie).every((round) => round.guess === null));
+});
+
+test("forged, tampered, or foreign game cookies never resume a game", async () => {
+  const game = await startGame();
+  const [name, value] = game.cookie.split("=");
+  for (const cookie of [
+    `${name}=${value.slice(0, -4)}AAAA`,
+    `${name}=${Buffer.from(JSON.stringify(JSON.stringify(roundsFor(game.cookie)))).toString("base64")}`,
+    "cover-game=not-valid",
+  ]) {
+    const page = await request("/gamer", { cookie });
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /Let’s play/);
+  }
 });
 
 test("the HTTP boundary rejects forged origins before starting or changing a game", async (t) => {
-  const count = () =>
-    Number(database.prepare("SELECT COUNT(*) AS count FROM games").get().count);
-  const beforeCount = count();
   // React Router's own Origin check runs before route middleware and reports 400.
   // Capture only its expected diagnostics; unexpected errors still fail below.
   const diagnostics = [];
@@ -483,7 +496,6 @@ test("the HTTP boundary rejects forged origins before starting or changing a gam
     assert.equal(response.headers.get("Set-Cookie"), null);
     await response.text();
   }
-  assert.equal(count(), beforeCount);
   const directPost = await handler(
     new Request(`${origin}/gamer`, {
       method: "POST",
@@ -492,6 +504,7 @@ test("the HTTP boundary rejects forged origins before starting or changing a gam
     }),
   );
   assert.equal(directPost.status, 403, "missing Origin is also rejected");
+  assert.equal(directPost.headers.get("Set-Cookie"), null);
   await directPost.text();
   const wrongConfiguredOrigin = await handler(
     new Request("https://internal.example/gamer", {
@@ -508,8 +521,8 @@ test("the HTTP boundary rejects forged origins before starting or changing a gam
     403,
     "the configured public origin wins over a forged request address",
   );
+  assert.equal(wrongConfiguredOrigin.headers.get("Set-Cookie"), null);
   await wrongConfiguredOrigin.text();
-  assert.equal(count(), beforeCount);
   log.mock.restore();
   for (const values of diagnostics)
     assert.match(String(values[0]), /origin does not match.*origin.*header/);
@@ -532,24 +545,19 @@ test("HTTPS forms work through an HTTP upstream while other origins remain rejec
   const page = await request(upstream, { cookie });
   assert.equal(page.status, 200);
   const id = hiddenInput(await page.text(), "gameId");
-  const first = roundsFor(id)[0];
-  assertRedirect(
-    await request(upstream, {
-      cookie,
-      form: {
-        intent: "guess",
-        gameId: id,
-        round: "1",
-        guess: first.is_original === 1 ? "original" : "cover",
-      },
-    }),
-    "/gamer",
-  );
-  assert.equal(scoreFor(id), 1);
+  const first = roundsFor(cookie)[0];
+  const answered = await request(upstream, {
+    cookie,
+    form: {
+      intent: "guess",
+      gameId: id,
+      round: "1",
+      guess: first.is_original === 1 ? "original" : "cover",
+    },
+  });
+  assertRedirect(answered, "/gamer");
+  assert.equal(scoreFor(cookieFrom(answered)), 1);
 
-  const beforeCount = Number(
-    database.prepare("SELECT COUNT(*) AS count FROM games").get().count,
-  );
   const diagnostics = [];
   const log = t.mock.method(console, "error", (...values) =>
     diagnostics.push(values),
@@ -570,10 +578,6 @@ test("HTTPS forms work through an HTTP upstream while other origins remain rejec
   log.mock.restore();
   for (const values of diagnostics)
     assert.match(String(values[0]), /origin does not match.*origin.*header/);
-  assert.equal(
-    Number(database.prepare("SELECT COUNT(*) AS count FROM games").get().count),
-    beforeCount,
-  );
 });
 
 test("disabled Spotify endpoints fail locally without contacting the provider", async () => {

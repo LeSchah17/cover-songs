@@ -73,9 +73,11 @@ The expected Coda columns are the ones in the supplied project: songs use `Track
 
 Imports **upsert by stable ID**: new records are added and existing records are updated. Records absent from the input remain in the database. There is no automatic deletion, catalog replacement, or deletion synchronization with Coda.
 
-Validation completes before writes start. The database changes, affected game cleanup, and text updates are committed together. A validation error, conflicting name/key, or broken original relationship leaves the prior database intact. If an import runs inside an existing transaction, its savepoint also rolls back its own partial changes.
+Validation completes before writes start. Song and text updates are committed together. A validation error, conflicting name/key, or broken original relationship leaves the prior database intact. If an import runs inside an existing transaction, its savepoint also rolls back its own partial changes.
 
-An identical reimport preserves existing games. Editing a track expires only games containing that track or using it as a comparison partner, so the game cannot reveal a different answer or recording halfway through a round. Content-only edits preserve games. The CLI reports the number of imported records and affected games; these counts are processed records, not a count of newly inserted rows.
+Running games are stored in visitors' cookies, not in the database. Metadata edits keep them playable. If an import changes which original a played cover belongs to, or removes the original/cover relationship, that game ends instead of revealing a different answer. The CLI reports processed records, not a count of newly inserted rows.
+
+Imports change only the SQLite file they run against. A Vercel deployment reads `data/catalog.json` and `data/content.json` from the deployed commit; update and commit those files to change production content.
 
 Renaming a track while retaining its ID updates that track. Creating a new ID with an existing track name, or a new text ID with an existing section/key, is rejected. A partial import also cannot convert an original into a cover while unchanged covers still reference it.
 

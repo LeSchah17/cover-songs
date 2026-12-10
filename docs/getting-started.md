@@ -29,12 +29,12 @@ The collection, search, and game work without integration credentials. Album art
 
 | Variable                  | Default/example            | Purpose                                                                                                                                  |
 | ------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_PATH`           | `data/cover-songs.sqlite`  | Writable SQLite file, resolved from the launch directory.                                                                                |
+| `DATABASE_PATH`           | `data/cover-songs.sqlite`  | Writable SQLite file, resolved from the launch directory. `:memory:` builds a temporary copy from the bundled catalogue (default on Vercel). |
 | `APP_URL`                 | `http://127.0.0.1:3000`    | Public app origin, used for same-origin form checks, cookie security, and optional Spotify redirects. Use HTTPS for a public deployment. |
 | `HOST`                    | `127.0.0.1` in the example | Address for the production application server. The dev command also binds to loopback explicitly.                                        |
 | `PORT`                    | `3000`                     | Production server port. The dev command explicitly uses port 3000.                                                                       |
 | `SPOTIFY_CLIENT_ID`       | Empty                      | Enables optional profile connection. Leave empty for public playback only.                                                               |
-| `SESSION_SECRET`          | Empty                      | At least 32 random characters when Spotify connection is enabled.                                                                        |
+| `SESSION_SECRET`          | Empty                      | At least 32 random characters. Required for any HTTPS deployment (it encrypts the game cookie) and when Spotify connection is enabled.   |
 | `CODA_API_TOKEN`          | Empty                      | Used only by the explicit Coda import command.                                                                                           |
 | `CODA_SONG_DOC_ID`        | Empty                      | Coda document to import.                                                                                                                 |
 | `CODA_SONG_SONG_TABLE_ID` | Empty                      | Coda song table.                                                                                                                         |
@@ -73,7 +73,7 @@ This is an SSR Node application. Uploading only `build/client` to a static host 
 
 **A form returns 400 or 403:** open the exact origin in `APP_URL`. `localhost` and `127.0.0.1` are different origins. On a proxy deployment, `APP_URL` must be the externally visible HTTPS address and the process must start through `pnpm start` with `server.mjs` present. React Router can reject an unexpected Origin before the app's own guard runs.
 
-**An old game has expired:** games last 24 hours. Content imports also expire games that reference a changed recording. Start a new game.
+**An old game has expired:** games last 24 hours. A content import that changes a game's original and cover pair, or a new `SESSION_SECRET`, also ends it. Start a new game.
 
 **Changing seed JSON appears to do nothing:** an existing SQLite database is never reseeded on restart. Run `pnpm db:import` deliberately; see [data migration](data-migration.md).
 

@@ -4,7 +4,7 @@ The app uses public Spotify embeds for listening. The optional **Connect Spotify
 
 ## Run without a Spotify developer account
 
-Leave `SPOTIFY_CLIENT_ID` and `SESSION_SECRET` empty. Discover, Explore and the game work without them. The app reads its catalog, relationships, text and game state from local SQLite.
+Leave `SPOTIFY_CLIENT_ID` empty. Discover, Explore and the game work without it. The app reads its catalog, relationships and text from SQLite; game state lives in an encrypted cookie. A public HTTPS deployment still needs `SESSION_SECRET` for that cookie.
 
 Music plays from Spotify, and album artwork is loaded from the original external image URLs. SQLite does not contain audio or downloaded artwork, so those parts require an internet connection. Opening one player in a comparison unmounts the other player and stops its playback.
 

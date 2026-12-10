@@ -5,14 +5,16 @@ import { getContentByKey } from "../lib/catalog.server.ts";
 import {
   createGame,
   GameError,
+  type GameTicket,
   getGame,
   nextRound,
+  parseTicket,
   submitGuess,
 } from "../lib/game.server.ts";
 import {
   assertSameOrigin,
   gameCookieHeader,
-  readGameId,
+  readGameState,
   readSmallForm,
 } from "../lib/http.server.ts";
 import { Artwork } from "../components/artwork.tsx";
@@ -30,8 +32,8 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const id = await readGameId(request);
-  const game = id ? getGame(id) : null;
+  const ticket = parseTicket(await readGameState(request));
+  const game = ticket ? getGame(ticket) : null;
   const resultText =
     game?.phase === "complete"
       ? {
@@ -52,48 +54,40 @@ export async function action({ request }: Route.ActionArgs) {
   assertSameOrigin(request);
   const form = await readSmallForm(request);
   const intent = form.get("intent");
-  const id = await readGameId(request);
+  const stored = parseTicket(await readGameState(request));
+  const ticket = stored && getGame(stored) ? stored : null;
+  const save = async (next: GameTicket) =>
+    redirect("/gamer", {
+      headers: { "Set-Cookie": await gameCookieHeader(next) },
+    });
   try {
-    if (intent === "start") {
-      if (id && getGame(id)) return redirect("/gamer");
-      const newId = createGame();
-      return redirect("/gamer", {
-        headers: { "Set-Cookie": await gameCookieHeader(newId) },
-      });
-    }
-    if (!id || !getGame(id))
+    if (intent === "start")
+      return ticket ? redirect("/gamer") : await save(createGame());
+    if (!ticket)
       return data(
         { error: "Your round has expired. Start a new game." },
         { status: 400 },
       );
-    if (form.get("gameId") !== id)
+    if (form.get("gameId") !== ticket.id)
       return data(
         { error: "This game changed in another tab. Reload to continue." },
         { status: 409 },
       );
-    if (intent === "restart") {
-      const newId = createGame();
-      return redirect("/gamer", {
-        headers: { "Set-Cookie": await gameCookieHeader(newId) },
-      });
-    }
+    if (intent === "restart") return await save(createGame());
     const roundNumber = Number(form.get("round"));
     if (intent === "guess") {
       const guess = form.get("guess");
       if (guess !== "original" && guess !== "cover")
         return data({ error: "Choose Original or Cover." }, { status: 400 });
-      submitGuess(id, roundNumber, guess);
-    } else if (intent === "next") {
-      nextRound(id, roundNumber);
-    } else {
-      return data({ error: "That action is not available." }, { status: 400 });
+      return await save(submitGuess(ticket, roundNumber, guess));
     }
+    if (intent === "next") return await save(nextRound(ticket, roundNumber));
+    return data({ error: "That action is not available." }, { status: 400 });
   } catch (error) {
     if (error instanceof GameError)
       return data({ error: error.message }, { status: error.status });
     throw error;
   }
-  return redirect("/gamer");
 }
 
 export default function Gamer({

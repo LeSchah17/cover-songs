@@ -3,8 +3,10 @@ import { after, beforeEach, test } from "node:test";
 import {
   assertSameOrigin,
   gameCookieHeader,
-  readGameId,
+  openGameState,
+  readGameState,
   readSmallForm,
+  sealGameState,
 } from "../app/lib/http.server.ts";
 
 const origin = "http://127.0.0.1:3000";
@@ -195,35 +197,51 @@ test("proxy requests use the configured public origin instead of an internal req
   );
 });
 
-test("game cookie round trips only bounded opaque identifiers", async () => {
-  const id = "a".repeat(43);
-  const serialized = await gameCookieHeader(id);
+test("the game cookie is private, encrypted, and rejects tampering", async () => {
+  const state = { id: "a".repeat(43), rounds: [["song-1", "song-2"]] };
+  const serialized = await gameCookieHeader(state);
   assert.match(serialized, /HttpOnly/);
   assert.match(serialized, /SameSite=Lax/);
   assert.match(serialized, /Max-Age=86400/);
-  const request = new Request(origin, {
-    headers: { Cookie: serialized.split(";", 1)[0]! },
-  });
-  assert.equal(await readGameId(request), id);
-  assert.equal(await readGameId(new Request(origin)), null);
+  const cookie = serialized.split(";", 1)[0]!;
+  assert.ok(!cookie.includes("song-1"));
+  assert.ok(
+    !Buffer.from(decodeURIComponent(cookie.split("=")[1]!), "base64")
+      .toString("utf8")
+      .includes("song-1"),
+    "the cookie does not reveal upcoming songs",
+  );
+  const request = new Request(origin, { headers: { Cookie: cookie } });
+  assert.deepEqual(await readGameState(request), state);
+  assert.equal(await readGameState(new Request(origin)), null);
   assert.equal(
-    await readGameId(
+    await readGameState(
       new Request(origin, {
         headers: { Cookie: "cover-game=not-valid-base64" },
       }),
     ),
     null,
   );
+  const sealed = sealGameState(state);
+  assert.notEqual(sealGameState(state), sealed, "every seal uses a fresh IV");
+  const last = sealed.at(-1) === "A" ? "B" : "A";
   for (const invalid of [
-    "short",
-    "a".repeat(129),
-    "a/b".repeat(15),
-    "<script>".repeat(5),
-  ]) {
-    const cookie = (await gameCookieHeader(invalid)).split(";", 1)[0]!;
-    assert.equal(
-      await readGameId(new Request(origin, { headers: { Cookie: cookie } })),
-      null,
-    );
+    `${sealed.slice(0, -1)}${last}`,
+    sealed.slice(0, 20),
+    "a".repeat(2049),
+    "<script>",
+    42,
+  ])
+    assert.equal(openGameState(invalid), null);
+});
+
+test("local HTTP development can play without a secret", () => {
+  const previousSecret = process.env.SESSION_SECRET;
+  delete process.env.SESSION_SECRET;
+  try {
+    // APP_URL is read when the module loads; this process uses loopback HTTP.
+    assert.equal(typeof sealGameState({}), "string");
+  } finally {
+    if (previousSecret !== undefined) process.env.SESSION_SECRET = previousSecret;
   }
 });

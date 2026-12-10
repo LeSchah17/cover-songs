@@ -27,6 +27,7 @@ Open **http://127.0.0.1:3000**. Spotify credentials are optional. The app includ
 | [Dependency policy](dependency-policy.md) | Pinned versions and the enforced seven-day package age requirement.           |
 | [Spotify](spotify.md)                     | Public playback and optional profile connection with PKCE.                    |
 | [Validation](validation.md)               | Automated checks, coverage, and remaining live verification.                  |
+| [Vercel](vercel.md)                       | Hosting on Vercel at coversongs.musion.io, environment variables, and DNS.   |
 
 All project documentation lives in this folder. Filenames use lowercase words separated by hyphens. There is deliberately no root README or separate documentation tree.
 
@@ -41,4 +42,4 @@ pnpm start
 
 `pnpm check` runs strict typechecking, unit tests, a production build, and route integration tests. It requires no Spotify or Coda credentials.
 
-The SQLite file, credentials, generated build, and installed dependencies are intentionally absent from the source archive. They are local runtime files. Keep the writable database directory persistent when deploying.
+The SQLite file, credentials, generated build, and installed dependencies are intentionally absent from the source archive. They are local runtime files. On a self-hosted server, keep the writable database directory persistent. On Vercel no writable storage is needed; see [Vercel](vercel.md).

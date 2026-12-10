@@ -11,7 +11,7 @@ contains one exact host; the root middleware still requires the complete public
 origin, including its scheme. This uses the framework's documented
 [runtime action-origin setting](https://reactrouter.com/api/framework-conventions/react-router.config.ts#allowedactionorigins).
 
-Node's `node:sqlite` module stores the catalogue, text, and anonymous game state. The app has no ORM, remote database dependency, state-management library, client-side API cache, or separate JSON REST layer for its own pages. At this catalogue size, straightforward prepared SQL and short synchronous transactions keep the behavior easy to follow. Node 24 documents its SQLite API as release candidate; the runtime version is pinned. See the [matching Node documentation](https://nodejs.org/download/release/v24.22.1/docs/api/sqlite.html).
+Node's `node:sqlite` module stores the catalogue and text. Anonymous game state lives in an encrypted cookie, so the app needs no shared writable storage. The app has no ORM, remote database dependency, state-management library, client-side API cache, or separate JSON REST layer for its own pages. At this catalogue size, straightforward prepared SQL and short synchronous transactions keep the behavior easy to follow. Node 24 documents its SQLite API as release candidate; the runtime version is pinned. See the [matching Node documentation](https://nodejs.org/download/release/v24.22.1/docs/api/sqlite.html).
 
 ## Responsibilities
 
@@ -23,8 +23,8 @@ Node's `node:sqlite` module stores the catalogue, text, and anonymous game state
 | `app/lib/models.ts`          | Normalized shared types.                                                                                          |
 | `app/lib/database.server.ts` | Schema and initial seed, validation, and atomic content import.                                                   |
 | `app/lib/catalog.server.ts`  | Bounded search, filters, pairing, content, and statistics.                                                        |
-| `app/lib/game.server.ts`     | Seven-round state machine, unbiased question selection, scoring, expiry, and transactional transitions.           |
-| `app/lib/http.server.ts`     | Anonymous game cookie, origin guard, and bounded form parsing.                                                    |
+| `app/lib/game.server.ts`     | Seven-round state machine, unbiased question selection, scoring, expiry, and ticket validation.                   |
+| `app/lib/http.server.ts`     | Encrypted game cookie, origin guard, and bounded form parsing.                                                    |
 | `app/lib/spotify.server.ts`  | Optional PKCE profile connection. Provider tokens never reach the browser.                                        |
 | `scripts/`                   | Explicit local database initialization, imports, Coda pagination/normalization, and backups.                      |
 | `tests/`                     | Unit and production route integration tests.                                                                      |
@@ -39,7 +39,7 @@ Server-only modules use `.server.ts` so the framework rejects accidental client 
 | `/`                        | Select or restore an original/cover pair. `song` and `cover` contain stable IDs. Random selections redirect to a canonical URL.                  |
 | `/?name=...`               | Resolve old exact song-name links, then redirect to stable IDs. Links to covers retain that cover.                                               |
 | `/browser`                 | Search and filter the collection. `q`, `kind`, `genre`, and `page` keep state in the URL. The old `song=originals/covers` parameter is accepted. |
-| `/gamer` GET               | Render the intro, current question, reveal, or final result from SQLite.                                                                         |
+| `/gamer` GET               | Render the intro, current question, reveal, or final result from the game cookie and SQLite.                                                     |
 | `/gamer` POST              | Start, answer, advance, or restart through an explicit action intent.                                                                            |
 | `/about`                   | Studio context, original imported about copy, and linked artwork.                                                                                |
 | `/spotify/connect` POST    | Begin optional Spotify profile authorization.                                                                                                    |
@@ -50,7 +50,7 @@ Loaders use React Router 8's normalized `url` argument for query handling. Metad
 
 ## State and playback
 
-URL parameters own discovery and filtering state. SQLite owns every game answer and score. A random opaque HttpOnly cookie identifies an anonymous game; the browser does not submit an authoritative score. Forms also include the rendered game ID and round so stale tabs cannot mutate a replacement game or skip rounds. Games last 24 hours.
+URL parameters own discovery and filtering state. The server owns every game answer and score: an HttpOnly cookie, encrypted and authenticated with `SESSION_SECRET`, carries the game's songs and answers, and the server scores them against the catalogue. The browser cannot read or change it and does not submit an authoritative score. Forms also include the rendered game ID and round so stale tabs cannot mutate a replacement game or skip rounds. Games last 24 hours.
 
 The UI has explicit intro, question, reveal, and complete states. Visual styling does not drive state changes. There are no gameplay timeouts, manual class mutations, DOM-based score calculations, or timers to clean up. After a game transition, focus moves to its new heading without stealing focus on initial load.
 

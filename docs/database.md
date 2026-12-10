@@ -25,7 +25,9 @@ The first database access creates its parent directory, schema, and initial data
 pnpm db:init
 ```
 
-An existing database is opened without importing the seed files again. Editing a JSON file does not change an already initialized database; run an import explicitly. The build does not create or access a database. Keep both JSON files available for first initialization, including on the production server.
+An existing database is opened without importing the seed files again. Editing a JSON file does not change an already initialized database; run an import explicitly. The build does not create or access a database. The seed files are bundled into the server build, so a fresh database can always be created.
+
+On Vercel (`VERCEL` is set and `DATABASE_PATH` is not), each server instance builds an in-memory copy of the bundled catalogue on its first request. Production content there comes only from `data/catalog.json` and `data/content.json` in the deployed commit; see [Vercel](vercel.md).
 
 ## Schema
 
@@ -33,14 +35,16 @@ An existing database is opened without importing the seed files again. Editing a
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `songs`       | Stable track ID, artist/title, original/cover classification, original-song reference, album, genres, Spotify ID, artwork URLs, colors, and optional information links. Names are unique. Every cover references an existing original. |
 | `content`     | Stable entry ID, section, key, plain text, and display position. Keys are unique within their section.                                                                                                                                 |
-| `games`       | Opaque random ID, current round, and creation time.                                                                                                                                                                                    |
-| `game_rounds` | Seven selected recordings and their comparison partners, the authoritative answer, and the first submitted guess. Deleting a game also deletes its rounds.                                                                             |
 
-Foreign keys are enabled for every connection. WAL mode allows readers to continue during writes; a five-second busy timeout handles short write contention. Schema version 1 is recorded with `PRAGMA user_version`. A database from a newer app version is rejected instead of being opened with an older schema implementation.
+Foreign keys are enabled for every connection. WAL mode allows readers to continue during writes; a five-second busy timeout handles short write contention. Schema version 2 is recorded with `PRAGMA user_version`. A database from a newer app version is rejected instead of being opened with an older schema implementation.
 
-Game mutations run in transactions. A standalone game read uses one SQLite snapshot so a concurrent import cannot remove its rounds halfway through the response. Each game uses seven different original-song families, expires 24 hours after creation, and survives a page reload. Starting games cleans up at most 1,000 expired games at a time. Expired games cannot be played even before physical cleanup occurs.
+Version 2 removed the `games` and `game_rounds` tables. Opening a version 1 database drops them and keeps every song and text.
 
-The browser receives the current question without its classification or future questions. Repeated answer submissions cannot change the first answer. The round number and game ID prevent old forms from advancing a different round or a replacement game.
+## Game state
+
+A game is not stored in SQLite. Its complete state (seven recordings with their comparison partners, the answers given, and the current round) travels in the `cover-game` cookie, encrypted and authenticated with AES-256-GCM using a key derived from `SESSION_SECRET`. Any server instance can therefore continue any game, which serverless hosting such as Vercel requires. Without `SESSION_SECRET`, local HTTP development uses a random key per process, so games end when the server restarts. An HTTPS `APP_URL` without the secret fails instead of guessing.
+
+The browser cannot read upcoming songs or answers from the cookie, and a changed cookie is rejected. Answers are still evaluated on the server from the catalogue. A game read uses one SQLite snapshot. Each game uses seven different original-song families, expires 24 hours after creation, and survives a page reload. Repeated answer submissions with the current cookie cannot change the first answer. The round number and game ID prevent old forms from advancing a different round or a replacement game. A visitor who deliberately replays an older copy of their own cookie can retry a round; the game is anonymous and keeps no scores, so this is accepted. A catalogue change that breaks a game's original and cover pair ends that game.
 
 ## Back up
 
