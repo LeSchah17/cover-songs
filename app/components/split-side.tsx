@@ -4,7 +4,7 @@ import { readableOn } from "../lib/color.ts";
 import { loadSpotifyApi, type SpotifyController } from "../lib/spotify-embed.ts";
 import { Artwork } from "./artwork.tsx";
 import { ShuffleReel, type Reel } from "./shuffle-reel.tsx";
-import { PauseIcon, PlayIcon } from "./icons.tsx";
+import { PlayIcon } from "./icons.tsx";
 
 export function SplitSide({
   song,
@@ -117,7 +117,7 @@ export function SplitSide({
   );
   return (
     <article
-      className={`split-side split-side-${side} ${showPlayer ? "is-open" : ""} ${playing ? "is-playing" : ""} ${reel ? "is-spinning" : ""}`}
+      className={`split-side split-side-${side} ${showPlayer ? "is-open" : ""} ${reel ? "is-spinning" : ""}`}
       style={
         {
           "--track-color": song.backgroundColor,
@@ -135,12 +135,6 @@ export function SplitSide({
             onClick={togglePlay}
           >
             {artwork}
-            <span
-              className="split-play-icon"
-              style={{ color: readableOn(song.accentColor) }}
-            >
-              {playing ? <PauseIcon /> : <PlayIcon />}
-            </span>
           </button>
         ) : (
           artwork
@@ -153,11 +147,27 @@ export function SplitSide({
             {side === "left" ? "Original" : "Cover"}
           </span>
           <div className="split-title">
-            <h2>{song.title}</h2>
-            <p>{song.artist}</p>
-            {!available && (
-              <p className="player-note">Not available on Spotify.</p>
+            {/* Repeats the artwork's button for the eye, so it stays out of the
+                tab order and the accessibility tree. */}
+            {available && !failed && (
+              <button
+                type="button"
+                className="split-play-icon"
+                style={{ color: readableOn(song.accentColor) }}
+                aria-hidden="true"
+                tabIndex={-1}
+                onClick={togglePlay}
+              >
+                <PlayIcon />
+              </button>
             )}
+            <div>
+              <h2>{song.title}</h2>
+              <p>{song.artist}</p>
+              {!available && (
+                <p className="player-note">Not available on Spotify.</p>
+              )}
+            </div>
           </div>
         </div>
         {available && (

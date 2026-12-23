@@ -56,7 +56,7 @@ The UI has explicit intro, question, reveal, and complete states. Visual styling
 
 Only the current question is sent before a guess, without its classification or original reference. This is a casual discovery game, not an anti-cheating system: the public catalogue and external Spotify recording remain discoverable.
 
-On Discover, `split-side.tsx` creates both compact players through Spotify's iFrame API as soon as the page opens, so one click on the artwork starts the song. A player stays hidden until its song is played, then takes the place of the title and artist. Starting one side pauses the other and hides its player. Opening Discover therefore contacts Spotify.
+On Discover, `split-side.tsx` creates both compact players through Spotify's iFrame API as soon as the page opens, so one click on the artwork or the play button beside the title starts the song. A player stays hidden until its song is played, then takes the place of the title and artist. Starting one side pauses the other and hides its player. Opening Discover therefore contacts Spotify.
 
 The shuffle button rolls both artworks like a slot machine (`shuffle-reel.tsx`). The loader sends random small artworks with every pair; the browser loads them ahead of the next shuffle. A reel is removed only once the artwork below can be painted, so nothing flashes. Other links and visitors who prefer reduced motion switch without reels.
 

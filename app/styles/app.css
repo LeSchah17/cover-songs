@@ -625,23 +625,20 @@
     background: none;
   }
   .split-play-icon {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
+    flex: none;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
+    padding: 0;
+    border: 0;
     border-radius: 50%;
     background: var(--accent-color);
-    transition: opacity 0.3s;
+    transition: transform 0.2s;
   }
-  .is-playing .split-play-icon {
-    opacity: 0;
-  }
-  .split-play:hover .split-play-icon,
-  .split-play:focus-visible .split-play-icon {
-    opacity: 1;
+  .split-play-icon:hover,
+  .split-art:hover + .split-info .split-play-icon {
+    transform: scale(1.1);
   }
   .split-info {
     position: relative;
@@ -654,12 +651,21 @@
   }
   /* The player shows the same title, so it takes this place while in use. */
   .split-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 14px;
     height: 80px;
-    margin-top: 6px;
+    margin-top: 8px;
+    text-align: left;
     transition: opacity 0.35s;
+  }
+  .split-title > div {
+    min-width: 0;
   }
   .is-open .split-title {
     opacity: 0;
+    pointer-events: none;
   }
   .split-details h2 {
     font-size: 20px;
@@ -1629,12 +1635,6 @@
     }
     .split-details h2 {
       font-size: 18px;
-    }
-    .split-play-icon {
-      right: 8px;
-      bottom: 8px;
-      width: 40px;
-      height: 40px;
     }
     .split-more {
       top: 10px;
