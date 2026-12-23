@@ -611,6 +611,23 @@
       background-color 0.6s,
       color 0.6s;
   }
+  /* One line above the artwork, level with its edges. */
+  .split-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    width: var(--art);
+    height: var(--label, 24px);
+    font-size: 11px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  .split-label .eyebrow {
+    line-height: inherit;
+  }
+  .split-genre {
+    transition: opacity 0.35s;
+  }
   .split-art {
     position: relative;
     width: var(--art);
@@ -646,9 +663,6 @@
     padding-top: 18px;
     text-align: center;
   }
-  .split-details .eyebrow {
-    font-size: 10px;
-  }
   /* The player shows the same title, so it takes this place while in use. */
   .split-title {
     display: flex;
@@ -656,7 +670,6 @@
     justify-content: center;
     gap: 14px;
     height: 80px;
-    margin-top: 8px;
     text-align: left;
     transition: opacity 0.35s;
   }
@@ -751,6 +764,7 @@
   }
   /* The new title stays a secret until its reel has stopped. */
   .is-spinning .split-title,
+  .is-spinning .split-genre,
   .is-spinning .split-more {
     opacity: 0;
     transition: none;
@@ -1606,11 +1620,12 @@
       --side-height: max(210px, 100svh - var(--header-height));
     }
     .split-side {
-      --top: 22px;
-      --bottom: 14px;
+      --top: 10px;
+      --bottom: 12px;
+      --label: 18px;
       /* 90px below the artwork hold the title or the player. */
       --art: min(
-        var(--side-height) - var(--top) - var(--bottom) - 90px,
+        var(--side-height) - var(--top) - var(--bottom) - var(--label) - 90px,
         52vw
       );
       height: var(--side-height);
@@ -1621,17 +1636,13 @@
       width: 100%;
       padding-top: 10px;
     }
-    /* Reads upwards along the artwork, starting at its lower edge. */
-    .split-details .eyebrow {
-      position: absolute;
-      right: calc(50% + var(--art) / 2 + 10px);
-      bottom: 100%;
-      line-height: 1;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+    .split-label {
+      font-size: 10px;
+      line-height: 11px;
     }
-    .split-title {
-      margin-top: 0;
+    .split-label .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.06em;
     }
     .split-details h2 {
       font-size: 18px;
@@ -1687,11 +1698,12 @@
     }
     /* Leaves room for the shuffle button on the dividing line. */
     .split-side-left {
-      --bottom: 38px;
+      --top: 14px;
+      --bottom: 34px;
     }
     .split-side-right {
-      --top: 42px;
-      --bottom: 18px;
+      --top: 32px;
+      --bottom: 16px;
     }
   }
   @media (max-height: 500px) {

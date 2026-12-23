@@ -126,6 +126,12 @@ export function SplitSide({
         } as CSSProperties
       }
     >
+      <div className="split-label">
+        <span className="eyebrow">{side === "left" ? "Original" : "Cover"}</span>
+        {song.genres.length > 0 && (
+          <span className="split-genre">{song.genres.join(", ")}</span>
+        )}
+      </div>
       <div className="split-art">
         {available && !failed ? (
           <button
@@ -143,9 +149,6 @@ export function SplitSide({
       </div>
       <div className="split-info">
         <div className="split-details">
-          <span className="eyebrow">
-            {side === "left" ? "Original" : "Cover"}
-          </span>
           <div className="split-title">
             {/* Repeats the artwork's button for the eye, so it stays out of the
                 tab order and the accessibility tree. */}
