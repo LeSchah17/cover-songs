@@ -163,6 +163,19 @@ export function getPair(
   return { original, cover, covers };
 }
 
+/** Small random artworks that pass by while the shuffle reels roll. */
+export function getReelArtworks(count = 19, db = getDatabase()): string[] {
+  return db
+    .prepare(
+      "SELECT DISTINCT image_url FROM songs WHERE image_url <> '' ORDER BY RANDOM() LIMIT ?",
+    )
+    .all(count)
+    .map((row) =>
+      // Spotify's 300 px version instead of the 640 px one.
+      String(row.image_url).replace("ab67616d0000b273", "ab67616d00001e02"),
+    );
+}
+
 export function getContent(
   section: string,
   db = getDatabase(),

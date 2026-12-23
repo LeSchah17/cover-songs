@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ArtworkProps = {
   src: string;
@@ -19,10 +19,18 @@ export function Artwork({
   const current = [src, fallbackSrc].find(
     (candidate) => candidate && !failed.includes(candidate),
   );
+  const image = useRef<HTMLImageElement>(null);
+  // An image in the server HTML can fail before React listens for the error.
+  useEffect(() => {
+    const { current: element } = image;
+    if (current && element?.complete && element.naturalWidth === 0)
+      setFailed((previous) => [...previous, current]);
+  }, [current]);
   return (
     <div className={`artwork ${className}`}>
       {current ? (
         <img
+          ref={image}
           src={current}
           alt={alt}
           width="640"

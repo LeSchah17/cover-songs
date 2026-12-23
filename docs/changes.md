@@ -16,7 +16,7 @@
 
 The four areas are visible in the header: **Discover**, **Explore**, **The game**, and **About**. The initial blocking overlay and full-screen animated menu are gone. The user can see what the app does immediately.
 
-Discovery keeps the original split comparison concept and record-specific colors. Artist, title, original/cover label, album, and player controls are explicit. “Surprise me” has a clear label. Alternate covers remain one click away.
+Discovery fills the screen with the original on one half and the cover on the other, in the record's own colors and with the matching genre half of the 17GRAD logo. The artwork is the largest element and plays the song. The round button on the dividing line shuffles: both artworks roll like a slot machine until the next pair stops. Other covers follow directly below.
 
 Explore uses a responsive artwork grid with artist/title/album search, type and genre filters, result counts, empty states, and pagination. It replaces the fragile carousel and its DOM/class bookkeeping. Filter state is bookmarkable.
 

@@ -14,6 +14,7 @@ import {
   getContentByKey,
   getGenres,
   getPair,
+  getReelArtworks,
   getSong,
   getStats,
   listSongs,
@@ -107,6 +108,17 @@ test("shuffle avoids the previous original and cover links resolve their own pai
       selectedCover.id,
     );
     assert.equal(getPair({ songId: "does-not-exist" }, db), null);
+  } finally {
+    db.close();
+  }
+});
+
+test("shuffle reels get distinct small artworks", () => {
+  const db = createDatabase(":memory:");
+  try {
+    const artworks = getReelArtworks(19, db);
+    assert.equal(new Set(artworks).size, 19);
+    assert.ok(artworks.every((url) => !url.includes("ab67616d0000b273")));
   } finally {
     db.close();
   }
