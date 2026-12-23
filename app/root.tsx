@@ -1,10 +1,8 @@
 import {
-  Form,
   isRouteErrorResponse,
   Link,
   Links,
   Meta,
-  NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
@@ -13,6 +11,7 @@ import {
 import type { Route } from "./+types/root";
 import { getSpotifyProfile } from "./lib/spotify.server.ts";
 import { assertSameOrigin } from "./lib/http.server.ts";
+import { SiteHeader } from "./components/site-header.tsx";
 import { BrandMark } from "./components/icons.tsx";
 import stylesHref from "./styles/app.css?url";
 
@@ -72,51 +71,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
-        <Link to="/" className="brand" aria-label="Cover Songs home">
-          <BrandMark />
-          <span>
-            COVER<span>SONGS</span>
-          </span>
-        </Link>
-        <nav className="primary-nav" aria-label="Main navigation">
-          <NavLink to="/" end>
-            Discover
-          </NavLink>
-          <NavLink to="/browser">Explore</NavLink>
-          <NavLink to="/gamer">The game</NavLink>
-          <NavLink to="/about">About</NavLink>
-        </nav>
-        <div className="header-extra">
-          {spotify.profile ? (
-            <div className="profile">
-              <a href={spotify.profile.url} target="_blank" rel="noreferrer">
-                {spotify.profile.displayName} ↗
-              </a>
-              <Form method="post" action="/spotify/disconnect">
-                <button className="text-button" type="submit">
-                  Disconnect
-                </button>
-              </Form>
-            </div>
-          ) : spotify.enabled ? (
-            <Form method="post" action="/spotify/connect">
-              <button className="connect-button" type="submit">
-                Connect Spotify ↗
-              </button>
-            </Form>
-          ) : (
-            <a
-              className="studio-credit"
-              href="https://17grad.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              A 17°STUDIO EXPERIMENT ↗
-            </a>
-          )}
-        </div>
-      </header>
+      <SiteHeader spotify={spotify} />
       {navigation.state !== "idle" && (
         <div className="navigation-progress" role="status">
           <span className="sr-only">Loading…</span>

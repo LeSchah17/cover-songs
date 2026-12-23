@@ -23,7 +23,7 @@ Open **http://127.0.0.1:3000**. Use this exact address when submitting forms wit
 
 `db:init` is optional: the first request needing catalogue data initializes the database if it does not exist. Running it explicitly lets you confirm the imported counts before opening the app.
 
-The collection, search, and game work without integration credentials. Album art and Spotify players are remote; audio is not stored in SQLite. Click **Listen on Spotify** to load a player, then use Spotify's controls. An external Spotify link remains available if an embed cannot play.
+The collection, search, and game work without integration credentials. Album art and Spotify players are remote; audio is not stored in SQLite. On Discover, click the artwork; the Spotify player then appears below it. In the game, click **Listen on Spotify** to load a player first. An external Spotify link remains available if an embed cannot play.
 
 ## Environment variables
 

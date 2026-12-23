@@ -56,7 +56,11 @@ The UI has explicit intro, question, reveal, and complete states. Visual styling
 
 Only the current question is sent before a guess, without its classification or original reference. This is a casual discovery game, not an anti-cheating system: the public catalogue and external Spotify recording remain discoverable.
 
-The paired player keeps one active track ID in React state. Loading one Spotify iframe unmounts the other so their audio cannot overlap. The rest of the page does not wait for Spotify. Artwork uses alternate → base → local visual fallback. CSS handles layout and transitions, including reduced-motion preferences.
+On Discover, `split-side.tsx` creates both compact players through Spotify's iFrame API as soon as the page opens, so one click on the artwork starts the song. A player stays hidden until its song is played, then takes the place of the title and artist. Starting one side pauses the other and hides its player. Opening Discover therefore contacts Spotify.
+
+The shuffle button rolls both artworks like a slot machine (`shuffle-reel.tsx`). The loader sends random small artworks with every pair; the browser loads them ahead of the next shuffle. A reel is removed only once the artwork below can be painted, so nothing flashes. Other links and visitors who prefer reduced motion switch without reels.
+
+In the game reveal, the paired player keeps one active track ID in React state. Loading one Spotify iframe unmounts the other so their audio cannot overlap. The rest of the page does not wait for Spotify. Artwork uses alternate → base → local visual fallback. CSS handles layout and transitions, including reduced-motion preferences.
 
 ## Trust boundaries
 

@@ -209,12 +209,12 @@ test("home redirects to a stable pair and server-renders it with private securit
     assert.match(page.headers.get("Content-Type"), /text\/html/);
     assertPrivate(page);
     const html = await page.text();
-    assert.match(html, /Same song\./);
+    assert.match(html, /class="split-view"/);
     assert.ok(html.includes(original.spotifyId));
     assert.ok(html.includes(cover.spotifyId));
     assert.ok(
       !html.includes("<iframe"),
-      "Spotify loads only after a user chooses to listen",
+      "Spotify players are created in the browser, not in the server HTML",
     );
   }
 });

@@ -1,5 +1,37 @@
 @layer reset, base, components, pages, responsive;
 
+/* Registered as colors, so gradients made of them can change smoothly. */
+@property --left {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --left-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --right {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --right-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --from {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --to {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
 @layer reset {
   *,
   *::before,
@@ -55,6 +87,7 @@
     --line: #d9d9cf;
     --blue: #4444ed;
     --lime: #e4ea45;
+    --header-height: 88px;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--ink);
     background: var(--paper);
@@ -149,13 +182,61 @@
 
 @layer components {
   .site-header {
-    min-height: 100px;
+    position: relative;
+    z-index: 1;
+    /* Overlaps the page by a pixel, so no seam shows between equal colors. */
+    margin-bottom: -1px;
+    transition:
+      --left 0.6s,
+      --left-accent 0.6s,
+      --right 0.6s,
+      --right-accent 0.6s;
+  }
+  .site-header nav {
+    background: linear-gradient(90deg, var(--left) 50%, var(--right) 50%);
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+  .header-half {
+    min-width: 0;
+    height: var(--header-height);
+    display: flex;
     align-items: center;
-    gap: 32px;
-    padding: 20px 48px;
-    border-bottom: 1px solid var(--line);
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: inset 0 -1px color-mix(in srgb, currentColor 18%, transparent);
+    transition: color 0.6s;
+  }
+  .header-left {
+    padding: 0 clamp(84px, 9vw, 128px) 0 48px;
+    color: var(--left-text);
+    background: var(--left);
+  }
+  .header-right {
+    padding: 0 48px 0 clamp(84px, 9vw, 128px);
+    color: var(--right-text);
+    background: var(--right);
+  }
+  .header-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 4px;
+  }
+  .genre-logo {
+    width: 46px;
+    height: 60px;
+    background: var(--logo-color);
+    mask: var(--logo) center / contain no-repeat;
+    transition: background-color 0.6s;
+  }
+  .genre-logo-left {
+    --logo-color: var(--left-accent);
+  }
+  .genre-logo-right {
+    --logo-color: var(--right-accent);
   }
   .brand {
     display: inline-flex;
@@ -167,49 +248,50 @@
     letter-spacing: -0.07em;
     line-height: 0.94;
   }
-  .brand > svg {
-    width: 42px;
-    height: 42px;
-    color: var(--blue);
-  }
   .brand > span > span {
     display: block;
   }
   .primary-nav {
     display: flex;
-    gap: 32px;
-    align-items: center;
+    gap: clamp(26px, 3.6vw, 56px);
+    height: 100%;
   }
   .primary-nav a {
     position: relative;
-    padding: 8px 0;
-    font-size: 14px;
-    color: #5a5b56;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  .primary-nav a:hover,
-  .primary-nav a.active {
-    color: var(--ink);
-  }
-  .primary-nav a.active::after {
+  /* The marker lies on the header line and grows from the left on hover. */
+  .primary-nav a::after {
     content: "";
     position: absolute;
     bottom: 0;
-    height: 2px;
-    background: var(--ink);
-    inset-inline: 0;
+    left: 0;
+    /* Leaves out the letter spacing after the last letter. */
+    right: 0.12em;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+  .primary-nav a:hover::after,
+  .primary-nav a.active::after {
+    transform: scaleX(1);
   }
   .header-extra {
-    justify-self: end;
     font-size: 11px;
-  }
-  .studio-credit {
-    letter-spacing: 0.035em;
-    white-space: nowrap;
   }
   .connect-button {
     padding: 9px 14px;
-    border: 1px solid var(--ink);
+    border: 1px solid currentColor;
     border-radius: 30px;
+    color: inherit;
     background: transparent;
     white-space: nowrap;
   }
@@ -226,7 +308,7 @@
   }
   .text-button {
     font-size: 11px;
-    color: var(--muted);
+    color: inherit;
     border: 0;
     padding: 6px;
     background: none;
@@ -507,84 +589,255 @@
 
 @layer pages {
   .discover-page {
-    max-width: 1440px;
-    margin: auto;
-    padding: 0 48px 64px;
+    display: flow-root;
   }
-  .discover-heading h1 {
-    font-size: clamp(50px, 5.1vw, 76px);
+  .split-view {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
-  .discover-heading form {
-    padding-bottom: 8px;
+  .split-side {
+    --art: max(240px, min(84%, 100svh - 262px, 680px));
+    position: relative;
+    min-width: 0;
+    min-height: max(560px, 100svh - var(--header-height) + 1px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px 28px;
+    background: var(--track-color);
+    transition:
+      background-color 0.6s,
+      color 0.6s;
   }
-  .shuffle-button {
-    min-width: 177px;
+  .split-art {
+    position: relative;
+    width: var(--art);
+    box-shadow: 0 16px 36px #0004;
   }
-  .shuffle-button svg {
-    width: 21px;
+  .split-play {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
   }
-  .playback-hint {
+  .split-play-icon {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    transition: opacity 0.3s;
+  }
+  .is-playing .split-play-icon {
+    opacity: 0;
+  }
+  .split-play:hover .split-play-icon,
+  .split-play:focus-visible .split-play-icon {
+    opacity: 1;
+  }
+  .split-info {
+    position: relative;
+    width: var(--art);
+    padding-top: 18px;
     text-align: center;
-    color: var(--muted);
+  }
+  .split-details .eyebrow {
+    font-size: 10px;
+  }
+  /* The player shows the same title, so it takes this place while in use. */
+  .split-title {
+    height: 80px;
+    margin-top: 6px;
+    transition: opacity 0.35s;
+  }
+  .is-open .split-title {
+    opacity: 0;
+  }
+  .split-details h2 {
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    /* One line keeps both artworks level; the player scrolls the full title. */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .split-details p {
+    margin-top: 3px;
+    font-size: 14px;
+  }
+  .split-player {
+    position: absolute;
+    inset: auto 0 0;
     font-size: 11px;
-    padding: 15px 0;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.35s,
+      transform 0.35s;
+  }
+  .is-open .split-player {
+    opacity: 1;
+    transform: none;
+  }
+  .split-player-frame {
+    height: 80px;
+    border-radius: 12px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .split-player-frame iframe {
+    display: block;
+    border: 0;
+    /* Keeps the area behind Spotify's rounded corners transparent. */
+    color-scheme: normal;
+  }
+  /* Only shown when Spotify's player could not be loaded. */
+  .split-player a {
+    display: grid;
+    place-items: center;
+    height: 80px;
+    margin-top: -80px;
+  }
+  .split-player a:hover,
+  .split-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .split-more {
+    position: absolute;
+    bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: opacity 0.35s;
+  }
+  .split-shuffle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition:
+      --from 0.6s,
+      --to 0.6s;
+  }
+  .shuffle-reel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--track-color);
+  }
+  .shuffle-reel > div {
+    height: 100%;
+    will-change: transform;
+  }
+  .shuffle-reel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* The new title stays a secret until its reel has stopped. */
+  .is-spinning .split-title,
+  .is-spinning .split-more {
+    opacity: 0;
+    transition: none;
+  }
+  .is-shuffling .split-shuffle svg {
+    animation: shuffle-turn 2.2s cubic-bezier(0.4, 0, 0.1, 1);
+  }
+  @keyframes shuffle-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  /* The new colors arrive while the reels slow down. */
+  body:has(.is-shuffling)
+    :is(.site-header, .header-half, .split-side, .split-shuffle) {
+    transition-delay: 0.5s;
+  }
+  .split-shuffle button {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    background: linear-gradient(90deg, var(--from) 25%, var(--to) 75%);
+    transition: transform 0.2s;
+  }
+  /* Disabled only while the reels roll, so it keeps its full color. */
+  .split-shuffle button:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+  .split-shuffle button:hover {
+    transform: scale(1.06);
+  }
+  .split-shuffle svg {
+    width: 38px;
+    height: 38px;
   }
   .other-covers {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 32px;
-    padding: 26px 0 40px;
-  }
-  .other-covers h2 {
-    font-size: 28px;
-    margin-top: 12px;
+    padding: 48px 48px 56px;
+    scroll-margin-top: 0;
   }
   .cover-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: start;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 26px;
   }
   .cover-option {
     display: flex;
-    gap: 13px;
-    align-items: center;
-    padding: 8px 17px 8px 8px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font-size: 13px;
+    flex-direction: column;
+    background: var(--track-color);
+    transition: transform 0.2s;
   }
-  .cover-option.selected {
-    border-color: var(--ink);
-    background: #edede3;
+  .cover-option:hover {
+    transform: translateY(-3px);
   }
-  .cover-option .artwork {
-    width: 54px;
+  .cover-option[aria-current] {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .cover-option > span {
+    padding: 14px 16px 18px;
+  }
+  .cover-option strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
   .cover-option small {
     display: block;
-    color: var(--muted);
-    margin-top: 3px;
-    font-size: 11px;
+    margin-top: 4px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
-  .game-prompt {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 34px 36px;
-    margin-top: 28px;
-    background: var(--lime);
-  }
-  .game-prompt strong {
+  .game-teaser {
     display: block;
-    margin-top: 6px;
-    font-size: 35px;
-    font-weight: 500;
-    letter-spacing: -0.04em;
-  }
-  .game-prompt-link {
+    padding: 22px 48px;
+    border-top: 1px solid var(--line);
     font-size: 14px;
+    font-weight: 600;
+  }
+  .game-teaser span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .game-teaser:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .explore-page {
     padding-bottom: 70px;
@@ -1136,6 +1389,11 @@
     margin: 8vh auto;
     padding: 30px;
   }
+  .error-page .brand > svg {
+    width: 42px;
+    height: 42px;
+    color: var(--blue);
+  }
   .error-page .brand {
     margin-bottom: 70px;
   }
@@ -1150,24 +1408,12 @@
 
 @layer responsive {
   @media (min-width: 1600px) {
-    .site-header,
     .site-footer {
       padding-inline: max(48px, calc((100vw - 1344px) / 2));
     }
   }
   @media (max-width: 1100px) {
-    .site-header {
-      padding-inline: 32px;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-    }
-    .header-extra {
-      display: none;
-    }
     .page-shell {
-      padding-inline: 32px;
-    }
-    .discover-page {
       padding-inline: 32px;
     }
     .collection-toolbar {
@@ -1208,9 +1454,6 @@
     .page-heading p {
       font-size: 14px;
     }
-    .primary-nav {
-      gap: 23px;
-    }
     .site-footer {
       padding-inline: 28px;
     }
@@ -1246,13 +1489,6 @@
     }
     .player-wordmark {
       display: none;
-    }
-    .other-covers {
-      grid-template-columns: 1fr;
-      gap: 23px;
-    }
-    .game-prompt {
-      padding: 27px;
     }
     .song-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1330,7 +1566,156 @@
       grid-template-columns: 1fr 1.5fr;
     }
   }
+  @media (max-width: 1100px) {
+    :root {
+      --header-height: 68px;
+    }
+    .site-header .genre-logo {
+      width: 36px;
+      height: 47px;
+    }
+    .split-side {
+      padding-top: 28px;
+    }
+    .header-left {
+      padding-left: 32px;
+    }
+    .header-right {
+      padding-right: 32px;
+    }
+    .header-extra {
+      display: none;
+    }
+  }
+  /* Phones: both songs share one screen, in portrait and landscape. */
+  @media (max-width: 740px), (max-height: 500px) {
+    :root {
+      --header-height: 44px;
+    }
+    .site-header .genre-logo {
+      width: 22px;
+      height: 29px;
+    }
+    .split-view {
+      --side-height: max(210px, 100svh - var(--header-height));
+    }
+    .split-side {
+      --top: 22px;
+      --bottom: 14px;
+      /* 90px below the artwork hold the title or the player. */
+      --art: min(
+        var(--side-height) - var(--top) - var(--bottom) - 90px,
+        52vw
+      );
+      height: var(--side-height);
+      min-height: 0;
+      padding: var(--top) 20px var(--bottom);
+    }
+    .split-info {
+      width: 100%;
+      padding-top: 10px;
+    }
+    /* Reads upwards along the artwork, starting at its lower edge. */
+    .split-details .eyebrow {
+      position: absolute;
+      right: calc(50% + var(--art) / 2 + 10px);
+      bottom: 100%;
+      line-height: 1;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .split-title {
+      margin-top: 0;
+    }
+    .split-details h2 {
+      font-size: 18px;
+    }
+    .split-play-icon {
+      right: 8px;
+      bottom: 8px;
+      width: 40px;
+      height: 40px;
+    }
+    .split-more {
+      top: 10px;
+      right: 20px;
+      bottom: auto;
+      font-size: 12px;
+    }
+    .split-shuffle button {
+      width: 60px;
+      height: 60px;
+    }
+    .split-shuffle svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
   @media (max-width: 740px) {
+    .site-header .brand {
+      display: none;
+    }
+    .header-half .primary-nav {
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .header-left {
+      padding: 0 42px 0 20px;
+    }
+    .header-right {
+      padding: 0 20px 0 42px;
+    }
+    .primary-nav a {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+    }
+  }
+  @media (max-width: 740px) and (min-height: 501px) {
+    /* The halves are stacked here, so the whole header belongs to the first. */
+    .site-header nav,
+    .header-right {
+      color: var(--left-text);
+      background: var(--left);
+    }
+    .genre-logo-right {
+      --logo-color: var(--left-accent);
+    }
+    .split-view {
+      --side-height: max(210px, (100svh - var(--header-height)) / 2);
+      grid-template-columns: 1fr;
+    }
+    /* Leaves room for the shuffle button on the dividing line. */
+    .split-side-left {
+      --bottom: 38px;
+    }
+    .split-side-right {
+      --top: 42px;
+      --bottom: 18px;
+    }
+  }
+  @media (max-height: 500px) {
+    .split-side-left {
+      padding-right: 38px;
+    }
+    .split-side-right {
+      padding-left: 38px;
+    }
+    .split-more {
+      display: none;
+    }
+  }
+  @media (max-width: 740px) {
+    .other-covers {
+      padding: 34px 20px 40px;
+    }
+    .cover-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .game-teaser {
+      padding-inline: 20px;
+    }
     .pair-player,
     .game-question {
       grid-template-columns: 1fr;
@@ -1350,30 +1735,8 @@
     body {
       font-size: 14px;
     }
-    .site-header {
-      min-height: 85px;
-      padding: 16px 20px;
-      gap: 14px;
-    }
-    .brand {
-      font-size: 12px;
-      gap: 7px;
-    }
-    .brand > svg {
-      width: 30px;
-      height: 30px;
-    }
-    .primary-nav {
-      gap: 15px;
-    }
-    .primary-nav a {
-      font-size: 12px;
-    }
     .page-shell {
       padding-inline: 20px;
-    }
-    .discover-page {
-      padding: 0 20px 38px;
     }
     .page-heading {
       padding: 32px 0 29px;
@@ -1388,19 +1751,6 @@
     }
     .page-heading p {
       margin-top: 16px;
-    }
-    .discover-heading {
-      flex-direction: column;
-      align-items: start;
-      gap: 23px;
-    }
-    .discover-heading form {
-      padding: 0;
-    }
-    .shuffle-button {
-      min-height: 43px;
-      padding: 10px 18px;
-      font-size: 12px;
     }
     .pair-player {
       grid-template-columns: 1fr;
@@ -1440,25 +1790,6 @@
     }
     .player-wordmark {
       display: block;
-    }
-    .playback-hint {
-      text-align: left;
-      font-size: 11px;
-    }
-    .other-covers {
-      padding: 16px 0;
-    }
-    .game-prompt {
-      flex-direction: column;
-      align-items: start;
-      gap: 14px;
-      padding: 26px;
-    }
-    .game-prompt strong {
-      font-size: 32px;
-    }
-    .game-prompt-link {
-      font-size: 12px;
     }
     .site-footer {
       padding: 25px 20px;
@@ -1701,15 +2032,18 @@
     }
   }
   @media (max-width: 360px) {
-    .site-header {
-      padding-inline: 14px;
-      gap: 9px;
+    .header-left {
+      padding: 0 34px 0 12px;
     }
-    .primary-nav {
-      gap: 11px;
+    .header-right {
+      padding: 0 12px 0 34px;
     }
     .primary-nav a {
-      font-size: 11px;
+      font-size: 9.5px;
+      letter-spacing: 0.03em;
+    }
+    .split-more span {
+      display: none;
     }
     .track-card {
       padding-inline: 0;

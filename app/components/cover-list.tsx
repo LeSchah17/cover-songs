@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import type { Song } from "../lib/models.ts";
+import { readableOn } from "../lib/color.ts";
 import { Artwork } from "./artwork.tsx";
 
 export function CoverList({
@@ -9,33 +11,40 @@ export function CoverList({
 }: {
   originalId: string;
   covers: Song[];
-  selectedId?: string;
+  selectedId: string;
 }) {
   if (covers.length < 2) return null;
   return (
-    <section className="other-covers" aria-label="Other interpretations">
-      <div>
-        <span className="eyebrow">Keep listening</span>
-        <h2>More ways to hear it.</h2>
-      </div>
+    <section id="covers" className="other-covers" aria-labelledby="covers-title">
+      <h2 id="covers-title">{covers.length} covers of this song</h2>
       <div className="cover-options">
-        {covers.map((cover) => (
-          <Link
-            key={cover.id}
-            to={`/?${new URLSearchParams({ song: originalId, cover: cover.id })}`}
-            preventScrollReset
-            className={`cover-option ${selectedId === cover.id ? "selected" : ""}`}
-            aria-current={selectedId === cover.id ? "true" : undefined}
-          >
-            <Artwork src={cover.imageUrl} alt="" />
-            <span>
-              {cover.artist}
-              <small>
-                {selectedId === cover.id ? "Selected cover" : cover.title}
-              </small>
-            </span>
-          </Link>
-        ))}
+        {covers.map((cover) => {
+          const selected = cover.id === selectedId;
+          return (
+            <Link
+              key={cover.id}
+              to={`/?${new URLSearchParams({ song: originalId, cover: cover.id })}`}
+              className="cover-option"
+              aria-current={selected ? "true" : undefined}
+              style={
+                {
+                  "--track-color": cover.backgroundColor,
+                  color: readableOn(cover.backgroundColor),
+                } as CSSProperties
+              }
+            >
+              <Artwork
+                src={cover.alternateImageUrl || cover.imageUrl}
+                fallbackSrc={cover.imageUrl}
+                alt=""
+              />
+              <span>
+                <strong>{cover.artist}</strong>
+                <small>{selected ? "Shown above" : cover.title}</small>
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
