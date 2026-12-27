@@ -2,6 +2,8 @@
 // https://developer.spotify.com/documentation/embeds/references/iframe-api
 
 export interface SpotifyController {
+  loadUri(uri: string): void;
+  /** From the beginning. */
   play(): void;
   pause(): void;
   resume(): void;

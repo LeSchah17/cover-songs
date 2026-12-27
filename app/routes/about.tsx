@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/about";
-import { getContent, getStats, listSongs } from "../lib/catalog.server.ts";
+import { getContent, getRecords, getStats } from "../lib/catalog.server.ts";
 import { Artwork } from "../components/artwork.tsx";
 import { ArrowIcon } from "../components/icons.tsx";
 
@@ -17,7 +17,7 @@ export function loader() {
   return {
     stats: getStats(),
     content: getContent("about"),
-    songs: listSongs({ pageSize: 12 }).songs,
+    songs: getRecords(9),
   };
 }
 
@@ -52,7 +52,7 @@ export default function About({
           className="about-collage"
           aria-label="Some of the records in the collection"
         >
-          {songs.slice(0, 9).map((song) => (
+          {songs.map((song) => (
             <Link
               to={`/?${new URLSearchParams({ song: song.id })}`}
               key={song.id}

@@ -6,6 +6,8 @@ type ArtworkProps = {
   alt: string;
   eager?: boolean;
   className?: string;
+  /** Loads Spotify's 300 px version instead of the 640 px one. */
+  small?: boolean;
 };
 
 export function Artwork({
@@ -14,6 +16,7 @@ export function Artwork({
   alt,
   eager = false,
   className = "",
+  small = false,
 }: ArtworkProps) {
   const [failed, setFailed] = useState<string[]>([]);
   const current = [src, fallbackSrc].find(
@@ -31,7 +34,11 @@ export function Artwork({
       {current ? (
         <img
           ref={image}
-          src={current}
+          src={
+            small
+              ? current.replace("ab67616d0000b273", "ab67616d00001e02")
+              : current
+          }
           alt={alt}
           width="640"
           height="640"

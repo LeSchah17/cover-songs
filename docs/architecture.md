@@ -38,7 +38,7 @@ Server-only modules use `.server.ts` so the framework rejects accidental client 
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/`                        | Select or restore an original/cover pair. `song` and `cover` contain stable IDs. Random selections redirect to a canonical URL.                  |
 | `/?name=...`               | Resolve old exact song-name links, then redirect to stable IDs. Links to covers retain that cover.                                               |
-| `/browser`                 | Search and filter the collection. `q`, `kind`, `genre`, and `page` keep state in the URL. The old `song=originals/covers` parameter is accepted. |
+| `/browser`                 | All originals from A to Z with their covers, as a list or with `view=3d` as a band. `q` (artist, title, album, or genre), `view`, and `open` (the opened song) keep state in the URL. |
 | `/gamer` GET               | Render the intro, current question, reveal, or final result from the game cookie and SQLite.                                                     |
 | `/gamer` POST              | Start, answer, advance, or restart through an explicit action intent.                                                                            |
 | `/about`                   | Studio context, original imported about copy, and linked artwork.                                                                                |
@@ -59,6 +59,8 @@ Only the current question is sent before a guess, without its classification or 
 On Discover, `split-side.tsx` creates both compact players through Spotify's iFrame API as soon as the page opens, so one click on the artwork or the play button beside the title starts the song. A player stays hidden until its song is played, then takes the place of the title and artist. Starting one side pauses the other and hides its player. Opening Discover therefore contacts Spotify.
 
 The shuffle button rolls both artworks like a slot machine (`shuffle-reel.tsx`). The loader sends random small artworks with every pair; the browser loads them ahead of the next shuffle. A reel is removed only once the artwork below can be painted, so nothing flashes. Other links and visitors who prefer reduced motion switch without reels.
+
+The song list sends all filtered songs at once. `track-player.tsx` gives an opened song one Spotify player that all its versions share. `song-list.tsx` renders 24 of them and adds more shortly before the end is reached; artworks load lazily. `song-band.tsx` draws the 3D view with CSS transforms and without a 3D library. A native horizontal scroller supplies the position (touch and mouse drags set it, so one short flick is one song), and an animation frame loop follows it only while it moves. Only the songs near the middle are in the page; the miniature uses Spotify's 64 px artworks.
 
 In the game reveal, the paired player keeps one active track ID in React state. Loading one Spotify iframe unmounts the other so their audio cannot overlap. The rest of the page does not wait for Spotify. Artwork uses alternate → base → local visual fallback. CSS handles layout and transitions, including reduced-motion preferences.
 

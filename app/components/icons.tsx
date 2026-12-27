@@ -40,6 +40,14 @@ export function PlayIcon(props: IconProps) {
   );
 }
 
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+    </svg>
+  );
+}
+
 export function SearchIcon(props: IconProps) {
   return (
     <svg
@@ -60,6 +68,22 @@ export function BrandMark(props: IconProps) {
   return (
     <svg viewBox="0 0 44 44" fill="currentColor" aria-hidden="true" {...props}>
       <path d="M16 3 26 29 2 38Z M28 41 18 15 42 6Z" />
+    </svg>
+  );
+}
+
+export function GridIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+    </svg>
+  );
+}
+
+export function BandIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M8 6h8v12H8zM5 7l1.5.6v8.8L5 17zM2 8l1.5.6v6.8L2 16zM19 7l-1.5.6v8.8L19 17zM22 8l-1.5.6v6.8L22 16z" />
     </svg>
   );
 }
