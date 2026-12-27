@@ -28,7 +28,7 @@ export function TrackCard({
       <div className="track-label">
         <span className="eyebrow">{label}</span>
         <span className="track-genre">
-          {song.genres.join(" / ") || "In the collection"}
+          {song.genres.at(-1) || "In the collection"}
         </span>
       </div>
       <div className="track-art">

@@ -80,17 +80,25 @@ test("browse filters are parameterized, wildcard-safe, bounded, and page-stable"
     assert.equal(listSongs({ query: "Da Funk" }, db).total, 2);
     assert.equal(listSongs({ query: "%' OR 1=1 --" }, db).total, 0);
     assert.equal(listSongs({ query: "%" }, db).total, 0);
-    assert.equal(
-      listSongs({ genre: "Electro" }, db).songs.every((song) =>
-        song.genres.includes("Electro"),
-      ),
-      true,
-    );
+    const metal = listSongs({ genre: "Metal" }, db);
+    assert.equal(metal.total, 14);
+    assert.ok(metal.songs.every((song) => song.genres[0] === "Metal"));
     const last = listSongs({ page: 9999, pageSize: 24 }, db);
     assert.equal(last.page, last.pageCount);
     assert.equal(listSongs({ page: -4, pageSize: 0 }, db).page, 1);
     assert.equal(listSongs({ pageSize: Infinity }, db).pageSize, 24);
-    assert.ok(getGenres(db).includes("Rock"));
+    const genres = getGenres(db);
+    assert.equal(genres.length, 13);
+    // Every song has a main genre and a subgenre, so the filters cover them all.
+    const songs = [1, 2].flatMap(
+      (page) => listSongs({ page, pageSize: 100 }, db).songs,
+    );
+    assert.equal(songs.length, 200);
+    for (const song of songs) {
+      assert.equal(song.genres.length, 2, song.name);
+      assert.ok(genres.includes(song.genres[0]!), song.name);
+      assert.ok(!genres.includes(song.genres[1]!), song.name);
+    }
   } finally {
     db.close();
   }

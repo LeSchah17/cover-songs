@@ -39,10 +39,11 @@ export function getStats(db = getDatabase()) {
   return { songs, originals, covers: songs - originals };
 }
 
+/** The main genres. Subgenres are shown with a song but not offered as filters. */
 export function getGenres(db = getDatabase()): string[] {
   return db
     .prepare(
-      "SELECT DISTINCT value AS genre FROM songs, json_each(songs.genres) ORDER BY value COLLATE NOCASE",
+      "SELECT DISTINCT json_extract(genres, '$[0]') AS genre FROM songs WHERE json_array_length(genres) > 0 ORDER BY genre COLLATE NOCASE",
     )
     .all()
     .map((row) => String(row.genre));
@@ -74,9 +75,7 @@ export function listSongs(filters: SongFilters = {}, db = getDatabase()) {
     values.push(query, query, query);
   }
   if (filters.genre) {
-    where.push(
-      "EXISTS (SELECT 1 FROM json_each(songs.genres) WHERE value = ?)",
-    );
+    where.push("json_extract(genres, '$[0]') = ?");
     values.push(filters.genre);
   }
   const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";

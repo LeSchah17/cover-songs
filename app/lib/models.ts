@@ -5,6 +5,7 @@ export interface Song {
   title: string;
   isOriginal: boolean;
   originalId: string | null;
+  /** Main genre first, then the subgenre: ["Metal", "Gothic Metal"]. */
   genres: string[];
   album: string;
   spotifyId: string;

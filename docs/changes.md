@@ -16,9 +16,9 @@
 
 The four areas are visible in the header: **Discover**, **Explore**, **The game**, and **About**. The initial blocking overlay and full-screen animated menu are gone. The user can see what the app does immediately.
 
-Discovery fills the screen with the original on one half and the cover on the other, in the record's own colors and with the matching genre half of the 17GRAD logo. The artwork is the largest element and plays the song. The round button on the dividing line shuffles: both artworks roll like a slot machine until the next pair stops. Other covers follow directly below.
+Discovery fills the screen with the original on one half and the cover on the other, in the record's own colors and with one half of the 17GRAD logo each. The artwork is the largest element and plays the song. The round button on the dividing line shuffles: both artworks roll like a slot machine until the next pair stops. Other covers follow directly below.
 
-Explore uses a responsive artwork grid with artist/title/album search, type and genre filters, result counts, empty states, and pagination. It replaces the fragile carousel and its DOM/class bookkeeping. Filter state is bookmarkable.
+Explore uses a responsive artwork grid with artist/title/album search, type and main genre filters, the subgenre on each track, result counts, empty states, and pagination. It replaces the fragile carousel and its DOM/class bookkeeping. Filter state is bookmarkable.
 
 The game introduces its three steps, displays progress and the current score, reveals each answer without timed overlays, and provides a final review of all seven songs. The round survives a refresh or navigation away. Keyboard focus follows the game steps.
 

@@ -7,7 +7,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "French House"
     ],
     "album": "Homework",
     "spotifyId": "0MyY4WcN7DIfbSmp5yej5z",
@@ -28,7 +29,8 @@
     "isOriginal": false,
     "originalId": "i-wb9vTneAAV",
     "genres": [
-      "Rock"
+      "Alternative",
+      "Post-Grunge"
     ],
     "album": "Local H's Awesome Mix-Tape #2",
     "spotifyId": "4EQCwt2ZqXVEKmAnOiJBf9",
@@ -49,7 +51,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Blue-Eyed Soul"
     ],
     "album": "Light In The Attic 10 Year Anniversary: Donnie & Joe Emerson \"Baby\"",
     "spotifyId": "0ZiCIrc5YibBuzYDw2Aedd",
@@ -70,7 +73,8 @@
     "isOriginal": false,
     "originalId": "i-V_XxiLJmeS",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Hypnagogic Pop"
     ],
     "album": "Mature Themes",
     "spotifyId": "2TUdxbIF3rpY887d8m0ZGV",
@@ -91,7 +95,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Alternative",
+      "Jangle Pop"
     ],
     "album": "The Queen Is Dead",
     "spotifyId": "0WQiDwKJclirSYG9v5tayI",
@@ -112,7 +117,8 @@
     "isOriginal": false,
     "originalId": "i-qUs4f7u0xl",
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "Indietronica"
     ],
     "album": "Binokular EP",
     "spotifyId": "4WaeeMOeSnyd9zE4kCagZZ",
@@ -133,7 +139,8 @@
     "isOriginal": false,
     "originalId": "i-qUs4f7u0xl",
     "genres": [
-      "Pop"
+      "Alternative",
+      "Indie Pop"
     ],
     "album": "Du bist das Opfer",
     "spotifyId": "2movEmkOVGyqtUt1UcOLb4",
@@ -154,7 +161,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Rock",
+      "Art Rock"
     ],
     "album": "Scary Monsters",
     "spotifyId": "1JHUxxd77M4ViaqJZfBdl0",
@@ -175,7 +183,8 @@
     "isOriginal": false,
     "originalId": "i-izwazg4k7e",
     "genres": [
-      "Pop"
+      "Alternative",
+      "Dream Pop"
     ],
     "album": "Ashes to Ashes",
     "spotifyId": "5wBUAqKObbSe6ZsCVI7cMb",
@@ -196,7 +205,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Post-Punk Revival"
     ],
     "album": "Turn On The Bright Lights",
     "spotifyId": "0Sm1YzLT1ofDqWsvvaCeMg",
@@ -217,7 +227,8 @@
     "isOriginal": false,
     "originalId": "i-kXQp28PglC",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Dream Pop"
     ],
     "album": "PDA",
     "spotifyId": "4pJEUnztXyNIRV2ajV3sJZ",
@@ -238,7 +249,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Punk & Wave",
+      "Dark Wave"
     ],
     "album": "Goodbye Horses - Single",
     "spotifyId": "7I5eQZFdlPV8LZWH2FeqaW",
@@ -259,7 +271,8 @@
     "isOriginal": false,
     "originalId": "i-JN-3cTlAn1",
     "genres": [
-      "Rock"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "You'll Understand When You're Older [Deluxe]",
     "spotifyId": "5rBdXjoD3to6OGweZx52cj",
@@ -280,7 +293,8 @@
     "isOriginal": false,
     "originalId": "i-JN-3cTlAn1",
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "Deep House"
     ],
     "album": "The Time Was Right",
     "spotifyId": "7y6MolDgaxaLQp8QgQHLTz",
@@ -301,7 +315,8 @@
     "isOriginal": false,
     "originalId": "i-JN-3cTlAn1",
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Dark Wave"
     ],
     "album": "Legacy (Special Edition)",
     "spotifyId": "7G4xM4dz2lgmdlaSefCWNs",
@@ -322,7 +337,8 @@
     "isOriginal": false,
     "originalId": "i-JN-3cTlAn1",
     "genres": [
-      "Alternative"
+      "Electronic & Dance",
+      "Alternative Dance"
     ],
     "album": "The Hunter",
     "spotifyId": "7MClRFPUMBy5h32FmOiGst",
@@ -343,7 +359,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Punk Poetry"
     ],
     "album": "The Very Best Of",
     "spotifyId": "2r8rfQL6X43isLNNBTMGxB",
@@ -364,7 +381,8 @@
     "isOriginal": false,
     "originalId": "i-ON3IHC2d8_",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "AM",
     "spotifyId": "5XeFesFbtLpXzIVDNQP22n",
@@ -385,7 +403,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "New Wave"
     ],
     "album": "Rebel Yell",
     "spotifyId": "0pUVeEgZuNyFzIMKp67RbS",
@@ -406,7 +425,8 @@
     "isOriginal": false,
     "originalId": "i-x10u1HBqI-",
     "genres": [
-      "Pop"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "Eyes Without a Face",
     "spotifyId": "1qKwMIG29vVesEiRjJ7G6i",
@@ -426,7 +446,10 @@
     "title": "Mrs. Robinson - From \"The Graduate\" Soundtrack",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Folk Rock"
+    ],
     "album": "Bookends",
     "spotifyId": "0iOZM63lendWRTTeKhZBSC",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273d8fb5b4308dc27f210064ef4",
@@ -446,7 +469,8 @@
     "isOriginal": false,
     "originalId": "i-jb94unGQ1q",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "It's A Shame About Ray (Expanded Edition)",
     "spotifyId": "5EugXICXL06waHgP4iTI58",
@@ -467,7 +491,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "Electropop"
     ],
     "album": "Deep Cuts",
     "spotifyId": "1uw5F8dd9IST0XxTKqoqPP",
@@ -488,7 +513,8 @@
     "isOriginal": false,
     "originalId": "i-p7iGDoMuHB",
     "genres": [
-      "Alternative"
+      "Folk",
+      "Indie Folk"
     ],
     "album": "Veneer",
     "spotifyId": "3jQyadhLTxpxadQlkFh2b8",
@@ -509,7 +535,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Pop",
+      "Art Pop"
     ],
     "album": "Hounds Of Love",
     "spotifyId": "0iluWxTpC9QOdVPg3PROvm",
@@ -530,7 +557,8 @@
     "isOriginal": false,
     "originalId": "i-35kOcSEYug",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "The Futureheads (new version)",
     "spotifyId": "7mAF2MJdbNT75VrVcgwT6F",
@@ -551,7 +579,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Post-Punk"
     ],
     "album": "Still (Collector's Edition)",
     "spotifyId": "1cjzx1lSvXO42zLAZq1zzP",
@@ -572,7 +601,8 @@
     "isOriginal": false,
     "originalId": "i-rJZm-Gwr_f",
     "genres": [
-      "Metal"
+      "Rock",
+      "Industrial Rock"
     ],
     "album": "The Crow Original Motion Picture Soundtrack",
     "spotifyId": "12s8P9IFXjJWwVnX7u26ca",
@@ -592,7 +622,10 @@
     "title": "Knockin' On Heaven's Door",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Folk Rock"
+    ],
     "album": "Pat Garrett & Billy The Kid (Soundtrack From The Motion Picture)",
     "spotifyId": "6HSXNV0b4M4cLJ7ljgVVeh",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2736c86683d20c72e3874c11c6d",
@@ -612,7 +645,8 @@
     "isOriginal": false,
     "originalId": "i-szkcCiqkUz",
     "genres": [
-      "Pop"
+      "Rock",
+      "Pop Rock"
     ],
     "album": "Dylanesque",
     "spotifyId": "3Kvg02Iy8ZhgKmUYlXp19R",
@@ -633,7 +667,8 @@
     "isOriginal": false,
     "originalId": "i-szkcCiqkUz",
     "genres": [
-      "Metal"
+      "Rock",
+      "Hard Rock"
     ],
     "album": "Use Your Illusion II",
     "spotifyId": "4JiEyzf0Md7KEFFGWDDdCr",
@@ -653,7 +688,10 @@
     "title": "Live And Let Die",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Symphonic Rock"
+    ],
     "album": "Pure McCartney (Deluxe Edition)",
     "spotifyId": "0BlnapfYbgEbTfjtg5tbCT",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2735aec7680a3119d2442d0a248",
@@ -673,7 +711,8 @@
     "isOriginal": false,
     "originalId": "i-sU_amtPWR-",
     "genres": [
-      "Metal"
+      "Rock",
+      "Hard Rock"
     ],
     "album": "Use Your Illusion I",
     "spotifyId": "0rFWuqFgHAfuzE8uSB9TWR",
@@ -694,7 +733,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Rock",
+      "Psychedelic Rock"
     ],
     "album": "The Man Who Sold the World (2015 Remaster)",
     "spotifyId": "4mWahKerLaVddUjb8d1Q4Q",
@@ -715,7 +755,8 @@
     "isOriginal": false,
     "originalId": "i-G4r9oodVFd",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "MTV Unplugged In New York",
     "spotifyId": "15VRO9CQwMpbqUYA7e6Hwg",
@@ -735,7 +776,10 @@
     "title": "The Man Who Sold the World",
     "isOriginal": false,
     "originalId": "i-G4r9oodVFd",
-    "genres": [],
+    "genres": [
+      "Punk & Wave",
+      "New Wave"
+    ],
     "album": "The Gift (Deluxe Version)",
     "spotifyId": "2HUNIj9v8qlJnpuslgcSIX",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2732fd8f63fe08b94881bebe5f8",
@@ -755,7 +799,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Gothic Rock"
     ],
     "album": "Disintegration (Deluxe Edition)",
     "spotifyId": "2mIrfke7vosXAEWfz6ucyo",
@@ -776,7 +821,8 @@
     "isOriginal": false,
     "originalId": "i-7xMxQtN1MW",
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Soul"
     ],
     "album": "21",
     "spotifyId": "5Yh8llWGzOQiBgrkOkj7vr",
@@ -797,7 +843,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Synth-Pop"
     ],
     "album": "Sweet Dreams (Are Made Of This)",
     "spotifyId": "1TfqLAPs4K3s2rJMoCokcS",
@@ -818,7 +865,8 @@
     "isOriginal": false,
     "originalId": "i-a7TcexscUa",
     "genres": [
-      "Metal"
+      "Rock",
+      "Industrial Rock"
     ],
     "album": "Smells Like Children",
     "spotifyId": "2miAut6dp9BWdGmOxwSGEC",
@@ -839,7 +887,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "New Wave"
     ],
     "album": "Reggatta De Blanc (Remastered)",
     "spotifyId": "3bN4tg6rnNPy9GCkGhym4T",
@@ -860,7 +909,8 @@
     "isOriginal": false,
     "originalId": "i-OjKuEXT200",
     "genres": [
-      "Metal"
+      "Metal",
+      "Nu Metal"
     ],
     "album": "The Burning Red",
     "spotifyId": "6Iy5KEB1kO2BVOGnAgVV65",
@@ -880,7 +930,10 @@
     "title": "Higher Ground",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Funk"
+    ],
     "album": "Innervisions",
     "spotifyId": "0dMd4rilfd6gPbXaLpNYhu",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ea8ab1a548312b79ac955266",
@@ -900,7 +953,8 @@
     "isOriginal": false,
     "originalId": "i-8xcndZljm8",
     "genres": [
-      "Alternative"
+      "Metal",
+      "Funk Metal"
     ],
     "album": "Mother's Milk",
     "spotifyId": "5arVt2Wg0zbiWwAOZef2Nl",
@@ -921,7 +975,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Rock",
+      "Heartland Rock"
     ],
     "album": "Building The Perfect Beast",
     "spotifyId": "4gvea7UlDkAvsJBPZAd4oB",
@@ -942,7 +997,8 @@
     "isOriginal": false,
     "originalId": "i-RjiWA_mkXk",
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Pop-Punk"
     ],
     "album": "So Long, Astoria",
     "spotifyId": "5BmagRD7Thki6O1zZwbxBy",
@@ -963,7 +1019,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Rock",
+      "Samba Rock"
     ],
     "album": "Beggars Banquet",
     "spotifyId": "1iDcKYNvo6gglrOG6lvnHL",
@@ -984,7 +1041,8 @@
     "isOriginal": false,
     "originalId": "i-LwC9j4u1Cu",
     "genres": [
-      "Pop"
+      "Rock",
+      "Glam Rock"
     ],
     "album": "These Foolish Things",
     "spotifyId": "6lpJbpWc8YNzzG9FQJRbuA",
@@ -1005,7 +1063,8 @@
     "isOriginal": false,
     "originalId": "i-LwC9j4u1Cu",
     "genres": [
-      "Metal"
+      "Rock",
+      "Hard Rock"
     ],
     "album": "Greatest Hits",
     "spotifyId": "1jAQ8WFPLbiXL8b0JtKyBc",
@@ -1026,7 +1085,8 @@
     "isOriginal": false,
     "originalId": "i-LwC9j4u1Cu",
     "genres": [
-      "Metal"
+      "Metal",
+      "Heavy Metal"
     ],
     "album": "Bad Magic",
     "spotifyId": "5Yql4ooghbDqwXIvCGXsdx",
@@ -1047,7 +1107,8 @@
     "isOriginal": false,
     "originalId": "i-LwC9j4u1Cu",
     "genres": [
-      "Rock"
+      "Rock",
+      "Dance-Rock"
     ],
     "album": "Singles 1968-1971",
     "spotifyId": "2cGBbUjJ5TF1UnCOjVJus2",
@@ -1068,7 +1129,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Metal"
+      "Metal",
+      "Heavy Metal"
     ],
     "album": "British Steel",
     "spotifyId": "2RaA6kIcvomt77qlIgGhCT",
@@ -1089,7 +1151,8 @@
     "isOriginal": false,
     "originalId": "i-eYGxmbTvYi",
     "genres": [
-      "Metal"
+      "Metal",
+      "Heavy Metal"
     ],
     "album": "Hell Bent Forever - A Tribute To Judas Priest",
     "spotifyId": "26yRRQ1l9J2jhrCrPp3R1g",
@@ -1110,7 +1173,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Rock",
+      "Industrial Rock"
     ],
     "album": "The Downward Spiral",
     "spotifyId": "4pFnV6aV1bnEDqPDGBlrNp",
@@ -1130,7 +1194,10 @@
     "title": "Hurt",
     "isOriginal": false,
     "originalId": "i-jNO-GUqflo",
-    "genres": [],
+    "genres": [
+      "Country",
+      "Gothic Country"
+    ],
     "album": "Unearthed",
     "spotifyId": "4dDZyGxClFiOBUjcpxhXWg",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273c1ecd34fcdff996f60939262",
@@ -1150,7 +1217,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "HipHop"
+      "Hip-Hop",
+      "Electro"
     ],
     "album": "Looking for the Perfect Beat 1980 -1985",
     "spotifyId": "1QKvGRCLVE4RmjJMBmQbtH",
@@ -1171,7 +1239,8 @@
     "isOriginal": false,
     "originalId": "i--sNiVPZ74P",
     "genres": [
-      "Rock"
+      "Metal",
+      "Rap Metal"
     ],
     "album": "Renegades",
     "spotifyId": "5YBVDvTSSSiqv7KZDeUlXA",
@@ -1192,7 +1261,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Northern Soul"
     ],
     "album": "Tainted Love: The Original Single",
     "spotifyId": "0BbA7S30mOQB94e4IBnqCt",
@@ -1213,7 +1283,8 @@
     "isOriginal": false,
     "originalId": "i-5rnVKSk6xs",
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Synth-Pop"
     ],
     "album": "Non-Stop Erotic Cabaret",
     "spotifyId": "0cGG2EouYCEEC3xfa0tDFV",
@@ -1234,7 +1305,8 @@
     "isOriginal": false,
     "originalId": "i-5rnVKSk6xs",
     "genres": [
-      "Metal"
+      "Rock",
+      "Industrial Rock"
     ],
     "album": "The Golden Age Of Grotesque",
     "spotifyId": "0ZeKQudydO2uQJpfr6gNC8",
@@ -1254,7 +1326,10 @@
     "title": "Killing Me Softly",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Contemporary Folk"
+    ],
     "album": "A Thousand Dreams",
     "spotifyId": "6GHtyusLtbFDJuFZ8j9Yju",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273446b199cac9f8b74c3dc0979",
@@ -1273,7 +1348,10 @@
     "title": "Killing Me Softly With His Song",
     "isOriginal": false,
     "originalId": "i-kZI6eT4c0E",
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Soul"
+    ],
     "album": "Killing Me Softly",
     "spotifyId": "3gsCAGsWr6pUm1Vy7CPPob",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2737ff730d1580c27bc461d0ccf",
@@ -1293,7 +1371,8 @@
     "isOriginal": false,
     "originalId": "i-kZI6eT4c0E",
     "genres": [
-      "HipHop"
+      "Hip-Hop",
+      "Hip-Hop Soul"
     ],
     "album": "The Score (Alben für die Ewigkeit)",
     "spotifyId": "5jDW9SQ08aYCrKD73HT6QI",
@@ -1314,7 +1393,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Alternative",
+      "Indie Pop"
     ],
     "album": "Tired Of Hanging Around",
     "spotifyId": "2LuJkoxMlLQshNTVa8oCXW",
@@ -1335,7 +1415,8 @@
     "isOriginal": false,
     "originalId": "i-Byj3Gi8i48",
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Northern Soul"
     ],
     "album": "Version Digital Edition",
     "spotifyId": "1UxisKljksGRNwJBPp4Tri",
@@ -1356,7 +1437,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Pop",
+      "Art Pop"
     ],
     "album": "Hounds Of Love",
     "spotifyId": "75FEaRjZTKLhTrFGsfMUXR",
@@ -1377,7 +1459,8 @@
     "isOriginal": false,
     "originalId": "i-GkDK9lSuC5",
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "Italo Disco"
     ],
     "album": "Night Drive",
     "spotifyId": "5mZLb0zrBBpyqhQKJ6c8Ov",
@@ -1398,7 +1481,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Pop",
+      "Sophisti-Pop"
     ],
     "album": "The Final",
     "spotifyId": "2R7858bg0GHuBBxjTyOL7N",
@@ -1419,7 +1503,8 @@
     "isOriginal": false,
     "originalId": "i-EcPmJ2ySZR",
     "genres": [
-      "Metal"
+      "Alternative",
+      "Post-Grunge"
     ],
     "album": "Finding Beauty In Negative Spaces (Explicit)",
     "spotifyId": "2eBcPwPWuJ5AEFrs1Sb4s3",
@@ -1440,7 +1525,8 @@
     "isOriginal": false,
     "originalId": "i-EcPmJ2ySZR",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "Greatest Hits",
     "spotifyId": "1sU080w4VAR3qH1udHGA6D",
@@ -1460,7 +1546,10 @@
     "title": "Easy",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Smooth Soul"
+    ],
     "album": "Commodores",
     "spotifyId": "1JQ6Xm1JrvHfvAqhl5pwaA",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27340eea368f4fb5f5ee6dcd9a8",
@@ -1480,7 +1569,8 @@
     "isOriginal": false,
     "originalId": "i-QWZ9VFvtKP",
     "genres": [
-      "Rock"
+      "Rock",
+      "Soft Rock"
     ],
     "album": "Angel Dust",
     "spotifyId": "4zzvMG8KrsykYtvFEJ99Cl",
@@ -1501,7 +1591,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Rock",
+      "Art Rock"
     ],
     "album": "\"Heroes\" (2017 Remaster)",
     "spotifyId": "7Jh1bpe76CNTCgdgAdBw4Z",
@@ -1522,7 +1613,8 @@
     "isOriginal": false,
     "originalId": "i--0XJfFe1Y6",
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "Electropop"
     ],
     "album": "Yéyé Existentialiste",
     "spotifyId": "3Gf6if3gytoRsD2l6FxksP",
@@ -1543,7 +1635,8 @@
     "isOriginal": false,
     "originalId": "i--0XJfFe1Y6",
     "genres": [
-      "Metal"
+      "Metal",
+      "Heavy Metal"
     ],
     "album": "Heroes",
     "spotifyId": "0BbaTGZi6vR4eUeuessTa6",
@@ -1564,7 +1657,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Alternative"
+      "Pop",
+      "Gothic Pop"
     ],
     "album": "Wounded Rhymes (Bonus Version)",
     "spotifyId": "3WlVUkLgGYByiGj8gF4erq",
@@ -1585,7 +1679,8 @@
     "isOriginal": false,
     "originalId": "i-fat00jH81j",
     "genres": [
-      "Rock"
+      "Rock",
+      "Acoustic Rock"
     ],
     "album": "I Follow Rivers",
     "spotifyId": "5fWs7Uoh9l3JpFe488y1tj",
@@ -1605,7 +1700,10 @@
     "title": "I Follow Rivers - Cover Version",
     "isOriginal": false,
     "originalId": "i-fat00jH81j",
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Indie Folk"
+    ],
     "album": "Bedroom Recordings",
     "spotifyId": "1Klj2qCSM3xJFKIuEModO7",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27390915760c72d1ef92890f77e",
@@ -1625,7 +1723,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "The Suburbs",
     "spotifyId": "01wsKcJ8ptqUmatpJlEGYj",
@@ -1646,7 +1745,8 @@
     "isOriginal": false,
     "originalId": "i-e9nioUBAYG",
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Synth-Pop"
     ],
     "album": "Ready to Start",
     "spotifyId": "3gw9HJ8Eub67fiaQzna31W",
@@ -1667,7 +1767,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Synth-Pop"
     ],
     "album": "Don't Look Back: The Very Best of The Korgis",
     "spotifyId": "3aXuXjIXG5B2jtlsWKLd1l",
@@ -1688,7 +1789,8 @@
     "isOriginal": false,
     "originalId": "i-qgkmzx6REX",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "Eternal Sunshine Of The Spotless Mind",
     "spotifyId": "10bSPg0ThnU22WhTp3OsbF",
@@ -1708,7 +1810,10 @@
     "title": "Everybody´s Got To Learn Sometime",
     "isOriginal": false,
     "originalId": "i-qgkmzx6REX",
-    "genres": [],
+    "genres": [
+      "Electronic & Dance",
+      "Minimal Techno"
+    ],
     "album": "Yesterday and Today",
     "spotifyId": "0Tzdno0MqJtkCVOHjuIWna",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2731f71d7ca70c11703359653c2",
@@ -1727,7 +1832,10 @@
     "title": "Jealous Guy - Remastered 2010",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Soft Rock"
+    ],
     "album": "Imagine",
     "spotifyId": "3D9iV6cYkYJRAPFO6DRKIE",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27399581550ef9746ca582bb3cc",
@@ -1747,7 +1855,8 @@
     "isOriginal": false,
     "originalId": "i-Kfe4yjUmQi",
     "genres": [
-      "Pop"
+      "Pop",
+      "Sophisti-Pop"
     ],
     "album": "More Than This - The Best Of Bryan Ferry And Roxy Music",
     "spotifyId": "5vrKEX1dsW34A2gQW80WBn",
@@ -1767,7 +1876,10 @@
     "title": "Johnny And Mary",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Punk & Wave",
+      "New Wave"
+    ],
     "album": "Clues",
     "spotifyId": "3VHFkxbekZQF7xLRd7KjgL",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273fac47a0ff84842dab9afe602",
@@ -1787,7 +1899,8 @@
     "isOriginal": false,
     "originalId": "i-5w7DNlQbHE",
     "genres": [
-      "Rock"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "Covers",
     "spotifyId": "3wy3Iw1YIEGyLsi6ektwM5",
@@ -1808,7 +1921,8 @@
     "isOriginal": false,
     "originalId": "i-5w7DNlQbHE",
     "genres": [
-      "Electro"
+      "Electronic & Dance",
+      "Nu-Disco"
     ],
     "album": "It's Album Time",
     "spotifyId": "3AsLKjKWlv1oCNWv92VqG4",
@@ -1828,7 +1942,10 @@
     "title": "Let's Stick Together",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Rhythm & Blues"
+    ],
     "album": "An Introduction to Wilbert Harrison",
     "spotifyId": "3RmofeRA5Nv12RrY5U0jI1",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273fb33f000ff2323d2a46e07ec",
@@ -1848,7 +1965,8 @@
     "isOriginal": false,
     "originalId": "i-41ZT40Xj-A",
     "genres": [
-      "Pop"
+      "Rock",
+      "Glam Rock"
     ],
     "album": "Let's Stick Together",
     "spotifyId": "6y4FVJwf09ssxuRnlEgXkp",
@@ -1868,7 +1986,10 @@
     "title": "You Are So Beautiful",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Soul"
+    ],
     "album": "The Kids & Me",
     "spotifyId": "3h811qZOiYrzywyFiRCIUT",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2731dd97e315f3a1ebeb420c1dd",
@@ -1887,7 +2008,10 @@
     "title": "You Are so Beautiful",
     "isOriginal": false,
     "originalId": "i-h6u7ZU5S7I",
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Blue-Eyed Soul"
+    ],
     "album": "Organic",
     "spotifyId": "0Q4FBn52tglZ02DCrAY8j0",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ab6fa66c6bf79fb536fa6c32",
@@ -1907,7 +2031,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Synth-Pop"
     ],
     "album": "It's My Life",
     "spotifyId": "4jhsuQCUCJKA5f0bXb6XdJ",
@@ -1928,7 +2053,8 @@
     "isOriginal": false,
     "originalId": "i-WI6KdxooeK",
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "New Wave"
     ],
     "album": "It's My Life",
     "spotifyId": "1OutzYv6YiN93lrT3pJsWR",
@@ -1948,7 +2074,10 @@
     "title": "The Sound of Silence - Acoustic Version",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Contemporary Folk"
+    ],
     "album": "Wednesday Morning, 3 A.M.",
     "spotifyId": "5y788ya4NvwhBznoDIcXwK",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2733b50c381e5f477c3cd066286",
@@ -1968,7 +2097,8 @@
     "isOriginal": false,
     "originalId": "i-H7kQ3vLVLz",
     "genres": [
-      "Metal"
+      "Rock",
+      "Symphonic Rock"
     ],
     "album": "Immortalized (Deluxe Edition)",
     "spotifyId": "0eZBeB2xFIS65jQHerispi",
@@ -1988,7 +2118,10 @@
     "title": "Sunny",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Soul Jazz"
+    ],
     "album": "Sunny",
     "spotifyId": "4vju55Ag7apDL2CfotuE7Q",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273104dd939c10a2ef4fde1f1df",
@@ -2008,7 +2141,8 @@
     "isOriginal": false,
     "originalId": "i-vzZKkVs0qu",
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Eurodisco"
     ],
     "album": "Take The Heat Off Me",
     "spotifyId": "3pf96IFggfQuT6Gafqx2rt",
@@ -2028,7 +2162,10 @@
     "title": "American Woman",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Blues Rock"
+    ],
     "album": "American Woman",
     "spotifyId": "3LQPTJEqOfljGBxmpgUnoC",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2731bc7a864d1cf403ec8e57308",
@@ -2048,7 +2185,8 @@
     "isOriginal": false,
     "originalId": "i-Jm87XzcN0s",
     "genres": [
-      "Rock"
+      "Rock",
+      "Funk Rock"
     ],
     "album": "5",
     "spotifyId": "3X6iIrFuQoCshIWBseEKPl",
@@ -2068,7 +2206,10 @@
     "title": "Me And Bobby McGee",
     "isOriginal": false,
     "originalId": "i-Z6SEr6uLf3",
-    "genres": [],
+    "genres": [
+      "Country",
+      "Classic Country"
+    ],
     "album": "Super Hits",
     "spotifyId": "3i5bJFIAkgoZqJoRAQqAKO",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ce3cd20fc81682dacf688c5a",
@@ -2087,7 +2228,10 @@
     "title": "Me and Bobby McGee",
     "isOriginal": false,
     "originalId": "i-Z6SEr6uLf3",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Blues Rock"
+    ],
     "album": "Pearl (Legacy Edition)",
     "spotifyId": "1IqFh00G2kvvMm8pRMpehA",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2736f8c26346723dd0531696bed",
@@ -2106,7 +2250,10 @@
     "title": "Me and Bobby McGee",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Country",
+      "Outlaw Country"
+    ],
     "album": "16 Biggest Hits",
     "spotifyId": "0VNZYdfyOM8FGmYSwEGUa1",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27386b897eac0fd99cc2ae8044a",
@@ -2125,7 +2272,10 @@
     "title": "The Girl From Ipanema",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Bossa Nova"
+    ],
     "album": "Compact Jazz: Antonio Carlos Jobim",
     "spotifyId": "1AxAPXcUcH3nXXeCeG0kGV",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27321355492508451d92c107984",
@@ -2144,7 +2294,10 @@
     "title": "The Girl From Iponema",
     "isOriginal": false,
     "originalId": "i-D-wulNH1ha",
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Bossa Nova"
+    ],
     "album": "Ballads Blues And Birds",
     "spotifyId": "3mKcxRo4lGVds8zpOUxAvV",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27367cd817068337e4735a41f75",
@@ -2163,7 +2316,10 @@
     "title": "The Girl From Ipanema",
     "isOriginal": false,
     "originalId": "i-D-wulNH1ha",
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Bossa Nova"
+    ],
     "album": "Getz/Gilberto",
     "spotifyId": "6n50vexd6yBNvSOc6QHT5X",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27390b5036a09ba1508e5edd19f",
@@ -2182,7 +2338,10 @@
     "title": "The Girl From Ipanema",
     "isOriginal": false,
     "originalId": "i-D-wulNH1ha",
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Vocal Jazz"
+    ],
     "album": "Lioness: Hidden Treasures",
     "spotifyId": "7F5rIyOI88zk36AiBXC8xq",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734c896e873306c17847c254e9",
@@ -2202,7 +2361,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Rock",
+      "Glam Rock"
     ],
     "album": "Wall Of Hits",
     "spotifyId": "4WxtObja1r596GGwTCf1As",
@@ -2223,7 +2383,8 @@
     "isOriginal": false,
     "originalId": "i-MoAimah4HS",
     "genres": [
-      "Rock"
+      "Metal",
+      "Glam Metal"
     ],
     "album": "Metal Health",
     "spotifyId": "3vV3cr2TpPqFk07zxYUbla",
@@ -2243,7 +2404,10 @@
     "title": "Without You - Remastered 2010",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Power Pop"
+    ],
     "album": "No Dice (Remastered 2010 / Deluxe Edition)",
     "spotifyId": "1VrIr1toXX6bOSdotodB71",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273c3404368ea65ac78414935ab",
@@ -2263,7 +2427,8 @@
     "isOriginal": false,
     "originalId": "i-D0ZPBXTb6v",
     "genres": [
-      "Pop"
+      "Pop",
+      "Adult Contemporary"
     ],
     "album": "Music Box",
     "spotifyId": "1kMOJBmpfWD9fir6st9uqS",
@@ -2283,7 +2448,10 @@
     "title": "Cocaine",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Blues Rock"
+    ],
     "album": "Troubadour",
     "spotifyId": "6G3NoUqDpqD3Rgfel2pD6s",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273594fe64d5315a2873e2bf76f",
@@ -2302,7 +2470,10 @@
     "title": "Cocaine",
     "isOriginal": false,
     "originalId": "i-g-G0R567uE",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Blues Rock"
+    ],
     "album": "Slowhand 35th Anniversary",
     "spotifyId": "2udGjDmpK1dH9VGyw7nrei",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2735e7464d9d8a25b2bf74b782a",
@@ -2321,7 +2492,10 @@
     "title": "California Dreamin' - Single Version",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Pop",
+      "Sunshine Pop"
+    ],
     "album": "If You Can Believe Your Eyes & Ears",
     "spotifyId": "4s6LhHAV5SEsOV0lC2tjvJ",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27308181b9f840a06e7a071cf72",
@@ -2340,7 +2514,10 @@
     "title": "California Dreamin' - 2007 Digital Remaster",
     "isOriginal": false,
     "originalId": "i-1DhjMhlM3x",
-    "genres": [],
+    "genres": [
+      "Pop",
+      "Sunshine Pop"
+    ],
     "album": "The Warmth Of The Sun",
     "spotifyId": "4MHzXgBy7hexDe2Bto11hP",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2732c955c39e5070294240e8993",
@@ -2360,7 +2537,8 @@
     "isOriginal": false,
     "originalId": "i-Ni224p7MFK",
     "genres": [
-      "Rock"
+      "Rock",
+      "Hard Rock"
     ],
     "album": "Hair of the Dog",
     "spotifyId": "5g1rzUEyVFNr2i4ifEjlVN",
@@ -2380,7 +2558,10 @@
     "title": "Love Hurts",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Country",
+      "Country Pop"
+    ],
     "album": "Walk Right Back: The Everly Brothers on Warner Brothers, 1960-1969",
     "spotifyId": "35QoHS1xi2n5SQ2xora5en",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273af817cdd1e8f593f5db9ce45",
@@ -2399,7 +2580,10 @@
     "title": "I Love Rock N Roll",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Hard Rock"
+    ],
     "album": "Walk Away Renee - Dreamin'",
     "spotifyId": "4zGBAwjlJ0TP02mHH8Wpmo",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273744f945254fd138eef979cbe",
@@ -2419,7 +2603,8 @@
     "isOriginal": false,
     "originalId": "i-VFgITxr0mc",
     "genres": [
-      "Rock"
+      "Rock",
+      "Hard Rock"
     ],
     "album": "I Love Rock 'N' Roll (Expanded Edition)",
     "spotifyId": "2Cdvbe2G4hZsnhNMKyGrie",
@@ -2439,7 +2624,10 @@
     "title": "I Shot The Sheriff",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Reggae",
+      "Roots Reggae"
+    ],
     "album": "Burnin'",
     "spotifyId": "4MGa3uO14yw16f8IPKnLZ6",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27394d3ad951795b20e200cfb1e",
@@ -2458,7 +2646,10 @@
     "title": "I Shot The Sheriff",
     "isOriginal": false,
     "originalId": "i-xRAH5Osjlp",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Reggae Rock"
+    ],
     "album": "461 Ocean Blvd. (Deluxe Edition)",
     "spotifyId": "0UOxp1BpnD8uPQMKU4wKjz",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273d752956b8a82ffa07baa835e",
@@ -2477,7 +2668,10 @@
     "title": "I've Got My Mind Set On You",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Rhythm & Blues"
+    ],
     "album": "Caprice! The Story Behind Gerry Granahan's Caprice Label 1960 - 1963",
     "spotifyId": "0qPeLt28yVM4wScp8qt8xY",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2738830dfc29cc9a9dd72d1603e",
@@ -2496,7 +2690,10 @@
     "title": "Got My Mind Set On You - Extended Version",
     "isOriginal": false,
     "originalId": "i-TM4ddQWE7G",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Pop Rock"
+    ],
     "album": "Cloud Nine",
     "spotifyId": "6miUySWi347iIJyz7ETo6m",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2737b13e5323813ed4c441100ff",
@@ -2516,7 +2713,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Minneapolis Sound"
     ],
     "album": "Nothing Compares 2 U",
     "spotifyId": "70Ukvwcp6LkgfRiuUhGV7l",
@@ -2536,7 +2734,10 @@
     "title": "Nothing Compares 2 U",
     "isOriginal": false,
     "originalId": "i-oh5sYJPE1D",
-    "genres": [],
+    "genres": [
+      "Pop",
+      "Alternative Pop"
+    ],
     "album": "I Do Not Want What I Haven't Got",
     "spotifyId": "5GHY1DFWKz3Prg2V0Iodqo",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734eeefa0555b6f8cc88df9ffe",
@@ -2555,7 +2756,10 @@
     "title": "Respect - Mono; 2008 Remaster",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Southern Soul"
+    ],
     "album": "Otis Blue: Otis Redding Sings Soul (Collector's Edition)",
     "spotifyId": "5CYwaNS12milkMMyNgEOLY",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2738ce699251f50e7bc401523cc",
@@ -2574,7 +2778,10 @@
     "title": "Respect",
     "isOriginal": false,
     "originalId": "i-BCSzaYqOUC",
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Southern Soul"
+    ],
     "album": "I Never Loved a Man the Way I Love You",
     "spotifyId": "7s25THrKz86DM225dOYwnr",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2736aa9314b7ddfbd8f036ba3ac",
@@ -2593,7 +2800,10 @@
     "title": "Hallelujah",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Folk Rock"
+    ],
     "album": "Various Positions",
     "spotifyId": "7yzbimr8WVyAtBX3Eg6UL9",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2738c56267153920f9c0df36c5b",
@@ -2612,7 +2822,10 @@
     "title": "Hallelujah",
     "isOriginal": false,
     "originalId": "i-hatjQltPSv",
-    "genres": [],
+    "genres": [
+      "Alternative",
+      "Alternative Rock"
+    ],
     "album": "Grace (Legacy Edition)",
     "spotifyId": "74X1epeRufHckhuX1KFD04",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273c9e961be2679c41930a370cd",
@@ -2631,7 +2844,10 @@
     "title": "Twist And Shout - Remastered 2009",
     "isOriginal": false,
     "originalId": "i-6y-B3t07dC",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Rock and Roll"
+    ],
     "album": "Please Please Me (Remastered)",
     "spotifyId": "5ZBeML7Lf3FMEVviTyvi8l",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273dbeec63ad914c973e75c24df",
@@ -2650,7 +2866,10 @@
     "title": "Twist and Shout",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Rhythm & Blues"
+    ],
     "album": "Always Late (Why Lead Me On)",
     "spotifyId": "4OPxovvMHxOjD0fJ2zXnpz",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273b74c7c665077a296f904b0ce",
@@ -2669,7 +2888,10 @@
     "title": "Hound Dog",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Blues",
+      "Electric Blues"
+    ],
     "album": "Ball And Chain",
     "spotifyId": "21qlCjNYLq9jPRR15v4Jyo",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2737133acd6da31062559cc8921",
@@ -2688,7 +2910,10 @@
     "title": "Hound Dog",
     "isOriginal": false,
     "originalId": "i-steFwpciIs",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Rock and Roll"
+    ],
     "album": "Elvis' Golden Records",
     "spotifyId": "64Ny7djQ6rNJspquof2KoX",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27320ee3e86e17f17239bef1f76",
@@ -2707,7 +2932,10 @@
     "title": "All Along the Watchtower",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Folk Rock"
+    ],
     "album": "John Wesley Harding",
     "spotifyId": "0Fnb2pfBfu0ka33d6Yki17",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27381efb7dfa40bbfa10a199e38",
@@ -2727,7 +2955,8 @@
     "isOriginal": false,
     "originalId": "i-S4QDrgMVbh",
     "genres": [
-      "Rock"
+      "Rock",
+      "Psychedelic Rock"
     ],
     "album": "Electric Ladyland",
     "spotifyId": "2aoo2jlRnM3A0NyLQqMN2f",
@@ -2747,7 +2976,10 @@
     "title": "I Will Always Love You",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Country",
+      "Classic Country"
+    ],
     "album": "Jolene",
     "spotifyId": "6nRvgo4ySezQKD1D7NIqAu",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27326399936751b54c7e9782324",
@@ -2766,7 +2998,10 @@
     "title": "I Will Always Love You",
     "isOriginal": false,
     "originalId": "i-bImT-86Xxe",
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Contemporary R&B"
+    ],
     "album": "The Bodyguard - Original Soundtrack Album",
     "spotifyId": "4eHbdreAnSOrDDsFfc4Fpm",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273456c0b5d0316a80dc600802e",
@@ -2785,7 +3020,10 @@
     "title": "Jolene",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Country",
+      "Classic Country"
+    ],
     "album": "Jolene",
     "spotifyId": "2SpEHTbUuebeLkgs9QB7Ue",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27326399936751b54c7e9782324",
@@ -2805,7 +3043,8 @@
     "isOriginal": false,
     "originalId": "i-SYAWbKev0V",
     "genres": [
-      "Rock"
+      "Rock",
+      "Garage Rock"
     ],
     "album": "Jolene (Live Under Blackpool Lights)",
     "spotifyId": "6XXxkAAmnrc1LI0HMP4tOj",
@@ -2826,7 +3065,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Quiet Storm"
     ],
     "album": "Love Deluxe",
     "spotifyId": "42vYxMAWsFpBOS7hgAdzqW",
@@ -2847,7 +3087,8 @@
     "isOriginal": false,
     "originalId": "i-mnPyk1LmjP",
     "genres": [
-      "Rock"
+      "Metal",
+      "Alternative Metal"
     ],
     "album": "B-Sides & Rarities",
     "spotifyId": "3dxW4bDfwEf9czzg0yh8eb",
@@ -2867,7 +3108,10 @@
     "title": "I Started A Joke",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Soft Rock"
+    ],
     "album": "Idea (Deluxe Edition)",
     "spotifyId": "36CKza28wMxYdjdzji7ine",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273d40610074e9816f2a2004336",
@@ -2887,7 +3131,8 @@
     "isOriginal": false,
     "originalId": "i-sITkLQOZz3",
     "genres": [
-      "Rock"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "King for a Day, Fool for a Lifetime (2016 Remaster; Deluxe Edition)",
     "spotifyId": "55SPBSeDjW6ZHtbPVr6gFe",
@@ -2908,7 +3153,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Metal"
+      "Metal",
+      "Heavy Metal"
     ],
     "album": "Paranoid (2009 Remastered Version)",
     "spotifyId": "0W35nxtHtFlseSojmygEsf",
@@ -2929,7 +3175,8 @@
     "isOriginal": false,
     "originalId": "i-N5BAR9rWCE",
     "genres": [
-      "Rock"
+      "Metal",
+      "Funk Metal"
     ],
     "album": "The Real Thing",
     "spotifyId": "2vCnEuoc65PXAdx33Y7syW",
@@ -2949,7 +3196,10 @@
     "title": "I'm Shakin'",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Rhythm & Blues"
+    ],
     "album": "Sure Things",
     "spotifyId": "24htghNv3AoeeC2oVoTknC",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734d0061198f80d450d1098e5f",
@@ -2969,7 +3219,8 @@
     "isOriginal": false,
     "originalId": "i-RHbYCwNOkt",
     "genres": [
-      "Alternative"
+      "Rock",
+      "Blues Rock"
     ],
     "album": "Blunderbuss",
     "spotifyId": "1Wj8TbAEUGChMPD1vvsUat",
@@ -2989,7 +3240,10 @@
     "title": "Fever",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Rhythm & Blues"
+    ],
     "album": "Fever",
     "spotifyId": "0xyMlC1OYdO3JDl8406AEF",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2735e03c34075f4b90294cd364f",
@@ -3009,7 +3263,8 @@
     "isOriginal": false,
     "originalId": "i-gkokoiggdl",
     "genres": [
-      "Pop"
+      "Electronic & Dance",
+      "Deep House"
     ],
     "album": "Erotica (PA Version)",
     "spotifyId": "3UPOaZ64ov0tKaidsTTlc0",
@@ -3030,7 +3285,8 @@
     "isOriginal": false,
     "originalId": "i-gkokoiggdl",
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Psychobilly"
     ],
     "album": "Off The Bone",
     "spotifyId": "7w8MExakpbdxhVLos6ccRu",
@@ -3050,7 +3306,10 @@
     "title": "Fever",
     "isOriginal": false,
     "originalId": "i-gkokoiggdl",
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Vocal Jazz"
+    ],
     "album": "The Capitol Years",
     "spotifyId": "2CeqxyOZEyiL6pTDYZ9gPH",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273c7087466d74c3470d191cf37",
@@ -3069,7 +3328,10 @@
     "title": "Hello, Goodbye - Remastered 2009",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Pop",
+      "Psychedelic Pop"
+    ],
     "album": "Magical Mystery Tour (Remastered)",
     "spotifyId": "0vZ97gHhemKm6c64hTfJNA",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273692d9189b2bd75525893f0c1",
@@ -3088,7 +3350,10 @@
     "title": "Hello Goodbye",
     "isOriginal": false,
     "originalId": "i-XasXy74lcv",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Pop Rock"
+    ],
     "album": "Hello Goodbye",
     "spotifyId": "6AuSEF48Uae7isfhdYWA3e",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2737c5ad89916a1f9bd511cfd22",
@@ -3107,7 +3372,10 @@
     "title": "Where Did You Sleep Last Night?",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Blues",
+      "Folk Blues"
+    ],
     "album": "Goodnight Irene",
     "spotifyId": "5JKC4uJQdLRaWjZukpfFkE",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273fc901369d2b3e32297a4f465",
@@ -3127,7 +3395,8 @@
     "isOriginal": false,
     "originalId": "i-aaVx6f_lRJ",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "MTV Unplugged In New York",
     "spotifyId": "551qy5vUgrUfEUc4dCNfht",
@@ -3147,7 +3416,10 @@
     "title": "Where Did You Sleep Last Night",
     "isOriginal": false,
     "originalId": "i-aaVx6f_lRJ",
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Indie Folk"
+    ],
     "album": "Madjo",
     "spotifyId": "1KD2xmxZpTfTAqH0WYQ9N0",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2739cd875c38708bb883f6c3608",
@@ -3167,7 +3439,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Alternative",
+      "Dream Pop"
     ],
     "album": "So Tonight That I Might See",
     "spotifyId": "1LzNfuep1bnAUR9skqdHCK",
@@ -3188,7 +3461,8 @@
     "isOriginal": false,
     "originalId": "i-4XXcTbikbY",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "Covers",
     "spotifyId": "2bjdtN4Ju1HcceRI7A7cq2",
@@ -3209,7 +3483,8 @@
     "isOriginal": false,
     "originalId": "i-4XXcTbikbY",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Indie Rock"
     ],
     "album": "Fade Into You",
     "spotifyId": "41pvFFVzmPXErwivVHn0EN",
@@ -3230,7 +3505,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Rock"
+      "Rock",
+      "Psychedelic Rock"
     ],
     "album": "Are You Experienced",
     "spotifyId": "73ZOw1zRRlEbEdGPgBjA01",
@@ -3251,7 +3527,8 @@
     "isOriginal": false,
     "originalId": "i-5Bao29Uy1Q",
     "genres": [
-      "Rock"
+      "Rock",
+      "Surf Rock"
     ],
     "album": "Calling Up Spirits",
     "spotifyId": "4AIWcuwmnjod6vwTby8KjP",
@@ -3271,7 +3548,10 @@
     "title": "Third Stone from the Sun / If You Love Me Like You Say",
     "isOriginal": false,
     "originalId": "i-5Bao29Uy1Q",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Blues Rock"
+    ],
     "album": "Blak and Blu",
     "spotifyId": "4lxhFahIq2oCrvbzN3bKGS",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2735a4e89a0c9e6b57c4842ede6",
@@ -3290,7 +3570,10 @@
     "title": "Little Wing / Third Stone from the Sun",
     "isOriginal": false,
     "originalId": "i-5Bao29Uy1Q",
-    "genres": [],
+    "genres": [
+      "Blues",
+      "Texas Blues"
+    ],
     "album": "Archives",
     "spotifyId": "6qPPigDI84vW3tpivmcr9y",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ad6d4102a51c787d5cd3266d",
@@ -3309,7 +3592,10 @@
     "title": "Love Buzz",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Psychedelic Rock"
+    ],
     "album": "At Home",
     "spotifyId": "3kH1ziuJCIV1m3JZ8VKmaM",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27314644d2d7cf2d09bf288ffee",
@@ -3329,7 +3615,8 @@
     "isOriginal": false,
     "originalId": "i-WVMAsmbDdF",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Grunge"
     ],
     "album": "Bleach: Deluxe Edition",
     "spotifyId": "150eNdHgoV9hYBUjsQXSVM",
@@ -3349,7 +3636,10 @@
     "title": "Walk on By",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Soul"
+    ],
     "album": "Make Way for Dionne Warwick",
     "spotifyId": "3xsOtNxtBW0oTI1OWKAzTm",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27391f2d96a42e77de7834a8523",
@@ -3368,7 +3658,10 @@
     "title": "Walk On By",
     "isOriginal": false,
     "originalId": "i-SkJU7Ok7_c",
-    "genres": [],
+    "genres": [
+      "Soul & R&B",
+      "Psychedelic Soul"
+    ],
     "album": "Greatest Hits Singles",
     "spotifyId": "4NU6Vnrsh09TdZtIBYBwTA",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2732c13019d352d1f7cb263dfe7",
@@ -3388,7 +3681,8 @@
     "isOriginal": false,
     "originalId": "i-SkJU7Ok7_c",
     "genres": [
-      "Rock"
+      "Punk & Wave",
+      "Post-Punk"
     ],
     "album": "Black and White",
     "spotifyId": "468OjJdSYyN77e1tYj4O6Y",
@@ -3408,7 +3702,10 @@
     "title": "Drive",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Soft Rock"
+    ],
     "album": "Heartbeat City",
     "spotifyId": "3wfujdbamR3Z46F4xav7LM",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273473881855ae3ceadb949a625",
@@ -3428,7 +3725,8 @@
     "isOriginal": false,
     "originalId": "i-LyvHU86XBX",
     "genres": [
-      "Rock"
+      "Metal",
+      "Alternative Metal"
     ],
     "album": "Covers",
     "spotifyId": "0ZZ2Utr5qIo4czy8i4S1p7",
@@ -3448,7 +3746,10 @@
     "title": "In the Ghetto",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Country",
+      "Country Rock"
+    ],
     "album": "From Elvis in Memphis",
     "spotifyId": "7KWoeBqSdZHEloYKVxssfG",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273fdc0aa7765f3197ac9179ec7",
@@ -3468,7 +3769,8 @@
     "isOriginal": false,
     "originalId": "i-uFn9aqZqT3",
     "genres": [
-      "Alternative"
+      "Punk & Wave",
+      "Gothic Rock"
     ],
     "album": "In the Ghetto (2009 Remastered Version)",
     "spotifyId": "6473yScawqW2fu9ZjIaxpr",
@@ -3488,7 +3790,10 @@
     "title": "In the Ghetto",
     "isOriginal": false,
     "originalId": "i-uFn9aqZqT3",
-    "genres": [],
+    "genres": [
+      "Country",
+      "Classic Country"
+    ],
     "album": "My Blue Ridge Mountain Boy",
     "spotifyId": "6GZ6O0bHsDndSAmqnxXMjn",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2730a3cb494c41263f4a2ae7112",
@@ -3507,7 +3812,10 @@
     "title": "Hush",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Swamp Rock"
+    ],
     "album": "Billy Joe Royal Featuring \"Hush\"",
     "spotifyId": "2WVv7qWC8CClLrdDDYC0eD",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2730bfb3f00f1935a9b286ca8a0",
@@ -3526,7 +3834,10 @@
     "title": "Hush - 1998 Remaster",
     "isOriginal": false,
     "originalId": "i-MhMYddJw5b",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Hard Rock"
+    ],
     "album": "Shades of Deep Purple",
     "spotifyId": "2Vim06YsRb4uJRpbeq6NR6",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734489b269382c5fb10dc129ed",
@@ -3545,7 +3856,10 @@
     "title": "White Rabbit",
     "isOriginal": false,
     "originalId": "i-6lqqGVIabe",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Psychedelic Rock"
+    ],
     "album": "Surrealistic Pillow",
     "spotifyId": "4vpeKl0vMGdAXpZiQB2Dtd",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2732dac7a01676ddb36c1d0ec05",
@@ -3564,7 +3878,10 @@
     "title": "White Rabbit",
     "isOriginal": false,
     "originalId": "i-6lqqGVIabe",
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Blues Rock"
+    ],
     "album": "Almost Alice",
     "spotifyId": "3ZXUNzNXNYiPp1lu7y7R1Q",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2730e0387d9abd01b36bac2bb42",
@@ -3583,7 +3900,10 @@
     "title": "White Rabbit",
     "isOriginal": false,
     "originalId": "i-6lqqGVIabe",
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Jazz Fusion"
+    ],
     "album": "White Rabbit (CTI Records 40th Anniversary Edition)",
     "spotifyId": "0K2OELwNYA4ap2aJi4YcZo",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27374bd619f978a2d82a8700f63",
@@ -3602,7 +3922,10 @@
     "title": "White Rabbit",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Psychedelic Rock"
+    ],
     "album": "Grace Slick & The Great Society",
     "spotifyId": "0UiiFTwD2CsHZB6HxxSP3s",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2735a0b16ac31e6ffa9c46d6aa2",
@@ -3621,7 +3944,10 @@
     "title": "White Rabbit - Sucker Punch: Original Motion Picture Soundtrack",
     "isOriginal": false,
     "originalId": "i-6lqqGVIabe",
-    "genres": [],
+    "genres": [
+      "Electronic & Dance",
+      "Trip Hop"
+    ],
     "album": "Sucker Punch (Original Motion Picture Soundtrack)",
     "spotifyId": "2X4VRRHDYSuS7ey5d1QOht",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27341b119714183a26dfdd317b4",
@@ -3640,7 +3966,10 @@
     "title": "Wicked Game",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Soft Rock"
+    ],
     "album": "Best of Chris Isaak (Remastered)",
     "spotifyId": "390AWnOn2rfe9FzQjYmxIH",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273b4faff3f38618b2e3381811f",
@@ -3660,7 +3989,8 @@
     "isOriginal": false,
     "originalId": "i-lmWBMhLoqG",
     "genres": [
-      "Rock"
+      "Metal",
+      "Gothic Metal"
     ],
     "album": "Greatest Love Songs Vol. 666",
     "spotifyId": "5XenUjG7cRnTkUe8AVuuMX",
@@ -3680,7 +4010,10 @@
     "title": "Red Red Wine",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Soft Rock"
+    ],
     "album": "Classics: The Early Years",
     "spotifyId": "2ITvBuMlwGLsDpVY4s4A8n",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b27386f077e519f263f0895b6eb2",
@@ -3699,7 +4032,10 @@
     "title": "Red Red Wine",
     "isOriginal": false,
     "originalId": "i-T1weW3uaTm",
-    "genres": [],
+    "genres": [
+      "Reggae",
+      "Reggae Pop"
+    ],
     "album": "The Very Best Of",
     "spotifyId": "4uOKFydzAejjSFqYbv1XPt",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273f1dd69d7399290cc25324706",
@@ -3718,7 +4054,10 @@
     "title": "Wild World",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Folk Rock"
+    ],
     "album": "Tea For The Tillerman (Remastered)",
     "spotifyId": "6Xz7FeyE8HTP90HecgHV57",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273409b4acd6ef9f8f05a41466c",
@@ -3738,7 +4077,8 @@
     "isOriginal": false,
     "originalId": "i-0TfgebIsbu",
     "genres": [
-      "Rock"
+      "Rock",
+      "Soft Rock"
     ],
     "album": "Bump Ahead [Expanded]",
     "spotifyId": "2kj5f1eRhUFhW6K0qUwoD8",
@@ -3758,7 +4098,10 @@
     "title": "Do Ya Think I'm Sexy",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Electronic & Dance",
+      "Disco"
+    ],
     "album": "Do Ya Think I'm Sexy? / Scarred and Scared",
     "spotifyId": "3wsPg2KrRYZFi0inIFa41x",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2739bace10a23170098eda975f5",
@@ -3778,7 +4121,8 @@
     "isOriginal": false,
     "originalId": "i-FQUm4Cl8r1",
     "genres": [
-      "Rock"
+      "Rock",
+      "Blues Rock"
     ],
     "album": "Do Ya Think I'm Sexy?",
     "spotifyId": "38RZ2FwpimKCeghAfpTcWB",
@@ -3799,7 +4143,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "HipHop"
+      "Hip-Hop",
+      "Miami Bass"
     ],
     "album": "As Nasty As They Wanna Be",
     "spotifyId": "3EgvmOhP3NQUHY7d6PDOUg",
@@ -3820,7 +4165,8 @@
     "isOriginal": false,
     "originalId": "i-RtebhQZAXU",
     "genres": [
-      "Metal"
+      "Metal",
+      "Industrial Metal"
     ],
     "album": "Got Cock?",
     "spotifyId": "1IbZPhRglDgjfrSWfjvI9w",
@@ -3840,7 +4186,10 @@
     "title": "Me So Horny",
     "isOriginal": false,
     "originalId": "i-RtebhQZAXU",
-    "genres": [],
+    "genres": [
+      "Jazz",
+      "Lounge"
+    ],
     "album": "Aperitif for Destruction",
     "spotifyId": "3hiqkfHwIBysPaR08OuQBn",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b273a2e0021c6ed05db70220e2b2",
@@ -3860,7 +4209,8 @@
     "isOriginal": false,
     "originalId": "i-4XvVZWVkc_",
     "genres": [
-      "Rock"
+      "Rock",
+      "Southern Rock"
     ],
     "album": "The Very Best Of Ram Jam",
     "spotifyId": "2ZOTtG7v1OrSNs6EINIGb4",
@@ -3881,7 +4231,8 @@
     "isOriginal": false,
     "originalId": "i-4XvVZWVkc_",
     "genres": [
-      "Rock"
+      "Rock",
+      "Hard Rock"
     ],
     "album": "Tonight Alright",
     "spotifyId": "7uSsHbBFFAnkRQR1rDwP3L",
@@ -3901,7 +4252,10 @@
     "title": "Black Betty",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Folk",
+      "Work Song"
+    ],
     "album": "The Collectors Choice by Alan Lomax",
     "spotifyId": "38G4HENOjaGaoS1v4xrNb9",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2736a8a594d01d0a394857eebc2",
@@ -3920,7 +4274,10 @@
     "title": "Africa",
     "isOriginal": true,
     "originalId": null,
-    "genres": [],
+    "genres": [
+      "Rock",
+      "Soft Rock"
+    ],
     "album": "Toto IV",
     "spotifyId": "2374M0fQpWi3dLnB54qaLX",
     "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734a052b99c042dc15f933145b",
@@ -3940,7 +4297,8 @@
     "isOriginal": false,
     "originalId": "i-yAOUkK-RhJ",
     "genres": [
-      "Alternative"
+      "Alternative",
+      "Alternative Rock"
     ],
     "album": "Africa",
     "spotifyId": "36Pim2ANczp82lCWIb8GHy",
@@ -3961,7 +4319,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Pop",
+      "Dance-Pop"
     ],
     "album": "Whitney Houston",
     "spotifyId": "5tdKaKLnC4SgtDZ6RlWeal",
@@ -3982,7 +4341,8 @@
     "isOriginal": false,
     "originalId": "i-D1mjGvXBjj",
     "genres": [
-      "Pop"
+      "Soul & R&B",
+      "Soul"
     ],
     "album": "In The Lonely Hour (Drowning Shadows Edition)",
     "spotifyId": "3yb2hJ1kKDEhLo3qfw7zlr",
@@ -4003,7 +4363,8 @@
     "isOriginal": true,
     "originalId": null,
     "genres": [
-      "Pop"
+      "Pop",
+      "Adult Contemporary"
     ],
     "album": "True Colors",
     "spotifyId": "2A6yzRGMgSQCUapR2ptm6A",
@@ -4024,7 +4385,8 @@
     "isOriginal": false,
     "originalId": "i-am9cY6gKlX",
     "genres": [
-      "Pop"
+      "Alternative",
+      "Indie Pop"
     ],
     "album": "True Colours",
     "spotifyId": "1rGxG6Y5OgmSwGPRPJv9Q4",

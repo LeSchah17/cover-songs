@@ -129,7 +129,7 @@ export function SplitSide({
       <div className="split-label">
         <span className="eyebrow">{side === "left" ? "Original" : "Cover"}</span>
         {song.genres.length > 0 && (
-          <span className="split-genre">{song.genres.join(", ")}</span>
+          <span className="split-genre">{song.genres.at(-1)}</span>
         )}
       </div>
       <div className="split-art">

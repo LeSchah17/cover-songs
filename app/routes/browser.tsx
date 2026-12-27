@@ -149,7 +149,7 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
               </div>
               <div className="tile-meta">
                 <span>{song.isOriginal ? "Original" : "Cover"}</span>
-                <span>{song.genres[0]}</span>
+                <span>{song.genres.at(-1)}</span>
               </div>
               <h2>{song.title}</h2>
               <p>{song.artist}</p>
