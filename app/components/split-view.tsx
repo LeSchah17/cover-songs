@@ -115,7 +115,6 @@ export function SplitView({
           } as CSSProperties
         }
       >
-        <input type="hidden" name="exclude" value={original.id} />
         <button type="submit" disabled={busy || spinning} aria-label="Shuffle: show another song">
           <ShuffleIcon />
         </button>

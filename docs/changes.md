@@ -2,7 +2,7 @@
 
 ## Preserved
 
-- All 200 supplied recordings: 84 originals and 116 covers, with complete relationships.
+- All 200 supplied recordings with complete relationships, extended by 531 songs from the Spotify playlist to 305 originals and 426 covers.
 - All 63 supplied text entries and existing stable Coda IDs.
 - Original/cover comparison, random discovery, and alternative covers.
 - Browsing originals and covers.

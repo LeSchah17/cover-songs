@@ -767,14 +767,24 @@
     /* Keeps the area behind Spotify's rounded corners transparent. */
     color-scheme: normal;
   }
-  /* Only shown when Spotify's player could not be loaded. */
-  .split-player a {
-    display: grid;
-    place-items: center;
+  /* As tall as the player it replaces. */
+  .player-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     height: 80px;
-    margin-top: -80px;
+    border-radius: 12px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    font-size: 13px;
+    text-align: center;
   }
-  .split-player a:hover,
+  .player-hint a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .split-more:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1451,8 +1461,8 @@
   }
   .crate-records {
     display: grid;
-    grid-template-columns: repeat(calc(var(--count) + 1), minmax(0, 300px));
-    gap: 20px;
+    grid-template-columns: repeat(var(--columns), minmax(0, 300px));
+    gap: 28px 20px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1484,6 +1494,8 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
+    /* Keeps it visible when it has the color of the background. */
+    box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
     transition: transform 0.2s;
   }
   .crate-play svg {
@@ -1509,13 +1521,6 @@
     opacity: 0;
     transition: 0.35s;
     transition-property: height, margin, opacity;
-  }
-  .track-player a {
-    display: grid;
-    place-items: center;
-    height: 80px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .track-player.is-open {
     opacity: 1;
