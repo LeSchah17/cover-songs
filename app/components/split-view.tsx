@@ -4,6 +4,7 @@ import type { SongPair } from "../lib/models.ts";
 import { readableOn } from "../lib/color.ts";
 import { ShuffleIcon } from "./icons.tsx";
 import { createReel, type Reel } from "./shuffle-reel.tsx";
+import { RecordStack } from "./record-stack.tsx";
 import { SplitSide } from "./split-side.tsx";
 
 interface Reels {
@@ -62,7 +63,17 @@ export function SplitView({
   }, [shown.reelArtworks]);
 
   return (
-    <section className={spinning ? "split-view is-shuffling" : "split-view"} aria-label="Original and cover">
+    <section
+      className={[
+        "split-view",
+        covers.length > 1 && "has-stack",
+        spinning && "is-shuffling",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      style={{ "--behind": covers.length - 1 } as CSSProperties}
+      aria-label="Original and cover"
+    >
       <SplitSide
         song={original}
         side="left"
@@ -78,6 +89,9 @@ export function SplitView({
         onPlay={() => setPlayingId(cover.id)}
         reel={reels.right}
         onReelStop={() => setReels((current) => ({ ...current, right: null }))}
+        stack={
+          covers.length > 1 && <RecordStack covers={covers} current={cover} />
+        }
       >
         {covers.length > 1 && (
           <a className="split-more" href="#covers">

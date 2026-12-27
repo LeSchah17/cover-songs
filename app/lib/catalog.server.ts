@@ -1,7 +1,7 @@
 import type { DatabaseSync, SQLInputValue, SQLOutputValue } from "node:sqlite";
 import { randomInt } from "node:crypto";
 import { getDatabase } from "./database.server.ts";
-import type { ContentEntry, Song, SongPair } from "./models.ts";
+import type { ContentEntry, Song, SongFamily, SongPair } from "./models.ts";
 
 type Row = Record<string, SQLOutputValue>;
 
@@ -39,70 +39,64 @@ export function getStats(db = getDatabase()) {
   return { songs, originals, covers: songs - originals };
 }
 
-/** The main genres. Subgenres are shown with a song but not offered as filters. */
-export function getGenres(db = getDatabase()): string[] {
-  return db
-    .prepare(
-      "SELECT DISTINCT json_extract(genres, '$[0]') AS genre FROM songs WHERE json_array_length(genres) > 0 ORDER BY genre COLLATE NOCASE",
-    )
-    .all()
-    .map((row) => String(row.genre));
-}
-
-export interface SongFilters {
-  kind?: "originals" | "covers";
+export interface FamilyFilters {
   query?: string;
-  genre?: string;
-  page?: number;
-  pageSize?: number;
 }
 
-export function listSongs(filters: SongFilters = {}, db = getDatabase()) {
+/** Ignores case, accents, quotes, and brackets. */
+const { compare: compareTitles } = new Intl.Collator("en", {
+  sensitivity: "base",
+  ignorePunctuation: true,
+  numeric: true,
+});
+
+/**
+ * All originals from A to Z. The search covers genres, too, and finds
+ * originals through their covers.
+ */
+export function listFamilies(
+  filters: FamilyFilters = {},
+  db = getDatabase(),
+): SongFamily[] {
   const where: string[] = [];
   const values: SQLInputValue[] = [];
-  if (filters.kind) {
-    where.push("is_original = ?");
-    values.push(filters.kind === "originals" ? 1 : 0);
-  }
   if (filters.query?.trim()) {
     where.push(
-      "(artist LIKE ? ESCAPE '\\' OR title LIKE ? ESCAPE '\\' OR album LIKE ? ESCAPE '\\')",
+      `(artist LIKE ? ESCAPE '\\' OR title LIKE ? ESCAPE '\\' OR album LIKE ? ESCAPE '\\'
+        OR EXISTS (SELECT 1 FROM json_each(genres) WHERE value LIKE ? ESCAPE '\\'))`,
     );
     const query = `%${filters.query
       .trim()
       .slice(0, 200)
       .replace(/[\\%_]/g, "\\$&")}%`;
-    values.push(query, query, query);
-  }
-  if (filters.genre) {
-    where.push("json_extract(genres, '$[0]') = ?");
-    values.push(filters.genre);
+    values.push(query, query, query, query);
   }
   const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
-  const total = Number(
-    db.prepare(`SELECT COUNT(*) AS count FROM songs ${clause}`).get(...values)!
-      .count,
-  );
-  const pageSize = Math.max(
-    1,
-    Math.min(
-      100,
-      Number.isFinite(filters.pageSize) ? Math.floor(filters.pageSize!) : 24,
-    ),
-  );
-  const pageCount = Math.max(1, Math.ceil(total / pageSize));
-  const page = Math.min(
-    pageCount,
-    Math.max(1, Number.isFinite(filters.page) ? Math.floor(filters.page!) : 1),
-  );
   const songs = db
     .prepare(
-      `SELECT * FROM songs ${clause}
-    ORDER BY artist COLLATE NOCASE, title COLLATE NOCASE, id LIMIT ? OFFSET ?`,
+      `SELECT * FROM songs WHERE COALESCE(original_id, id) IN
+      (SELECT COALESCE(original_id, id) FROM songs ${clause})
+      ORDER BY artist COLLATE NOCASE, id`,
     )
-    .all(...values, pageSize, (page - 1) * pageSize)
+    .all(...values)
     .map(songFromRow);
-  return { songs, total, page, pageSize, pageCount };
+  return songs
+    .filter((song) => song.isOriginal)
+    .map((original) => ({
+      original,
+      covers: songs.filter((song) => song.originalId === original.id),
+    }))
+    .sort((a, b) => compareTitles(a.original.title, b.original.title));
+}
+
+/** The first records by artist, as decoration. */
+export function getRecords(count: number, db = getDatabase()): Song[] {
+  return db
+    .prepare(
+      "SELECT * FROM songs ORDER BY artist COLLATE NOCASE, title COLLATE NOCASE, id LIMIT ?",
+    )
+    .all(count)
+    .map(songFromRow);
 }
 
 export function getSong(id: string, db = getDatabase()): Song | null {

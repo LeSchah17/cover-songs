@@ -41,9 +41,9 @@ No live Spotify sign-in or authenticated Coda import was performed. Their enviro
 
 Run the app locally and check these before publishing:
 
-1. At desktop, tablet, and 390/320 px widths, open Discover, Explore, the game, and About. Check the visible navigation, player controls, long artist/title wrapping, and lack of horizontal clipping.
-2. Use keyboard navigation to search, change filters, select a cover, and finish a game. Game headings should receive focus after transitions; focus should remain visible. Check with reduced motion enabled.
-3. On Discover, click the original artwork to play it, then the cover artwork. The original should pause and its player should give way to the title. Shuffle: both reels should stop exactly on the new artworks, without bouncing back or flashing. In the game reveal, loading the second player should remove the first iframe. Check the external link if Spotify cannot play in your listener context.
+1. At desktop, tablet, and 390/320 px widths, open Discover, All songs, the game, and About. Check the visible navigation, player controls, long artist/title wrapping, and lack of horizontal clipping.
+2. Use keyboard navigation to search, change filters, open a song, select a cover, and finish a game. Game headings should receive focus after transitions; focus should remain visible. Check with reduced motion enabled.
+3. On Discover, click the original artwork to play it, then the cover artwork. The original should pause and its player should give way to the title. In the 3D view of All songs, move the band by wheel, drag, touch, arrow keys, letters, and the miniature, and flip through the covers of a song. Shuffle: both reels should stop exactly on the new artworks, without bouncing back or flashing. In the game reveal, loading the second player should remove the first iframe. Check the external link if Spotify cannot play in your listener context.
 4. Refresh during a question and reveal. Open a second tab, restart there, then try an old form in the first tab: it should be rejected without changing the new game.
 5. If optional profile connection is needed, register the exact callback URL and test connect, provider cancellation, and disconnect on the configured origin.
 6. If Coda editing is needed, use a separate local database and real credentials to run `pnpm db:coda`, confirm the imported counts, and review before applying it to the persistent catalogue.

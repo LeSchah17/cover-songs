@@ -11,6 +11,8 @@ interface Half {
 }
 
 const PAPER: Half = { background: "#f6f5ef", accent: "#4444ed" };
+/** Matches the dark surface of All songs in the CSS. */
+const SONGS: Half = { background: "#0d0d0d", accent: "#e4ea45" };
 const GAME: [Half, Half] = [
   { background: "#4444ed", accent: "#e4ea45" },
   { background: "#3a3acb", accent: "#e4ea45" },
@@ -31,7 +33,9 @@ export function SiteHeader({
       }))
     : pathname === "/gamer"
       ? GAME
-      : [PAPER, PAPER];
+      : pathname === "/browser"
+        ? [SONGS, SONGS]
+        : [PAPER, PAPER];
   return (
     <header
       className="site-header"
@@ -57,7 +61,7 @@ export function SiteHeader({
             <NavLink to="/" end>
               Discover
             </NavLink>
-            <NavLink to="/browser">Explore</NavLink>
+            <NavLink to="/browser">All songs</NavLink>
           </div>
         </div>
         <Link to="/" className="header-logo" aria-label="Cover Songs home">

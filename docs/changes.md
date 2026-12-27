@@ -14,11 +14,11 @@
 
 ## Clearer interface
 
-The four areas are visible in the header: **Discover**, **Explore**, **The game**, and **About**. The initial blocking overlay and full-screen animated menu are gone. The user can see what the app does immediately.
+The four areas are visible in the header: **Discover**, **All songs**, **The game**, and **About**. The initial blocking overlay and full-screen animated menu are gone. The user can see what the app does immediately.
 
-Discovery fills the screen with the original on one half and the cover on the other, in the record's own colors and with one half of the 17GRAD logo each. The artwork is the largest element and plays the song. The round button on the dividing line shuffles: both artworks roll like a slot machine until the next pair stops. Other covers follow directly below.
+Discovery fills the screen with the original on one half and the cover on the other, in the record's own colors and with one half of the 17GRAD logo each. The artwork is the largest element and plays the song. The round button on the dividing line shuffles: both artworks roll like a slot machine until the next pair stops. If a song has more than one cover, the others stand behind the current one, one click away, and follow in a list below.
 
-Explore uses a responsive artwork grid with artist/title/album search, type and main genre filters, the subgenre on each track, result counts, empty states, and pagination. It replaces the fragile carousel and its DOM/class bookkeeping. Filter state is bookmarkable.
+All songs lists every original from A to Z, with its covers standing behind it like records in a crate. Picking a song opens a row with the original and all covers side by side; each can be played right there, in the 3D view as well, without leaving the page. More songs load while scrolling. A switch turns the list into a 3D view: one large record faces the front, with its neighbors in the alphabet at the sides and its covers leaning behind it to flip through like in a crate. The records follow the finger or mouse, and the arrow keys work without focusing anything first. A miniature of the whole band with its letters lies below and moves it. Both views share one heading and one dark surface with the navigation. Letters jump through the list, and one search field for artists, titles, albums, and genres also finds a song through its covers. This replaces the fragile carousel and its DOM/class bookkeeping. The search, the view, and the opened song are bookmarkable.
 
 The game introduces its three steps, displays progress and the current score, reveals each answer without timed overlays, and provides a final review of all seven songs. The round survives a refresh or navigation away. Keyboard focus follows the game steps.
 

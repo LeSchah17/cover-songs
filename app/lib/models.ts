@@ -27,6 +27,32 @@ export interface ContentEntry {
   position: number;
 }
 
+/** An original with all of its covers. */
+export interface SongFamily {
+  original: Song;
+  covers: Song[];
+}
+
+/** What the song list needs, without the longer texts. */
+export type ListedSong = Pick<
+  Song,
+  | "id"
+  | "artist"
+  | "title"
+  | "isOriginal"
+  | "genres"
+  | "spotifyId"
+  | "imageUrl"
+  | "alternateImageUrl"
+  | "backgroundColor"
+  | "accentColor"
+>;
+
+export interface ListedFamily {
+  original: ListedSong;
+  covers: ListedSong[];
+}
+
 export interface SongPair {
   original: Song;
   cover: Song;

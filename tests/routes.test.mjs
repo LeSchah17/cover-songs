@@ -111,11 +111,9 @@ function hiddenInput(html, name) {
 function songTileIds(html) {
   return [...html.matchAll(/<a\b[^>]*class="song-tile"[^>]*>/g)].map(
     ([tag]) => {
-      const href = tag.match(/\bhref="([^"]+)"/)?.[1];
-      assert.ok(href);
-      return new URL(href.replaceAll("&amp;", "&"), origin).searchParams.get(
-        "song",
-      );
+      const id = tag.match(/\bdata-song="([^"]+)"/)?.[1];
+      assert.ok(id);
+      return id;
     },
   );
 }
@@ -209,7 +207,7 @@ test("home redirects to a stable pair and server-renders it with private securit
     assert.match(page.headers.get("Content-Type"), /text\/html/);
     assertPrivate(page);
     const html = await page.text();
-    assert.match(html, /class="split-view"/);
+    assert.match(html, /class="split-view[ "]/);
     assert.ok(html.includes(original.spotifyId));
     assert.ok(html.includes(cover.spotifyId));
     assert.ok(
@@ -262,41 +260,81 @@ test("an invalid cover is redirected to a valid, refreshable canonical pair", as
   assert.equal((await request(canonical)).status, 200);
 });
 
-test("browser search, type, genre, and pagination filter the server-rendered catalogue", async () => {
-  const genre = catalog.find((song) => !song.isOriginal && song.genres.length)
-    ?.genres[0];
-  assert.ok(genre);
-  const response = await request(
-    `/browser?${new URLSearchParams({ kind: "covers", genre })}`,
+test("the song list renders every original, its search, and an opened song", async () => {
+  const familyOf = (id) =>
+    catalog.filter((song) => song.id === id || song.originalId === id);
+  const all = songTileIds(await (await request("/browser")).text());
+  // The rest is added in the browser while scrolling.
+  assert.equal(all.length, 24);
+  assert.ok(all.every((id) => songsById.get(id).isOriginal));
+
+  // Genres are search terms like artists and titles.
+  const byGenre = songTileIds(
+    await (await request("/browser?q=reggae")).text(),
   );
-  assert.equal(response.status, 200);
-  const ids = songTileIds(await response.text());
-  assert.ok(ids.length > 0);
-  for (const id of ids) {
-    assert.equal(songsById.get(id).isOriginal, false);
-    assert.ok(songsById.get(id).genres[0] === genre);
+  assert.ok(byGenre.length > 0);
+  for (const id of byGenre)
+    assert.ok(
+      familyOf(id).some((song) =>
+        /reggae/i.test(
+          [song.artist, song.title, song.album, ...song.genres].join(),
+        ),
+      ),
+    );
+
+  const bySearch = songTileIds(
+    await (await request("/browser?q=smiths")).text(),
+  );
+  assert.ok(bySearch.length > 0);
+  for (const id of bySearch)
+    assert.ok(
+      familyOf(id).some((song) =>
+        /smiths/i.test(`${song.artist} ${song.title} ${song.album}`),
+      ),
+    );
+
+  const original = catalog.find(
+    (song) => song.isOriginal && familyOf(song.id).length > 3,
+  );
+  // Every version can be played without leaving the list.
+  const opened = await (await request(`/browser?open=${original.id}`)).text();
+  const [, crate] = opened.split('class="crate"');
+  assert.equal(
+    crate.match(/<button[^>]*aria-label="Play /g).length,
+    familyOf(original.id).length,
+  );
+  assert.doesNotMatch(crate.split("</section>")[0], /href="\/\?song=/);
+});
+
+test("the 3D view shows the opened song with all versions and the whole band as a miniature", async () => {
+  const original = catalog.findLast((song) => song.isOriginal);
+  const html = await (
+    await request(`/browser?view=3d&open=${original.id}`)
+  ).text();
+  assert.deepEqual(songTileIds(html), []);
+  const [, minis] = html.split('class="band-minis"');
+  assert.equal(minis.match(/<img/g).length, 84);
+  const versions = catalog.filter(
+    (song) => song.id === original.id || song.originalId === original.id,
+  );
+  assert.equal(html.match(/aria-pressed=/g).length, versions.length);
+  const filtered = await request("/browser?view=3d&q=smiths");
+  assert.match(await filtered.text(), /class="band"/);
+  const empty = await request("/browser?view=3d&q=zzzz-no-such-song");
+  assert.match(await empty.text(), /No songs found\./);
+});
+
+test("Discover offers the other covers of a song behind the current one", async () => {
+  for (const original of catalog.filter((song) => song.isOriginal)) {
+    const covers = catalog.filter((song) => song.originalId === original.id);
+    if (covers.length === 2) continue;
+    const response = await request(
+      `/?song=${original.id}&cover=${covers[0].id}`,
+    );
+    const html = await response.text();
+    const links = html.match(/aria-label="Show the cover by /g) ?? [];
+    assert.equal(links.length, covers.length - 1, original.name);
   }
-  const search = await request("/browser?q=smiths");
-  const searchIds = songTileIds(await search.text());
-  assert.ok(searchIds.length > 0);
-  for (const id of searchIds) {
-    const song = songsById.get(id);
-    assert.match(`${song.artist} ${song.title} ${song.album}`, /smiths/i);
-  }
-  const firstPage = songTileIds(
-    await (await request("/browser?page=1")).text(),
-  );
-  const secondPage = songTileIds(
-    await (await request("/browser?page=2")).text(),
-  );
-  assert.equal(firstPage.length, 24);
-  assert.equal(secondPage.length, 24);
-  assert.ok(secondPage.every((id) => !firstPage.includes(id)));
-  const legacy = songTileIds(
-    await (await request("/browser?song=originals")).text(),
-  );
-  assert.ok(legacy.length > 0);
-  assert.ok(legacy.every((id) => songsById.get(id).isOriginal));
 });
 
 test("empty searches and missing pages or songs return intentional responses", async () => {
@@ -305,7 +343,7 @@ test("empty searches and missing pages or songs return intentional responses", a
   );
   assert.equal(empty.status, 200);
   const html = await empty.text();
-  assert.match(html, /No tracks found\./);
+  assert.match(html, /No songs found\./);
   assert.deepEqual(songTileIds(html), []);
   for (const path of [
     "/not-a-page",

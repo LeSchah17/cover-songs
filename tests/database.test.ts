@@ -12,12 +12,11 @@ import {
 import {
   getContent,
   getContentByKey,
-  getGenres,
   getPair,
   getReelArtworks,
   getSong,
   getStats,
-  listSongs,
+  listFamilies,
 } from "../app/lib/catalog.server.ts";
 import { createGame, getGame } from "../app/lib/game.server.ts";
 import type { ContentEntry, Song } from "../app/lib/models.ts";
@@ -72,29 +71,60 @@ test("reopening the database preserves local changes instead of reseeding", () =
   }
 });
 
-test("browse filters are parameterized, wildcard-safe, bounded, and page-stable", () => {
+test("the song list runs from A to Z and its filters keep whole families", () => {
   const db = createDatabase(":memory:");
   try {
-    assert.equal(listSongs({ kind: "originals" }, db).total, 84);
-    assert.equal(listSongs({ kind: "covers" }, db).total, 116);
-    assert.equal(listSongs({ query: "Da Funk" }, db).total, 2);
-    assert.equal(listSongs({ query: "%' OR 1=1 --" }, db).total, 0);
-    assert.equal(listSongs({ query: "%" }, db).total, 0);
-    const metal = listSongs({ genre: "Metal" }, db);
-    assert.equal(metal.total, 14);
-    assert.ok(metal.songs.every((song) => song.genres[0] === "Metal"));
-    const last = listSongs({ page: 9999, pageSize: 24 }, db);
-    assert.equal(last.page, last.pageCount);
-    assert.equal(listSongs({ page: -4, pageSize: 0 }, db).page, 1);
-    assert.equal(listSongs({ pageSize: Infinity }, db).pageSize, 24);
-    const genres = getGenres(db);
-    assert.equal(genres.length, 13);
-    // Every song has a main genre and a subgenre, so the filters cover them all.
-    const songs = [1, 2].flatMap(
-      (page) => listSongs({ page, pageSize: 100 }, db).songs,
+    const all = listFamilies({}, db);
+    assert.equal(all.length, 84);
+    assert.equal(
+      all.reduce((count, { covers }) => count + covers.length, 0),
+      116,
     );
-    assert.equal(songs.length, 200);
-    for (const song of songs) {
+    for (const { original, covers } of all) {
+      assert.ok(original.isOriginal && covers.length > 0, original.name);
+      assert.ok(covers.every((cover) => cover.originalId === original.id));
+    }
+    const titles = all.map(({ original }) => original.title);
+    assert.equal(titles[0], "Africa");
+    assert.deepEqual(
+      titles,
+      [...titles].sort((a, b) =>
+        a.localeCompare(b, "en", {
+          sensitivity: "base",
+          ignorePunctuation: true,
+          numeric: true,
+        }),
+      ),
+    );
+    assert.equal(listFamilies({ query: "Da Funk" }, db).length, 1);
+    // Found through a cover, shown with the original and every cover.
+    const [found] = listFamilies({ query: "Local H" }, db);
+    assert.equal(found!.original.artist, "Daft Punk");
+    assert.equal(listFamilies({ query: "%' OR 1=1 --" }, db).length, 0);
+    assert.equal(listFamilies({ query: "%" }, db).length, 0);
+    // Subgenres are found by text as well.
+    const bossa = listFamilies({ query: "bossa" }, db);
+    assert.ok(
+      bossa.some(({ original }) => /Ipanema/.test(original.title)),
+    );
+    const metal = listFamilies({ query: "metal" }, db);
+    assert.ok(metal.length > 0 && metal.length < 84);
+    assert.ok(
+      metal.every(({ original, covers }) =>
+        [original, ...covers].some((song) =>
+          /metal/i.test([song.artist, song.title, song.album, ...song.genres].join()),
+        ),
+      ),
+    );
+    const genres = [
+      ...new Set(catalog.map((song) => song.genres[0]!)),
+    ];
+    assert.equal(genres.length, 13);
+    // Every song has a main genre and a subgenre, so the search covers them all.
+    for (const song of all.flatMap((family) => [
+      family.original,
+      ...family.covers,
+    ])) {
       assert.equal(song.genres.length, 2, song.name);
       assert.ok(genres.includes(song.genres[0]!), song.name);
       assert.ok(!genres.includes(song.genres[1]!), song.name);

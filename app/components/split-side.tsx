@@ -13,6 +13,7 @@ export function SplitSide({
   onPlay,
   reel,
   onReelStop,
+  stack,
   children,
 }: {
   song: Song;
@@ -23,6 +24,8 @@ export function SplitSide({
   /** Rolls over the artwork after a shuffle. */
   reel: Reel | null;
   onReelStop: () => void;
+  /** Stands behind the artwork. */
+  stack?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -133,6 +136,7 @@ export function SplitSide({
         )}
       </div>
       <div className="split-art">
+        {stack}
         {available && !failed ? (
           <button
             type="button"
