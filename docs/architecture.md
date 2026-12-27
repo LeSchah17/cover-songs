@@ -50,7 +50,7 @@ Loaders use React Router 8's normalized `url` argument for query handling. Metad
 
 ## State and playback
 
-URL parameters own discovery and filtering state. The server owns every game answer and score: an HttpOnly cookie, encrypted and authenticated with `SESSION_SECRET`, carries the game's songs and answers, and the server scores them against the catalogue. The browser cannot read or change it and does not submit an authoritative score. Forms also include the rendered game ID and round so stale tabs cannot mutate a replacement game or skip rounds. Games last 24 hours.
+URL parameters own discovery and filtering state. The `cover-seen` cookie remembers for 30 days which originals a visitor has seen, so shuffling shows every song once before the ones seen longest ago return. The server owns every game answer and score: an HttpOnly cookie, encrypted and authenticated with `SESSION_SECRET`, carries the game's songs and answers, and the server scores them against the catalogue. The browser cannot read or change it and does not submit an authoritative score. Forms also include the rendered game ID and round so stale tabs cannot mutate a replacement game or skip rounds. Games last 24 hours.
 
 The UI has explicit intro, question, reveal, and complete states. Visual styling does not drive state changes. There are no gameplay timeouts, manual class mutations, DOM-based score calculations, or timers to clean up. After a game transition, focus moves to its new heading without stealing focus on initial load.
 

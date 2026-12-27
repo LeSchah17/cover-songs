@@ -19,7 +19,7 @@ The build does not initialize a database. Test databases live in temporary direc
 
 ## What the tests establish
 
-**Catalogue and import:** all 200 tracks and 63 content entries are valid; all relationships resolve; all five alternate artwork URLs survive; the two missing color prefixes are repaired; imported HTML becomes plain text. Persistence, parameterized search, escaped wildcard input, pagination bounds, and legacy pair lookup are covered.
+**Catalogue and import:** all 731 tracks and 63 content entries are valid; all relationships resolve; all five alternate artwork URLs survive; the two missing color prefixes are repaired; imported HTML becomes plain text. Persistence, parameterized search, escaped wildcard input, pagination bounds, and legacy pair lookup are covered.
 
 **Database consistency:** invalid input and SQL conflicts leave existing records unchanged; nested imports roll back to a savepoint; metadata edits keep running games, while a broken original/cover pair ends them. A two-connection regression checks that a concurrent import cannot split a game read across inconsistent snapshots. Game cookies are tested for encryption, tampering, forged values, and the version 1 to 2 schema migration. Backups were restored into a temporary database with 200 tracks and a successful SQLite integrity check; existing backup destinations are not overwritten.
 

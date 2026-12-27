@@ -109,10 +109,14 @@ export function getSongByName(name: string, db = getDatabase()): Song | null {
   return row ? songFromRow(row) : null;
 }
 
+/** A short form of a song's ID, so a cookie can hold hundreds of them. */
+export const seenKey = (id: string) => id.slice(2, 7);
+
 export function getPair(
   options: {
     songId?: string;
-    excludeOriginalId?: string;
+    /** Keys of the originals already shown, oldest first. */
+    seen?: string[];
     coverId?: string;
   } = {},
   db = getDatabase(),
@@ -133,11 +137,18 @@ export function getPair(
       )
       .all()
       .map(songFromRow);
-    const candidates =
-      originals.length > 1
-        ? originals.filter((song) => song.id !== options.excludeOriginalId)
-        : originals;
-    if (!candidates.length) return null;
+    if (!originals.length) return null;
+    // Unseen songs come first. Once all were shown, those seen longest ago
+    // return, so the latest ones keep their distance.
+    const position = new Map(options.seen?.map((id, index) => [id, index]));
+    let candidates = originals.filter((song) => !position.has(seenKey(song.id)));
+    if (!candidates.length)
+      candidates = originals
+        .sort(
+          (a, b) =>
+            position.get(seenKey(a.id))! - position.get(seenKey(b.id))!,
+        )
+        .slice(0, Math.ceil(originals.length / 2));
     original = candidates[randomInt(candidates.length)]!;
   }
   const covers = db

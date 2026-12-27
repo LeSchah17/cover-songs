@@ -8,7 +8,7 @@ Leave `SPOTIFY_CLIENT_ID` empty. Discover, All songs and the game work without i
 
 Music plays from Spotify, and album artwork is loaded from the original external image URLs. SQLite does not contain audio or downloaded artwork, so those parts require an internet connection. Opening one player in a comparison unmounts the other player and stops its playback.
 
-Spotify decides the playback experience available to the listener. Full songs are not guaranteed: embeds can provide previews or fail to play because of browser or encrypted-media support. The player retains Spotify's `encrypted-media` permission and provides an **Open in Spotify** link as a fallback. See [Spotify's embed troubleshooting](https://developer.spotify.com/documentation/embeds/tutorials/troubleshooting) and [embed sizing and playback guidance](https://developer.spotify.com/documentation/embeds/tutorials/creating-an-embed).
+Spotify decides the playback experience available to the listener. Full songs are not guaranteed: embeds can provide previews or fail to play because of browser or encrypted-media support. The player retains Spotify's `encrypted-media` permission and provides a link to Spotify as a fallback. When Spotify reports that a song has no preview, Discover and All songs say so in place of the player. See [Spotify's embed troubleshooting](https://developer.spotify.com/documentation/embeds/tutorials/troubleshooting) and [embed sizing and playback guidance](https://developer.spotify.com/documentation/embeds/tutorials/creating-an-embed).
 
 ## Enable the optional profile connection
 

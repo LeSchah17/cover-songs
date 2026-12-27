@@ -213,7 +213,18 @@ function Crate({
           Close ×
         </Link>
       </div>
-      <ul className="crate-records">
+      <ul
+        className="crate-records"
+        style={
+          {
+            // More than six versions would get tiny in a single row.
+            "--columns":
+              covers.length < 6
+                ? covers.length + 1
+                : Math.ceil((covers.length + 1) / 2),
+          } as CSSProperties
+        }
+      >
         {[original, ...covers].map((song) => {
           const playing = player.playing(song.id);
           return (

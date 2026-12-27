@@ -17,6 +17,7 @@ import {
   getSong,
   getStats,
   listFamilies,
+  seenKey,
 } from "../app/lib/catalog.server.ts";
 import { createGame, getGame } from "../app/lib/game.server.ts";
 import type { ContentEntry, Song } from "../app/lib/models.ts";
@@ -27,7 +28,7 @@ const content = readJson("data/content.json") as ContentEntry[];
 test("the original collection imports with complete, valid relationships", () => {
   const db = createDatabase(":memory:");
   try {
-    assert.deepEqual(getStats(db), { songs: 200, originals: 84, covers: 116 });
+    assert.deepEqual(getStats(db), { songs: 731, originals: 305, covers: 426 });
     assert.equal(
       db.prepare("SELECT count(*) AS count FROM content").get()!.count,
       63,
@@ -64,7 +65,7 @@ test("reopening the database preserves local changes instead of reseeding", () =
     db.close();
     db = createDatabase(path);
     assert.equal(getSong(catalog[0]!.id, db)!.info, "Locally edited");
-    assert.deepEqual(getStats(db), { songs: 200, originals: 84, covers: 116 });
+    assert.deepEqual(getStats(db), { songs: 731, originals: 305, covers: 426 });
     db.close();
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -75,17 +76,17 @@ test("the song list runs from A to Z and its filters keep whole families", () =>
   const db = createDatabase(":memory:");
   try {
     const all = listFamilies({}, db);
-    assert.equal(all.length, 84);
+    assert.equal(all.length, 305);
     assert.equal(
       all.reduce((count, { covers }) => count + covers.length, 0),
-      116,
+      426,
     );
     for (const { original, covers } of all) {
       assert.ok(original.isOriginal && covers.length > 0, original.name);
       assert.ok(covers.every((cover) => cover.originalId === original.id));
     }
     const titles = all.map(({ original }) => original.title);
-    assert.equal(titles[0], "Africa");
+    assert.equal(titles[0], "99 Luftballons");
     assert.deepEqual(
       titles,
       [...titles].sort((a, b) =>
@@ -108,7 +109,7 @@ test("the song list runs from A to Z and its filters keep whole families", () =>
       bossa.some(({ original }) => /Ipanema/.test(original.title)),
     );
     const metal = listFamilies({ query: "metal" }, db);
-    assert.ok(metal.length > 0 && metal.length < 84);
+    assert.ok(metal.length > 0 && metal.length < all.length);
     assert.ok(
       metal.every(({ original, covers }) =>
         [original, ...covers].some((song) =>
@@ -134,12 +135,25 @@ test("the song list runs from A to Z and its filters keep whole families", () =>
   }
 });
 
-test("shuffle avoids the previous original and cover links resolve their own pair", () => {
+test("shuffle shows every original once, then those seen longest ago", () => {
   const db = createDatabase(":memory:");
   try {
-    const previous = getPair({}, db)!;
-    const next = getPair({ excludeOriginalId: previous.original.id }, db)!;
-    assert.notEqual(next.original.id, previous.original.id);
+    const { originals } = getStats(db);
+    const seen: string[] = [];
+    for (let count = 0; count < originals; count++)
+      seen.push(seenKey(getPair({ seen }, db)!.original.id));
+    assert.equal(new Set(seen).size, originals);
+    const recent = new Set(seen.slice(Math.ceil(originals / 2)));
+    for (let count = 0; count < 20; count++)
+      assert.ok(!recent.has(seenKey(getPair({ seen }, db)!.original.id)));
+  } finally {
+    db.close();
+  }
+});
+
+test("cover links resolve their own pair", () => {
+  const db = createDatabase(":memory:");
+  try {
     const selectedCover = catalog.find((song) => !song.isOriginal)!;
     assert.equal(
       getPair({ songId: selectedCover.id }, db)!.cover.id,
@@ -194,7 +208,7 @@ test("invalid catalogs cannot partially update persistent data", () => {
     const orphan = structuredClone(catalog);
     orphan.find((song) => !song.isOriginal)!.originalId = "missing";
     assert.throws(() => importCatalog(db, orphan, content), /Missing original/);
-    assert.deepEqual(getStats(db), { songs: 200, originals: 84, covers: 116 });
+    assert.deepEqual(getStats(db), { songs: 731, originals: 305, covers: 426 });
     assert.equal(getSong(catalog[0]!.id, db)!.imageUrl, catalog[0]!.imageUrl);
   } finally {
     db.close();
@@ -208,7 +222,7 @@ test("imports report processed records; only a broken pair ends a running game",
     const game = getGame(ticket, db)!;
     if (game.phase !== "question") throw new Error("Expected question");
     assert.deepEqual(importCatalog(db, catalog, content), {
-      songs: 200,
+      songs: 731,
       content: 63,
     });
     const changed = structuredClone(catalog);
@@ -357,7 +371,7 @@ test("a version 1 database drops its game tables and keeps the catalogue", () =>
           .get()!.count,
         0,
       );
-      assert.deepEqual(getStats(db), { songs: 200, originals: 84, covers: 116 });
+      assert.deepEqual(getStats(db), { songs: 731, originals: 305, covers: 426 });
     } finally {
       db.close();
     }

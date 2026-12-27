@@ -18,6 +18,16 @@ const gameCookie = createCookie("cover-game", {
   path: "/",
   maxAge: 60 * 60 * 24,
 });
+// The originals a visitor has seen, so shuffling does not repeat them.
+const seenCookie = createCookie("cover-seen", {
+  httpOnly: true,
+  sameSite: "lax",
+  secure,
+  path: "/",
+  maxAge: 60 * 60 * 24 * 30,
+});
+// Keeps the cookie below the browsers' limit of 4 KB.
+const MAX_SEEN = 450;
 const CONTEXT = Buffer.from("cover-game:v1");
 const MAX_SEALED_LENGTH = 2048;
 let developmentKey: Buffer | undefined;
@@ -79,6 +89,18 @@ export async function readGameState(request: Request): Promise<unknown> {
 
 export function gameCookieHeader(state: unknown) {
   return gameCookie.serialize(sealGameState(state));
+}
+
+/** Keys of the seen originals, oldest first. */
+export async function readSeen(request: Request): Promise<string[]> {
+  const value: unknown = await seenCookie.parse(request.headers.get("Cookie"));
+  return typeof value === "string"
+    ? value.split(" ").filter(Boolean).slice(-MAX_SEEN)
+    : [];
+}
+
+export function seenCookieHeader(keys: string[]) {
+  return seenCookie.serialize(keys.slice(-MAX_SEEN).join(" "));
 }
 
 export function assertSameOrigin(request: Request) {

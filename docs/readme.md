@@ -13,7 +13,7 @@ pnpm db:init
 pnpm dev
 ```
 
-Open **http://127.0.0.1:3000**. Spotify credentials are optional. The app includes all 200 supplied tracks and 63 content entries. The database is created locally from those normalized snapshots.
+Open **http://127.0.0.1:3000**. Spotify credentials are optional. The app includes 731 tracks and 63 content entries. The database is created locally from those normalized snapshots.
 
 ## Documentation
 

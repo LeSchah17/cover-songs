@@ -217,6 +217,25 @@ test("home redirects to a stable pair and server-renders it with private securit
   }
 });
 
+test("shuffling through the whole collection repeats no song and keeps its cookie small", async () => {
+  let cookie = "";
+  const shown = new Set();
+  const originals = catalog.filter((song) => song.isOriginal).length;
+  for (let count = 0; count < originals; count++) {
+    const location = assertRedirect(await request("/", { cookie }));
+    shown.add(new URL(location, origin).searchParams.get("song"));
+    const page = await request(location, { cookie });
+    await page.text();
+    const header = page.headers.get("Set-Cookie");
+    assert.match(header, /HttpOnly/i);
+    cookie = header.split(";")[0];
+  }
+  assert.equal(shown.size, originals);
+  assert.ok(cookie.length < 3500, `${cookie.length} bytes`);
+  // A foreign or broken cookie only loses the memory.
+  assertRedirect(await request("/", { cookie: "cover-seen=%%%" }));
+});
+
 test("legacy exact-name links preserve originals and the selected cover, including artist arrays", async () => {
   const cases = [
     catalog.find((song) => !song.isOriginal && song.name.startsWith("[")),
@@ -313,7 +332,7 @@ test("the 3D view shows the opened song with all versions and the whole band as 
   ).text();
   assert.deepEqual(songTileIds(html), []);
   const [, minis] = html.split('class="band-minis"');
-  assert.equal(minis.match(/<img/g).length, 84);
+  assert.equal(minis.match(/<img/g).length, 305);
   const versions = catalog.filter(
     (song) => song.id === original.id || song.originalId === original.id,
   );

@@ -13,6 +13,17 @@ export interface SpotifyController {
     event: "playback_update",
     listener: (event: { data: { isPaused: boolean } }) => void,
   ): void;
+  addListener(
+    event: "error",
+    listener: (event: { data?: { message?: string } }) => void,
+  ): void;
+}
+
+/** Some songs have no preview and play only for signed-in listeners. */
+export function onUnplayable(controller: SpotifyController, react: () => void) {
+  controller.addListener("error", ({ data }) => {
+    if (data?.message?.includes("unplayable")) react();
+  });
 }
 
 interface SpotifyIframeApi {

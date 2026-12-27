@@ -1,6 +1,12 @@
-import { Link, redirect, useNavigation } from "react-router";
+import { data, Link, redirect, useNavigation } from "react-router";
 import type { Route } from "./+types/home";
-import { getPair, getReelArtworks, getSongByName } from "../lib/catalog.server.ts";
+import {
+  getPair,
+  getReelArtworks,
+  getSongByName,
+  seenKey,
+} from "../lib/catalog.server.ts";
+import { readSeen, seenCookieHeader } from "../lib/http.server.ts";
 import { SplitView } from "../components/split-view.tsx";
 import { CoverList } from "../components/cover-list.tsx";
 
@@ -17,7 +23,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
   },
 ];
 
-export function loader({ url }: Route.LoaderArgs) {
+export async function loader({ request, url }: Route.LoaderArgs) {
   const params = url.searchParams;
   const oldName = params.get("name");
   if (oldName) {
@@ -25,10 +31,11 @@ export function loader({ url }: Route.LoaderArgs) {
     if (!song) throw new Response("Song not found.", { status: 404 });
     return redirect(`/?${new URLSearchParams({ song: song.id })}`);
   }
+  const seen = await readSeen(request);
   const pair = getPair({
     songId: params.get("song") || undefined,
     coverId: params.get("cover") || undefined,
-    excludeOriginalId: params.get("exclude") || undefined,
+    seen,
   });
   if (!pair) throw new Response("Song not found.", { status: 404 });
   // Make random selections bookmarkable; refresh and history keep the same pair.
@@ -43,11 +50,22 @@ export function loader({ url }: Route.LoaderArgs) {
     if (params.has("spotify")) canonical.set("spotify", params.get("spotify")!);
     return redirect(`/?${canonical}`);
   }
-  return {
-    pair,
-    reelArtworks: getReelArtworks(),
-    spotifyStatus: params.get("spotify"),
-  };
+  const key = seenKey(pair.original.id);
+  return data(
+    {
+      pair,
+      reelArtworks: getReelArtworks(),
+      spotifyStatus: params.get("spotify"),
+    },
+    {
+      headers: {
+        "Set-Cookie": await seenCookieHeader([
+          ...seen.filter((other) => other !== key),
+          key,
+        ]),
+      },
+    },
+  );
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {

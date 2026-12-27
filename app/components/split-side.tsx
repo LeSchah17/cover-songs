@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Song } from "../lib/models.ts";
 import { readableOn } from "../lib/color.ts";
-import { loadSpotifyApi, type SpotifyController } from "../lib/spotify-embed.ts";
+import {
+  loadSpotifyApi,
+  onUnplayable,
+  type SpotifyController,
+} from "../lib/spotify-embed.ts";
+import { PlayerHint } from "./player-hint.tsx";
 import { Artwork } from "./artwork.tsx";
 import { ShuffleReel, type Reel } from "./shuffle-reel.tsx";
 import { PlayIcon } from "./icons.tsx";
@@ -37,6 +42,7 @@ export function SplitSide({
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [unplayable, setUnplayable] = useState(false);
   const available = /^[a-zA-Z0-9]{22}$/.test(song.spotifyId);
 
   useEffect(() => {
@@ -74,6 +80,9 @@ export function SplitSide({
               if (isPlaying && !wasPlaying) notifyPlay.current();
               wasPlaying = isPlaying;
             });
+            onUnplayable(created, () => {
+              if (!cancelled) setUnplayable(true);
+            });
           },
         );
       })
@@ -90,6 +99,7 @@ export function SplitSide({
       setOpen(false);
       setPlaying(false);
       setFailed(false);
+      setUnplayable(false);
     };
   }, [available, song.spotifyId]);
 
@@ -179,15 +189,13 @@ export function SplitSide({
         </div>
         {available && (
           <div className="split-player" inert={!showPlayer}>
-            <div ref={host} className="split-player-frame" />
-            {failed && (
-              <a
-                href={`https://open.spotify.com/track/${song.spotifyId}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open in Spotify ↗
-              </a>
+            <div
+              ref={host}
+              className="split-player-frame"
+              hidden={failed || unplayable}
+            />
+            {(failed || unplayable) && (
+              <PlayerHint song={song} unplayable={!failed} />
             )}
           </div>
         )}

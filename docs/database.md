@@ -7,7 +7,7 @@ The app uses Node's built-in `node:sqlite` driver. There is no database server, 
 | Path                         | Purpose                                                                        |
 | ---------------------------- | ------------------------------------------------------------------------------ |
 | `data/cover-songs.sqlite`    | Default writable application database.                                         |
-| `data/catalog.json`          | Normalized initial catalog: 200 tracks, including 84 originals and 116 covers. |
+| `data/catalog.json`          | Normalized initial catalog: 731 tracks, including 305 originals and 426 covers. |
 | `data/content.json`          | The 63 imported text entries, stored as plain text.                            |
 | `app/lib/database.server.ts` | Schema, initialization, validation, and atomic imports.                        |
 | `app/lib/catalog.server.ts`  | Catalog queries and original/cover pairing.                                    |

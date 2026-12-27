@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { ListedSong } from "../lib/models.ts";
-import { loadSpotifyApi, type SpotifyController } from "../lib/spotify-embed.ts";
+import {
+  loadSpotifyApi,
+  onUnplayable,
+  type SpotifyController,
+} from "../lib/spotify-embed.ts";
+import { PlayerHint } from "./player-hint.tsx";
 
 const uriOf = (song: ListedSong) => `spotify:track:${song.spotifyId}`;
 
@@ -16,6 +21,7 @@ export function useTrackPlayer(first: ListedSong) {
   const [song, setSong] = useState<ListedSong | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [unplayableId, setUnplayableId] = useState<string | null>(null);
 
   function start(next: ListedSong) {
     if (!isReady.current) {
@@ -66,6 +72,9 @@ export function useTrackPlayer(first: ListedSong) {
             created.addListener("playback_update", ({ data }) => {
               if (!cancelled) setPlaying(!data.isPaused);
             });
+            onUnplayable(created, () => {
+              if (!cancelled) setUnplayableId(loaded.current);
+            });
           },
         );
       })
@@ -85,6 +94,7 @@ export function useTrackPlayer(first: ListedSong) {
   return {
     host,
     failed,
+    unplayable: song !== null && song.id === unplayableId,
     /** The song in the player, or null while the player is out of sight. */
     song,
     playing: (id: string) => playing && song?.id === id,
@@ -107,18 +117,12 @@ export function TrackPlayer({
 }: {
   player: ReturnType<typeof useTrackPlayer>;
 }) {
-  const { host, song, failed } = player;
+  const { host, song, failed, unplayable } = player;
   return (
     <div className={`track-player ${song ? "is-open" : ""}`} inert={!song}>
-      <div ref={host} className="split-player-frame" hidden={failed} />
-      {failed && song && (
-        <a
-          href={`https://open.spotify.com/track/${song.spotifyId}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Open {song.title} by {song.artist} in Spotify ↗
-        </a>
+      <div ref={host} className="split-player-frame" hidden={failed || unplayable} />
+      {song && (failed || unplayable) && (
+        <PlayerHint song={song} unplayable={!failed} />
       )}
     </div>
   );
