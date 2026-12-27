@@ -8,13 +8,12 @@ import { GenreLogo } from "./genre-logo.tsx";
 interface Half {
   background: string;
   accent: string;
-  genres: string[];
 }
 
-const PAPER: Half = { background: "#f6f5ef", accent: "#4444ed", genres: [] };
+const PAPER: Half = { background: "#f6f5ef", accent: "#4444ed" };
 const GAME: [Half, Half] = [
-  { background: "#4444ed", accent: "#e4ea45", genres: [] },
-  { background: "#3a3acb", accent: "#e4ea45", genres: [] },
+  { background: "#4444ed", accent: "#e4ea45" },
+  { background: "#3a3acb", accent: "#e4ea45" },
 ];
 
 /** The navigation shares the page's two halves and takes on their colors. */
@@ -29,7 +28,6 @@ export function SiteHeader({
     ? [pair.original, pair.cover].map((song) => ({
         background: song.backgroundColor,
         accent: song.accentColor,
-        genres: song.genres,
       }))
     : pathname === "/gamer"
       ? GAME
@@ -63,8 +61,8 @@ export function SiteHeader({
           </div>
         </div>
         <Link to="/" className="header-logo" aria-label="Cover Songs home">
-          <GenreLogo genres={left!.genres} side="left" />
-          <GenreLogo genres={right!.genres} side="right" />
+          <GenreLogo side="left" />
+          <GenreLogo side="right" />
         </Link>
         <div className="header-half header-right">
           <div className="primary-nav">

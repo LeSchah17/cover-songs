@@ -274,7 +274,7 @@ test("browser search, type, genre, and pagination filter the server-rendered cat
   assert.ok(ids.length > 0);
   for (const id of ids) {
     assert.equal(songsById.get(id).isOriginal, false);
-    assert.ok(songsById.get(id).genres.includes(genre));
+    assert.ok(songsById.get(id).genres[0] === genre);
   }
   const search = await request("/browser?q=smiths");
   const searchIds = songTileIds(await search.text());

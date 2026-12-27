@@ -9,11 +9,11 @@ The rewrite includes the complete supplied catalog and text export. Existing Cod
 | Old `data/all-songs.json` | `data/catalog.json`     | 200 tracks: 84 originals and 116 covers.                                        |
 | Old `data/text.json`      | `data/content.json`     | 63 text entries, including game results, the introduction, and about-page copy. |
 
-Every cover resolves to an original, and every original in the supplied catalog has at least one cover. Track names are retained for old name-based links. Spotify track IDs, album names, genre values, optional Wikipedia/YouTube links, colors, and all five alternate artwork URLs are retained.
+Every cover resolves to an original, and every original in the supplied catalog has at least one cover. Track names are retained for old name-based links. Spotify track IDs, album names, optional Wikipedia/YouTube links, colors, and all five alternate artwork URLs are retained.
 
 The conversion makes these explicit repairs:
 
-- The 81 empty-string genre fields become empty arrays.
+- Genres were reassigned for all 200 songs: a main genre followed by a subgenre, for example `["Metal", "Gothic Metal"]`. The sources are in [genres.md](genres.md).
 - Artist names stored as JSON arrays become readable comma-separated artist names. The original full track name remains available.
 - Whitney Houston — _How Will I Know_: background `CF8C6E` becomes `#CF8C6E`.
 - Amy Winehouse — _The Girl From Ipanema_: accent `54C4D8` becomes `#54C4D8`.
@@ -67,7 +67,7 @@ pnpm db:coda
 
 The expected Coda columns are the ones in the supplied project: songs use `Track`/row name, `IsOriginal`, `Original`, `Spotify Track`, `Genre`, `Album`, `Image`, `Image Alt Link`, `Background-Color`, `Logo-Color`, `Wikipedia - Article`, `YouTube - Video`, `Info-Text`, and `Category`. Text entries use `Name`, `Key`, and `Text`; row order supplies the display position.
 
-`scripts/lib/normalize-coda.ts` contains the Coda-specific conversion. The runtime reads normalized SQLite records and does not need Coda credentials. An import updates SQLite; it does not rewrite the shipped JSON snapshots. To initialize another installation with later content, transfer a database backup or provide updated normalized snapshots explicitly.
+`scripts/lib/normalize-coda.ts` contains the Coda-specific conversion. The runtime reads normalized SQLite records and does not need Coda credentials. An import updates SQLite; it does not rewrite the shipped JSON snapshots. It takes the genres from Coda, so it replaces the main genre and subgenre with Coda's older values unless the `Genre` column there lists both, in this order. To initialize another installation with later content, transfer a database backup or provide updated normalized snapshots explicitly.
 
 ## Atomic updates and deletion behavior
 

@@ -989,6 +989,9 @@
     color: var(--muted);
     margin: 15px 0 8px;
   }
+  .tile-meta span:last-child {
+    text-align: right;
+  }
   .song-tile h2 {
     font-size: 22px;
     line-height: 1.2;
