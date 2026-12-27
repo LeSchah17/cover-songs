@@ -66,7 +66,7 @@ export default function About({
       <section className="about-content page-shell">
         <div className="about-side">
           <span className="eyebrow">The idea</span>
-          <h2>Music, reimagined.</h2>
+          <h2>It started as a playlist.</h2>
           <dl className="about-stats">
             <div>
               <dt>Originals</dt>
@@ -94,8 +94,11 @@ export default function About({
             </div>
           ))}
           <p>
-            Listen to both versions, browse the collection, or test your ear in
-            a seven-song game. There’s no right favourite.
+            An experiment by 17GRAD, also behind{" "}
+            <a href="https://www.musion.io" target="_blank" rel="noreferrer">
+              Musion
+            </a>
+            .
           </p>
           <a
             className="button button-dark"

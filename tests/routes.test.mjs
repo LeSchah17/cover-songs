@@ -318,7 +318,7 @@ test("empty searches and missing pages or songs return intentional responses", a
   }
   const about = await request("/about");
   assert.equal(about.status, 200);
-  assert.match(await about.text(), /Music, reimagined\./);
+  assert.match(await about.text(), /It started as a playlist\./);
 });
 
 test("the game completes seven real POST rounds, persists refreshes, and calculates scores on the server", async (t) => {

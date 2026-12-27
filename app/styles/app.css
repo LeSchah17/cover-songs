@@ -1399,6 +1399,10 @@
     line-height: 1.8;
     margin-bottom: 24px;
   }
+  .about-copy p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .about-copy > div:first-child p {
     font-size: 22px;
     line-height: 1.5;
