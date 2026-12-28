@@ -39,9 +39,10 @@
   initial-value: transparent;
 }
 
-@property --place {
+/* The record of a stack that faces the front; between two while flipping. */
+@property --front {
   syntax: "<number>";
-  inherits: false;
+  inherits: true;
   initial-value: 0;
 }
 
@@ -1074,11 +1075,15 @@
     width: var(--size);
     height: var(--size);
     will-change: transform;
+    transition: --front 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .band-item[data-pulled] {
+    transition: none;
   }
   .sleeve {
     --depth: calc(var(--size) * 0.045);
-    /* A finger pulling at the stack moves all of its records. */
-    --place: calc(var(--rest) - var(--pull, 0));
+    /* 0 faces the front, higher ones stand behind it, lower ones are flipped. */
+    --place: calc(var(--index) - var(--front));
     --behind: max(var(--place), 0);
     --rise: min(0.07, 0.2 / var(--count));
     --flipped: clamp(0, var(--place) * -1, 1);
@@ -1090,7 +1095,14 @@
     /* Those behind stand close together until their song is in the middle. */
     transform: translate3d(
         0,
-        calc(var(--size) * var(--behind) * var(--spread) * var(--rise) * -1),
+        /* Flipped records lie on top of each other. */
+        calc(
+          var(--size) * -1 *
+            (
+              var(--behind) * var(--spread) * var(--rise) + var(--flipped) *
+                var(--index) * 0.0015
+            )
+        ),
         calc(
           var(--size) *
             (
@@ -1102,11 +1114,9 @@
       rotateX(
         calc(var(--lean) * (1 - var(--flipped)) - var(--flipped) * 90deg)
       );
-    transition: --place 0.55s cubic-bezier(0.3, 0.1, 0.2, 1);
+    /* Keeps the drawn artwork instead of drawing it again while it turns. */
+    will-change: transform;
     -webkit-user-drag: none;
-  }
-  .band-item[data-pulled] .sleeve {
-    transition: none;
   }
   .sleeve > * {
     position: absolute;
@@ -1114,17 +1124,15 @@
   }
   .sleeve .artwork {
     inset: 0;
-    transition: filter 0.2s;
-  }
-  .sleeve:hover .artwork {
-    filter: brightness(1.08);
+    background: var(--sleeve);
   }
   .sleeve > *::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: #000;
-    opacity: var(--shade);
+    background: #0d0d0d;
+    /* Turned away from the light, so bright edges do not flash. */
+    opacity: max(var(--shade), min(var(--flipped) * 1.2, 0.78));
   }
   .sleeve-spine {
     top: 0;
@@ -1292,15 +1300,51 @@
     border-block: 1px solid var(--line);
     background: var(--paper);
   }
+  /* Out of sight above the letters until someone scrolls up. */
+  .songs-page:not(.is-3d) .page-heading {
+    position: sticky;
+    top: calc(var(--heading, 200px) * -1);
+    z-index: 3;
+    background: var(--paper);
+    transition: top 0.25s;
+  }
+  .letter-nav {
+    transition: top 0.25s;
+  }
+  .songs-page[data-raised]:not(.is-3d) .page-heading,
+  .songs-page:not(.is-3d) .page-heading:has(input:focus) {
+    top: 0;
+  }
+  .songs-page[data-raised] .letter-nav,
+  .page-heading:has(input:focus) ~ .letter-nav {
+    /* Its height is rounded, so they overlap instead of leaving a gap. */
+    top: calc(var(--heading) - 1px);
+  }
+  .songs-page[data-raised] .crate {
+    scroll-margin-top: calc(var(--heading) + 60px);
+  }
   .letter-nav a {
+    position: relative;
     flex: 1 0 34px;
+    color: var(--muted);
     padding: 12px 0;
     font-size: 14px;
     font-weight: 600;
     text-align: center;
   }
-  .letter-nav a:hover {
-    color: var(--blue);
+  .letter-nav a:hover,
+  .letter-nav a[aria-current] {
+    color: var(--ink);
+  }
+  /* Marked like the current view and the current page. */
+  .letter-nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 2px;
+    background: currentColor;
   }
   /* Heading, search in the exact middle, switch on the right. */
   @media (min-width: 741px) and (min-height: 501px) {
@@ -2412,6 +2456,10 @@
     .letter-nav {
       margin-inline: -20px;
       padding-inline: 10px;
+    }
+    .songs-page:not(.is-3d) .page-heading {
+      margin-inline: -20px;
+      padding-inline: 20px;
     }
     .song-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
