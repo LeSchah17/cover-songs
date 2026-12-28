@@ -7,7 +7,6 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
 import type { ListedFamily, ListedSong } from "../lib/models.ts";
 import { readableOn } from "../lib/color.ts";
@@ -20,6 +19,8 @@ import { TrackPlayer, useTrackPlayer } from "./track-player.tsx";
 const STEP = 240;
 /** Songs rendered on each side of the current one. */
 const REACH = 4;
+/** Pixels the pointer moves up or down from one record to the next. */
+const FLIP = 44;
 /** Songs inside the frame on the miniature. */
 const WINDOW = 5;
 
@@ -42,6 +43,10 @@ function placeAt(offset: number): Record<string, string | number> {
   };
 }
 
+/** Lingers at every whole record, so each one is seen while dragging on. */
+const linger = (value: number) =>
+  value - (Math.sin(value * 2 * Math.PI) / (2 * Math.PI)) * 0.7;
+
 /** Left positions in percent that keep at least `gap` between two letters. */
 function spreadLetters(positions: number[], gap: number) {
   const spread = [...positions];
@@ -54,6 +59,11 @@ function spreadLetters(positions: number[], gap: number) {
   }
   return spread;
 }
+
+/** The song in the middle. */
+export const visibleInBand = () =>
+  document.querySelector<HTMLElement>('.band-item[aria-hidden="false"]')
+    ?.dataset.song;
 
 /**
  * All songs as one long band of record sleeves, each with its covers behind it
@@ -93,6 +103,10 @@ export function SongBand({
   const dragged = useRef(false);
   const navigate = useNavigate();
 
+  const { original, covers } = families[current]!;
+  const records = [original, ...covers];
+  const front = flipped.song === current ? flipped.record : 0;
+
   function draw() {
     for (const [index, element] of items.current)
       for (const [name, value] of Object.entries(
@@ -110,7 +124,16 @@ export function SongBand({
   }
 
   // Songs that just entered the band get their place before they are painted.
-  useLayoutEffect(draw);
+  useLayoutEffect(() => {
+    draw();
+    for (const [index, element] of items.current)
+      // A pulled stack follows the pointer instead.
+      if (!("pulled" in element.dataset))
+        element.style.setProperty(
+          "--front",
+          String(index === current ? front : 0),
+        );
+  });
 
   const target = () =>
     clamp(scroller.current!.scrollLeft / STEP, 0, last);
@@ -222,7 +245,7 @@ export function SongBand({
 
   /**
    * Sideways, the band stays under the finger or mouse; up and down, the stack
-   * in the middle flips along. A short flick is enough for the next one.
+   * in the middle flips along, over as many records as the pointer passes.
    */
   function dragBand(event: React.PointerEvent) {
     if (event.button !== 0 || !event.isPrimary) return;
@@ -236,7 +259,8 @@ export function SongBand({
     // One gap, as in the CSS, is one song.
     const gap = Math.max(size * 1.12, element.clientWidth * 0.27);
     let axis: "x" | "y" | undefined;
-    let pull = 0;
+    const first = front;
+    let pulled = first;
     let before = { at: 0, time: event.timeStamp };
     /** Pixels per millisecond along the axis. */
     let speed = 0;
@@ -258,13 +282,11 @@ export function SongBand({
           return;
         }
         // At both ends of the stack, the record only gives way a little.
-        pull = clamp(
-          down / (size * 0.6),
-          front > 0 ? -1 : -0.06,
-          front < covers.length ? 1 : 0.06,
-        );
+        pulled = clamp(first + down / FLIP, -0.4, covers.length + 0.4);
+        const shown = clamp(linger(pulled), -0.06, covers.length + 0.06);
         item.dataset.pulled = "";
-        item.style.setProperty("--pull", pull.toFixed(3));
+        item.style.setProperty("--front", shown.toFixed(3));
+        flipTo(Math.round(pulled));
       },
       ({ type, timeStamp }) => {
         // Holding still before letting go is no flick.
@@ -277,15 +299,14 @@ export function SongBand({
           const steps = Math.round(way);
           goTo(song + (steps || (flick ? -Math.sign(speed) : 0)));
         } else if (axis === "y") {
-          const step = flick
-            ? Math.sign(speed)
-            : Math.abs(pull) > 0.35
-              ? Math.sign(pull)
-              : 0;
-          // Both in one go, so the records move on from where they are.
-          flushSync(() => flipTo(front + step));
+          let next = Math.round(pulled + (flick ? (speed * 60) / FLIP : 0));
+          // The slightest flick reaches the next record.
+          if (flick && next === first) next += Math.sign(speed);
+          next = clamp(next, 0, covers.length);
+          // The records move on from where they are.
           delete item.dataset.pulled;
-          item.style.removeProperty("--pull");
+          item.style.setProperty("--front", String(next));
+          flipTo(next);
         }
       },
     );
@@ -300,12 +321,13 @@ export function SongBand({
     track(({ clientX }) => move(clientX));
   }
 
-  const { original, covers } = families[current]!;
-  const records = [original, ...covers];
-  const front = flipped.song === current ? flipped.record : 0;
-
   function flipTo(record: number) {
-    setFlipped({ song: current, record: clamp(record, 0, covers.length) });
+    const next = clamp(record, 0, covers.length);
+    setFlipped((before) =>
+      before.song === current && before.record === next
+        ? before
+        : { song: current, record: next },
+    );
   }
 
   const player = useTrackPlayer(original);
@@ -345,7 +367,8 @@ export function SongBand({
       player.toggle(records[front]!);
       return;
     }
-    const flip = { ArrowUp: front + 1, ArrowDown: front - 1 }[event.key];
+    // Down tips the front record over, the way it moves.
+    const flip = { ArrowDown: front + 1, ArrowUp: front - 1 }[event.key];
     // The drawing may still be on its way to the last target.
     const at = Math.round(target());
     const next = {
@@ -429,6 +452,7 @@ export function SongBand({
                         };
                       }}
                       className="band-item"
+                      data-song={family.original.id}
                       aria-hidden={!isCurrent}
                       style={
                         {
@@ -449,7 +473,8 @@ export function SongBand({
                           <Sleeve
                             key={song.id}
                             song={song}
-                            place={place - (isCurrent ? front : 0)}
+                            place={place}
+                            isFront={place === (isCurrent ? front : 0)}
                             large={index === resting}
                             flips={isCurrent && family.covers.length > 0}
                             onPick={pick}
@@ -554,13 +579,15 @@ const smallImage = (url: string) =>
 const Sleeve = memo(function Sleeve({
   song,
   place,
+  isFront,
   large,
   flips,
   onPick,
 }: {
   song: ListedSong;
-  /** 0 faces the front, higher ones stand behind it, lower ones are flipped. */
+  /** Its place in the stack; the original is 0. */
   place: number;
+  isFront: boolean;
   large: boolean;
   /** Whether its back can come into view. */
   flips: boolean;
@@ -572,12 +599,12 @@ const Sleeve = memo(function Sleeve({
       className="sleeve"
       style={
         {
-          "--rest": place,
+          "--index": place,
           "--sleeve": song.backgroundColor,
           color: readableOn(song.backgroundColor),
         } as CSSProperties
       }
-      onClick={() => onPick(song.id, place === 0)}
+      onClick={() => onPick(song.id, isFront)}
     >
       <Artwork
         src={song.alternateImageUrl || song.imageUrl}
