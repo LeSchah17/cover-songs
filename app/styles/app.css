@@ -1,5 +1,20 @@
 @layer reset, base, components, pages, responsive;
 
+/* Outfit, the font of Musion: 300 is the regular weight and 700 the bold one.
+   The files are the same as in the Musion project (latin and latin-ext). */
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-300.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Registered as colors, so gradients made of them can change smoothly. */
 @property --left {
   syntax: "<color>";
@@ -102,7 +117,10 @@
     --blue: #4444ed;
     --lime: #e4ea45;
     --header-height: 88px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Outfit", Arial, Helvetica, sans-serif;
+    font-weight: 300;
+    /* It has no italics, so <em> and <i> stay upright and are only lighter. */
+    font-synthesis: none;
     color: var(--ink);
     background: var(--paper);
   }
@@ -122,9 +140,9 @@
   h1,
   h2,
   h3 {
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.06;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   h1 {
@@ -134,8 +152,7 @@
     font-size: 30px;
   }
   h1 em {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
+    font-weight: 300;
   }
   p {
     text-wrap: pretty;
@@ -178,7 +195,7 @@
   .eyebrow {
     display: block;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     line-height: 1.5;
@@ -258,8 +275,8 @@
     align-items: center;
     width: fit-content;
     font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.07em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 0.94;
   }
   .brand > span > span {
@@ -476,7 +493,7 @@
   }
   .track-details h2 {
     font-size: 28px;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
   .track-details p {
@@ -782,7 +799,7 @@
     text-align: center;
   }
   .player-hint a {
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -794,7 +811,7 @@
     position: absolute;
     bottom: 8px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     transition: opacity 0.35s;
   }
   .split-shuffle {
@@ -910,10 +927,10 @@
     padding: 22px 48px;
     border-top: 1px solid var(--line);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .game-teaser span {
-    font-weight: 400;
+    font-weight: 300;
     color: var(--muted);
   }
   .game-teaser:hover span {
@@ -1190,7 +1207,7 @@
   }
   .band-caption h2 {
     font-size: 26px;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
   .band-controls {
     display: flex;
@@ -1254,7 +1271,7 @@
     background: none;
     color: inherit;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 18px;
     opacity: 0.65;
     transform: translateX(-2px);
@@ -1329,7 +1346,7 @@
     color: var(--muted);
     padding: 12px 0;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
   }
   .letter-nav a:hover,
@@ -1345,6 +1362,118 @@
     width: 18px;
     height: 2px;
     background: currentColor;
+  }
+  /* A curved scale at the right edge of the window that turns with the list. */
+  .letter-dial {
+    display: none;
+  }
+  @media (min-width: 741px) and (min-height: 501px) {
+    .letter-nav:has(+ .letter-dial) {
+      display: none;
+    }
+    .letter-dial {
+      --radius: 760px;
+      --height: calc(100svh - 120px);
+      position: sticky;
+      top: 60px;
+      z-index: 2;
+      display: block;
+      width: 132px;
+      height: var(--height);
+      /* Lies beside the songs instead of pushing them down. */
+      margin: 0 calc(50% - 50vw) calc(var(--height) * -1) auto;
+      overflow: clip;
+      mask: linear-gradient(transparent, #000 26% 74%, transparent);
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .letter-dial:active {
+      cursor: grabbing;
+    }
+    /* Points at the letter in the middle. */
+    .letter-dial::before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 3px);
+      left: 26px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    /* A point in the middle of the circle, far outside the window. */
+    .dial-wheel {
+      position: absolute;
+      top: 50%;
+      left: calc(100% - 22px + var(--radius));
+      width: 0;
+      height: 0;
+    }
+    .dial-wheel::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--radius) * -1);
+      border: 1px solid #ffffff52;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .dial-wheel a,
+    .dial-wheel i {
+      position: absolute;
+      left: 0;
+      transform-origin: 0 50%;
+      transform: rotate(var(--turn)) translateX(calc(var(--radius) * -1 - 100%));
+    }
+    .dial-wheel a {
+      top: -14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      width: 62px;
+      height: 28px;
+      color: #ffffff8f;
+      font-size: 15px;
+      line-height: 1;
+      transition:
+        color 0.2s,
+        font-size 0.2s;
+    }
+    .dial-wheel a::after {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: currentColor;
+    }
+    .dial-wheel a:hover,
+    .dial-wheel a[aria-current] {
+      color: var(--ink);
+    }
+    .dial-wheel a[aria-current] {
+      font-size: 21px;
+    }
+    .dial-wheel a[aria-current]::after {
+      height: 2px;
+    }
+    .dial-wheel i {
+      top: -0.5px;
+      width: 9px;
+      height: 1px;
+      background: #ffffff4d;
+    }
+    .songs-page:has(.letter-dial) .song-grid {
+      padding-right: 84px;
+    }
+    .songs-page:has(.letter-dial) .song-tile {
+      scroll-margin-top: 14px;
+    }
+    .songs-page[data-raised]:not(.is-3d) .page-heading {
+      /* Also covers the edge of the records left of it. */
+      box-shadow:
+        0 1px var(--line),
+        -4px 0 var(--paper);
+    }
   }
   /* Heading, search in the exact middle, switch on the right. */
   @media (min-width: 741px) and (min-height: 501px) {
@@ -1426,7 +1555,7 @@
     height: 40px;
     font-size: 28px;
     line-height: 32px;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
   /* The original in front, its covers behind it towards the top right. */
   .tile-stack {
@@ -1456,7 +1585,7 @@
     margin-top: 16px;
     font-size: 20px;
     line-height: 1.2;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
   .song-tile > p {
@@ -1468,7 +1597,118 @@
     font-size: 12px;
   }
   .tile-covers span {
-    font-weight: 600;
+    font-weight: 700;
+  }
+  /* The text view: one line per song. */
+  .song-grid.is-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 0;
+  }
+  .text-head,
+  .song-line {
+    display: grid;
+    grid-template-columns: 44px 1.25fr 1fr 1.35fr 0.7fr;
+    align-items: baseline;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .text-head {
+    font-size: 11px;
+  }
+  .song-line {
+    transition: opacity 0.2s;
+  }
+  .song-line > * {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .song-line .line-letter {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .song-line h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .song-line .line-cover {
+    display: none;
+  }
+  .song-line[aria-expanded="true"],
+  .song-line:hover {
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    .is-text:has(.song-line:hover) .song-line:not(:hover, [aria-expanded="true"]) {
+      opacity: 0.45;
+    }
+  }
+  @media (hover: none) and (min-width: 741px) {
+    .text-head {
+      display: none;
+    }
+    .song-line {
+      grid-template-columns: 24px 44px 1.25fr 1fr 1.35fr 0.7fr;
+      align-items: center;
+      padding: 8px 0;
+    }
+    .song-line .line-cover {
+      display: block;
+    }
+  }
+  .hover-covers {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    width: 230px;
+    height: 230px;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flip-cover {
+    display: block;
+    height: 100%;
+    perspective: 900px;
+    animation: cover-in 0.25s;
+  }
+  @keyframes cover-in {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+  .flip-cover > span {
+    position: relative;
+    display: block;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .flip-side {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    box-shadow: 0 8px 34px #0009;
+  }
+  .flip-side:last-child {
+    transform: rotateX(180deg);
+  }
+  .flip-side .artwork {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .flip-side .is-shown {
+    visibility: visible;
   }
   .crate {
     grid-column: 1 / -1;
@@ -1690,7 +1930,7 @@
     font-size: clamp(14px, 2.3vw, 33px);
     font-weight: 700;
     line-height: 0.9;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.02em;
   }
   .record-label::after {
     content: "";
@@ -1704,8 +1944,7 @@
     transform: translate(-50%, -50%);
   }
   .record-label i {
-    font-family: Georgia, serif;
-    font-weight: 400;
+    font-weight: 300;
     padding: 12px 0;
     font-size: 0.75em;
   }
@@ -1851,13 +2090,13 @@
   }
   .result-score {
     font-size: clamp(120px, 18vw, 260px);
-    letter-spacing: -0.08em;
+    letter-spacing: -0.02em;
     color: var(--blue);
     line-height: 1;
   }
   .result-score > span {
     font-size: 0.27em;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
   .result-hero h1 {
@@ -1898,7 +2137,7 @@
   }
   .result-track strong {
     display: block;
-    font-weight: 500;
+    font-weight: 700;
     font-size: 18px;
     letter-spacing: -0.02em;
   }
@@ -1979,7 +2218,7 @@
   }
   .about-stats dd {
     font-size: 32px;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
   }
   .about-copy p {
     color: #53554e;
@@ -2031,7 +2270,7 @@
     .page-shell {
       padding-inline: 32px;
     }
-    .song-grid {
+    .song-grid:not(.is-text) {
       gap: 30px 22px;
     }
     .track-card {
@@ -2101,7 +2340,7 @@
     .player-wordmark {
       display: none;
     }
-    .song-grid {
+    .song-grid:not(.is-text) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .game-intro-copy {
@@ -2461,10 +2700,33 @@
       margin-inline: -20px;
       padding-inline: 20px;
     }
-    .song-grid {
+    .song-grid:not(.is-text) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 26px 18px;
       padding-top: 18px;
+    }
+    .text-head {
+      display: none;
+    }
+    .song-line {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 0 14px;
+      padding: 10px 0;
+    }
+    .song-line .line-letter,
+    .song-line .line-genre {
+      display: none;
+    }
+    .song-line .line-cover {
+      display: block;
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+    .song-line h2 {
+      font-size: 15px;
+    }
+    .song-line .line-covers {
+      font-size: 12px;
     }
     .tile-letter {
       height: 34px;
