@@ -13,9 +13,19 @@ import { getSpotifyProfile } from "./lib/spotify.server.ts";
 import { assertSameOrigin } from "./lib/http.server.ts";
 import { SiteHeader } from "./components/site-header.tsx";
 import { BrandMark } from "./components/icons.tsx";
+import outfitLightUrl from "./fonts/outfit-300.woff2?url";
+import outfitBoldUrl from "./fonts/outfit-700.woff2?url";
 import stylesHref from "./styles/app.css?url";
 
 export const links: Route.LinksFunction = () => [
+  // Both weights are used on every page.
+  ...[outfitLightUrl, outfitBoldUrl].map((href) => ({
+    rel: "preload",
+    href,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous" as const,
+  })),
   { rel: "stylesheet", href: stylesHref },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ];

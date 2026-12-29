@@ -337,6 +337,10 @@ test("the 3D view shows the opened song with all versions and the whole band as 
     (song) => song.id === original.id || song.originalId === original.id,
   );
   assert.equal(html.match(/aria-pressed=/g).length, versions.length);
+  const text = await (await request("/browser?view=text&q=smiths")).text();
+  assert.match(text, /class="song-tile song-line"/);
+  assert.match(text, /name="view" value="text"/);
+
   const filtered = await request("/browser?view=3d&q=smiths");
   assert.match(await filtered.text(), /class="band"/);
   const empty = await request("/browser?view=3d&q=zzzz-no-such-song");

@@ -3,9 +3,21 @@ import { Form, Link, useNavigate, useSearchParams } from "react-router";
 import type { Route } from "./+types/browser";
 import { getStats, listFamilies } from "../lib/catalog.server.ts";
 import { toListed } from "../lib/songs.ts";
-import { BandIcon, GridIcon, SearchIcon } from "../components/icons.tsx";
+import {
+  BandIcon,
+  GridIcon,
+  SearchIcon,
+  TextIcon,
+} from "../components/icons.tsx";
 import { SongBand, visibleInBand } from "../components/song-band.tsx";
-import { SongList, visibleInList } from "../components/song-list.tsx";
+import { loadSongs, SongList, visibleInList } from "../components/song-list.tsx";
+
+const VIEWS = {
+  list: { label: "List", Icon: GridIcon },
+  text: { label: "Text", Icon: TextIcon },
+  "3d": { label: "3D", Icon: BandIcon },
+};
+type View = keyof typeof VIEWS;
 
 export const meta: Route.MetaFunction = () => [
   { title: "All songs from A to Z · Cover Songs" },
@@ -35,7 +47,8 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
   const [params] = useSearchParams();
   const openId = params.get("open");
   const { families } = data;
-  const view = params.get("view") === "3d" ? "3d" : "list";
+  const wanted = params.get("view");
+  const view: View = wanted === "3d" || wanted === "text" ? wanted : "list";
   const listId = data.query;
   const coverCount = families.reduce(
     (count, { covers }) => count + covers.length,
@@ -44,7 +57,7 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
   const urlFor = (id: string | null, target = view) => {
     const next = new URLSearchParams({
       ...(data.query ? { q: data.query } : {}),
-      ...(target === "3d" ? { view: target } : {}),
+      ...(target === "list" ? {} : { view: target }),
       ...(id ? { open: id } : {}),
     });
     return next.size ? `/browser?${next}` : "/browser";
@@ -52,8 +65,8 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
 
   // Switching the view stays at the song that is in sight.
   const navigate = useNavigate();
-  const switched = useRef(false);
-  function switchTo(event: React.MouseEvent, target: typeof view) {
+  const switched = useRef<string | null | undefined>(undefined);
+  function switchTo(event: React.MouseEvent, target: View) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     event.preventDefault();
@@ -61,20 +74,29 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
     const visible = view === "3d" ? visibleInBand() : visibleInList();
     // At the very beginning, there is nothing to go to.
     const atStart = !openId && visible === families[0]?.original.id;
-    switched.current = true;
-    navigate(urlFor(atStart ? null : (visible ?? openId), target), {
+    const song = atStart ? null : (visible ?? openId);
+    switched.current = song;
+    if (target === "list")
+      loadSongs(
+        listId,
+        families.findIndex(({ original }) => original.id === song) + 24,
+      );
+    // Between grid and text, nothing opens that was not open before.
+    const flat = view !== "3d" && target !== "3d";
+    navigate(urlFor(flat && song !== openId ? null : song, target), {
       replace: true,
       preventScrollReset: true,
       defaultShouldRevalidate: false,
     });
   }
   useLayoutEffect(() => {
-    if (!switched.current) return;
-    switched.current = false;
+    const song = switched.current;
+    if (song === undefined) return;
+    switched.current = undefined;
     const tile =
-      view === "list" &&
-      openId &&
-      document.querySelector(`.song-tile[data-song="${CSS.escape(openId)}"]`);
+      view !== "3d" &&
+      song &&
+      document.querySelector(`.song-tile[data-song="${CSS.escape(song)}"]`);
     if (tile) tile.scrollIntoView({ block: "start", behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [view, openId]);
@@ -92,23 +114,26 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
           </p>
         </div>
         <nav className="view-switch" aria-label="View">
-          {(["list", "3d"] as const).map((target) => (
-            <Link
-              key={target}
-              to={urlFor(openId, target)}
-              replace
-              preventScrollReset
-              defaultShouldRevalidate={false}
-              onClick={(event) => switchTo(event, target)}
-              aria-current={view === target ? "true" : undefined}
-            >
-              {target === "3d" ? <BandIcon /> : <GridIcon />}
-              {target === "3d" ? "3D" : "List"}
-            </Link>
-          ))}
+          {(Object.keys(VIEWS) as View[]).map((target) => {
+            const { label, Icon } = VIEWS[target];
+            return (
+              <Link
+                key={target}
+                to={urlFor(openId, target)}
+                replace
+                preventScrollReset
+                defaultShouldRevalidate={false}
+                onClick={(event) => switchTo(event, target)}
+                aria-current={view === target ? "true" : undefined}
+              >
+                <Icon />
+                {label}
+              </Link>
+            );
+          })}
         </nav>
         <Form method="get" role="search" className="search-form" key={listId}>
-          {view === "3d" && <input type="hidden" name="view" value="3d" />}
+          {view !== "list" && <input type="hidden" name="view" value={view} />}
           <label className="search-field">
             <SearchIcon />
             <span className="sr-only">Search songs, artists, albums, or genres</span>
@@ -128,7 +153,7 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
             {families.length} {families.length === 1 ? "song" : "songs"},{" "}
             {coverCount} {coverCount === 1 ? "cover" : "covers"} for “{data.query}”
           </span>
-          <Link to={view === "3d" ? "/browser?view=3d" : "/browser"}>
+          <Link to={view === "list" ? "/browser" : `/browser?view=${view}`}>
             Clear search ×
           </Link>
         </div>
@@ -143,7 +168,8 @@ export default function Browser({ loaderData: data }: Route.ComponentProps) {
           />
         ) : (
           <SongList
-            key={listId}
+            key={`${view} ${listId}`}
+            text={view === "text"}
             id={listId}
             families={families}
             openId={openId}
